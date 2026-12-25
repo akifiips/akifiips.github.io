@@ -8,9 +8,16 @@ project:
 
 website:
   title: "Akif Mustafa"
-  description: "Biostatistics, clinical trials, and Bayesian methods — writing by Akif Mustafa."
+  site-url: "https://akifiips.github.io"
+  description: "Biostatistics, clinical trials, Bayesian methods, and statistics foundations — writing and interactive illustrations by Akif Mustafa."
+  favicon: assets/favicon.svg
   search: false
   navbar: false
+  open-graph:
+    image: assets/profile.jpg
+  twitter-card:
+    card-style: summary
+    image: assets/profile.jpg
 
 format:
   html:

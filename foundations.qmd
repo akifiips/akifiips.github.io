@@ -1,0 +1,23 @@
+---
+title: "Statistics Foundations — Akif Mustafa"
+description: "Foundational statistics concepts — Central Limit Theorem, likelihood, distributions, and inference — explained simply with interactive HTML illustrations."
+title-block-style: none
+---
+
+```{=html}
+<div class="site-main">
+  <h1>Statistics Foundations</h1>
+  <p class="page-deck">Core statistical ideas explained in plain language, paired with interactive HTML illustrations you can play with directly in the browser.</p>
+
+  <div class="planned-panel">
+    <h2>First articles coming soon</h2>
+    <p>This new section is dedicated to building intuition from the ground up — no heavy notation before the picture makes sense.</p>
+    <ul class="planned-list">
+      <li><strong>The Central Limit Theorem</strong> <span>— watching skewed distributions turn normal as sample size grows</span></li>
+      <li><strong>Likelihood &amp; Maximum Likelihood</strong> <span>— sliding parameters to see what the data support</span></li>
+      <li><strong>Probability Distributions</strong> <span>— Normal, Binomial, Poisson, Beta, and how they connect</span></li>
+      <li><strong>p-values &amp; Confidence Intervals</strong> <span>— repeated sampling made visual</span></li>
+    </ul>
+  </div>
+</div>
+```

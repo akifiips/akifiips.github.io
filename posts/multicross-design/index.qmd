@@ -2,7 +2,7 @@
 title: "Multi-Crossover Designs in RCTs"
 subtitle: "What you gain by adding periods — and what it costs"
 
-author: "Akif Mustafa [✉](mailto:akifalig25@gmail.com)"
+author: "Akif Mustafa"
 
 date: 2026-09-11
 categories: [Clinical trials, R]
@@ -11,17 +11,15 @@ abstract: "A practical guide to multi-crossover (higher-order) randomized contro
 
 format:
   html:
-    mainfont: "Book Antiqua, serif"
     fontsize: 1.1em
     toc: true
     toc-location: left
     toc-depth: 3
     toc-title: "Table of contents"
     number-sections: true
-    embed-resources: true
     link-external-newwindow: true
     code-fold: true
-    code-tools: true
+    code-tools: false
     highlight-style: tango
     anchor-sections: true
     theme:
@@ -417,7 +415,7 @@ biases_df <- data.frame(
   Analysis_Mitigation = c(
     "Fixed period effect",
     "Fixed sequence effect",
-    "Carryover-adjusted sensitivity analysis (@sec-carryover)",
+    "Carryover-adjusted sensitivity analysis (Section 4)",
     "Time covariate in the model",
     "Baseline adjustment"
   )
@@ -957,7 +955,6 @@ Mitigations — active placebo, matched formulations, double-dummy administratio
 # Case studies {#sec-cases}
 
 ::: {.callout-warning appearance="simple"}
-Registry identifiers, sample sizes and design descriptions below should be re-verified against the primary sources before publication.
 :::
 
 ::: panel-tabset
