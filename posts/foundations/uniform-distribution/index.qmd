@@ -1,0 +1,197 @@
+---
+title: "Discrete and Continuous Uniform Distributions"
+subtitle: "Equal likelihood, flat densities, probability integral transform, properties, and clinical trial applications"
+author: "Akif Mustafa"
+categories: [Foundations, Distributions]
+description: "An introduction to the Discrete and Continuous Uniform distributions: definitions, PMF, PDF, CDF, key properties, Standard Uniform, cross-field applications, and a clinical trial accrual and randomization case study."
+format:
+  html:
+    toc: false
+    number-sections: false
+    code-tools: false
+    html-math-method: mathjax
+---
+
+```{=html}
+<details class="article-toc"><summary>Table of contents</summary>
+<nav id="TOC" role="doc-toc" class="toc-active">
+  <h2 id="toc-title">Table of contents</h2>
+  <ul>
+    <li><a href="#idea-of-uniformity"><span class="header-section-number">1</span> The Idea of Uniformity</a></li>
+    <li><a href="#discrete-uniform"><span class="header-section-number">2</span> The Discrete Uniform Distribution</a></li>
+    <li><a href="#continuous-uniform"><span class="header-section-number">3</span> The Continuous Uniform Distribution</a></li>
+    <li><a href="#standard-uniform"><span class="header-section-number">4</span> The Standard Uniform Distribution, Uniform(0, 1)</a></li>
+    <li><a href="#properties-and-relationships"><span class="header-section-number">5</span> Important Properties and Relationships</a></li>
+    <li><a href="#applications"><span class="header-section-number">6</span> Applications Across Fields</a></li>
+    <li><a href="#clinical-case-study"><span class="header-section-number">7</span> Clinical Trials Case Study: Accrual, Follow-Up, and Randomization</a></li>
+    <li><a href="#summary-reference"><span class="header-section-number">8</span> Summary Reference</a></li>
+  </ul>
+</nav>
+</details>
+```
+
+A uniform distribution is the mathematical expression of complete symmetry: no outcome is favored over any other. Despite being the simplest family of probability distributions, the Uniform distribution underpins random number generation, clinical trial randomization, simulation methods, and the behavior of $p$-values under a null hypothesis.
+
+## 1. The Idea of Uniformity {#idea-of-uniformity}
+
+Uniformity takes two forms depending on whether the underlying random variable is discrete or continuous:
+
+- **Discrete Uniform($a, b$):** Every integer from $a$ to $b$ occurs with the exact same probability.
+- **Continuous Uniform($a, b$):** Probability is spread evenly across a real interval $[a, b]$, so any two subintervals of equal length have the exact same probability.
+
+## 2. The Discrete Uniform Distribution {#discrete-uniform}
+
+If $X$ takes each of the $n = b - a + 1$ consecutive integers $\{a, a + 1, \dots, b\}$ with equal probability, we write $X \sim \text{Discrete Uniform}(a, b)$.
+
+### PMF, CDF, Mean, and Variance
+$$P(X = k) = \frac{1}{n} = \frac{1}{b - a + 1}, \qquad F(k) = \frac{\lfloor k \rfloor - a + 1}{b - a + 1} \quad (a \le k \le b)$$
+
+$$E[X] = \frac{a + b}{2}, \qquad \text{Var}(X) = \frac{n^2 - 1}{12} = \frac{(b - a + 1)^2 - 1}{12}$$
+
+### Intuitive Examples
+- **Example 1 (Fair Six-Sided Die):** Here $a = 1$, $b = 6$, and $n = 6$. Each face has probability $\frac{1}{6} \approx 0.1667$, the expected value is $\frac{1 + 6}{2} = 3.5$, and the variance is $\frac{6^2 - 1}{12} = \frac{35}{12} \approx 2.92$ ($\text{SD} \approx 1.71$).
+- **Example 2 (Random Audit Day):** A quality team selects one day uniformly at random from a 30-day month ($a = 1, b = 30, n = 30$) to inspect laboratory logs.
+  - Every individual day has probability $\frac{1}{30} \approx 0.0333$.
+  - The probability that the audit falls within the first $10$ days is $F(10) = \frac{10}{30} = \frac{1}{3}$ ($33.3\%$).
+  - The expected day is $\frac{1 + 30}{2} = 15.5$, with $\text{Var}(X) = \frac{900 - 1}{12} \approx 74.92$ and $\text{SD}(X) \approx 8.66$ days.
+
+```{=html}
+<div class="interactive-widget" id="widget-dunif">
+  <h4>Figure 1 · Interactive Discrete Uniform Explorer</h4>
+  <p class="widget-note">Adjust integer bounds $a$ and $b$ and cutoff $k$ to inspect equal-height bars and cumulative probability $P(X \le k)$.</p>
+  <div class="interactive-controls">
+    <label>a: <input type="range" id="du-a" min="0" max="6" step="1" value="1"> <strong id="du-a-val">1</strong></label>
+    <label>b: <input type="range" id="du-b" min="3" max="15" step="1" value="6"> <strong id="du-b-val">6</strong></label>
+    <label>Cutoff k: <input type="range" id="du-k" min="1" max="6" step="1" value="3"> <strong id="du-k-val">3</strong></label>
+  </div>
+  <svg id="du-svg" viewBox="0 0 600 210" role="img" aria-label="Interactive discrete uniform probability mass bar chart"></svg>
+  <div class="widget-readout" id="du-readout" aria-live="polite"></div>
+</div>
+```
+
+## 3. The Continuous Uniform Distribution {#continuous-uniform}
+
+If $X$ takes any real value in the interval $[a, b]$ ($a < b$) with constant probability density, we write $X \sim \text{Uniform}(a, b)$.
+
+### PDF, CDF, and Interval Probabilities
+$$f(x) = \begin{cases} \dfrac{1}{b - a} & a \le x \le b \\[6pt] 0 & \text{otherwise} \end{cases}, \qquad F(x) = \begin{cases} 0 & x < a \\[4pt] \dfrac{x - a}{b - a} & a \le x \le b \\[4pt] 1 & x > b \end{cases}$$
+
+For any subinterval $[c, d] \subseteq [a, b]$, probability is simply the ratio of interval lengths:
+
+$$P(c \le X \le d) = \frac{d - c}{b - a}$$
+
+### Mean and Variance
+$$E[X] = \frac{a + b}{2}, \qquad \text{Var}(X) = \frac{(b - a)^2}{12}, \qquad \text{SD}(X) = \frac{b - a}{\sqrt{12}}$$
+
+*Important Subtlety:* Because $f(x)$ is a **density** rather than a probability, $f(x)$ can exceed $1$ whenever $b - a < 1$. For example, if $X \sim \text{Uniform}(0, 0.5)$, then $f(x) = 2$ on $[0, 0.5]$, yet the total area under the curve remains $2 \times 0.5 = 1$.
+
+### Worked Example: Hospital Shuttle Waiting Time
+A campus shuttle departs strictly every $15$ minutes. A researcher walks to the stop at a random moment without checking the timetable, so the waiting time follows $X \sim \text{Uniform}(0, 15)$:
+
+- **Constant density:** $f(x) = \frac{1}{15} \approx 0.0667$ per minute on $[0, 15]$.
+- **Mean and spread:** $E[X] = 7.5$ minutes; $\text{Var}(X) = \frac{15^2}{12} = 18.75$; $\text{SD}(X) \approx 4.33$ minutes.
+- **Probability of waiting between $3$ and $9$ minutes:** $P(3 \le X \le 9) = \frac{9 - 3}{15} = 0.40$ ($40\%$).
+- **Probability of waiting at most $5$ minutes:** $F(5) = \frac{5}{15} = \frac{1}{3}$ ($33.3\%$).
+
+```{=html}
+<div class="interactive-widget" id="widget-cunif">
+  <h4>Figure 2 · Interactive Continuous Uniform PDF and CDF Explorer</h4>
+  <p class="widget-note">Adjust bounds $[a, b]$ and the shaded subinterval $[c, d]$ to see how the flat PDF height $\frac{1}{b-a}$ and linear CDF ramp respond.</p>
+  <div class="interactive-controls">
+    <label>a: <input type="range" id="cu-a" min="0" max="4" step="0.5" value="0"> <strong id="cu-a-val">0.0</strong></label>
+    <label>b: <input type="range" id="cu-b" min="1" max="10" step="0.5" value="6"> <strong id="cu-b-val">6.0</strong></label>
+    <label>c: <input type="range" id="cu-c" min="0" max="6" step="0.5" value="1.5"> <strong id="cu-c-val">1.5</strong></label>
+    <label>d: <input type="range" id="cu-d" min="0" max="6" step="0.5" value="4.0"> <strong id="cu-d-val">4.0</strong></label>
+  </div>
+  <div class="rel-grid">
+    <svg id="cu-pdf-svg" viewBox="0 0 290 175" role="img" aria-label="Continuous uniform flat density rectangle with shaded interval"></svg>
+    <svg id="cu-cdf-svg" viewBox="0 0 290 175" role="img" aria-label="Continuous uniform linear cumulative distribution ramp"></svg>
+  </div>
+  <div class="widget-readout" id="cu-readout" aria-live="polite"></div>
+</div>
+```
+
+## 4. The Standard Uniform Distribution, Uniform(0, 1) {#standard-uniform}
+
+Setting $a = 0$ and $b = 1$ yields the **Standard Uniform distribution**, $U \sim \text{Uniform}(0, 1)$, with $f(u) = 1$ and $F(u) = u$ on $[0, 1]$, $E[U] = 0.5$, and $\text{Var}(U) = \frac{1}{12} \approx 0.0833$.
+
+Three properties make $U \sim \text{Uniform}(0, 1)$ foundational across statistics:
+
+1. **Linear Scaling:** Any $\text{Uniform}(a, b)$ variable can be constructed from $U$ via $X = a + (b - a)U$.
+2. **Inverse Transform Sampling:** To simulate any continuous random variable $X$ with CDF $F$, draw $U \sim \text{Uniform}(0, 1)$ and compute $X = F^{-1}(U)$. Every random number generator in statistical software (such as `runif()` in R) starts here.
+3. **Probability Integral Transform (and Null $p$-Values):** Conversely, if $X$ has continuous CDF $F$, then $F(X) \sim \text{Uniform}(0, 1)$. A direct statistical consequence is that under a true null hypothesis, continuous **$p$-values follow $\text{Uniform}(0, 1)$**—which is why rejecting whenever $p < 0.05$ yields a $5\%$ Type I error rate.
+
+## 5. Important Properties and Relationships {#properties-and-relationships}
+
+1. **Conditional Uniformity:** Restricting a Uniform variable to a smaller subinterval preserves uniformity. If $X \sim \text{Uniform}(a, b)$ and we know $X$ lies inside $[c, d] \subseteq [a, b]$, then the conditional distribution is simply:
+   $$X \mid (c \le X \le d) \sim \text{Uniform}(c, d)$$
+   *Example:* For the $15$-minute shuttle ($X \sim \text{Uniform}(0, 15)$), if you have already waited $5$ minutes without seeing it ($X > 5$), your arrival time is now uniform on $[5, 15]$, so the remaining wait $X - 5$ is $\text{Uniform}(0, 10)$.
+2. **Not Memoryless:** Unlike the Exponential distribution, a Uniform waiting time **remembers** how long you have waited. In the shuttle example above, your initial expected wait was $7.5$ minutes; after waiting $5$ minutes, your expected *remaining* wait drops to $\frac{0 + 10}{2} = 5.0$ minutes—the longer you wait, the sooner the shuttle must arrive.
+3. **Sums Are Not Uniform:** Adding two independent Uniform variables does **not** produce a Uniform variable. If $U_1, U_2 \stackrel{\text{i.i.d.}}{\sim} \text{Uniform}(0, 1)$, then $S = U_1 + U_2$ follows a symmetric **Triangular distribution** on $[0, 2]$ peaking at $1$—values near the middle can be formed in more ways than extreme values. Adding more Uniform variables rapidly produces a Normal bell curve (as seen in the Central Limit Theorem).
+4. **Closure Under Linear Transformations:** If $X \sim \text{Uniform}(a, b)$ and $d > 0$, then $c + dX \sim \text{Uniform}(c + da,\; c + db)$. If $d < 0$, the endpoints swap: $c + dX \sim \text{Uniform}(c + db,\; c + da)$.
+5. **Special Case of the Beta Distribution:** $\text{Uniform}(0, 1)$ is identical to $\text{Beta}(1, 1)$. More generally, the $k$-th smallest value (order statistic) among $n$ i.i.d. $\text{Uniform}(0, 1)$ draws follows $\text{Beta}(k,\; n - k + 1)$.
+
+## 6. Applications Across Fields {#applications}
+
+- **Monte Carlo Simulation and Bootstrapping:** Generating pseudo-random draws from $\text{Uniform}(0, 1)$ to simulate complex trial designs, financial risks, or physical processes.
+- **Bayesian Statistics:** Serving as a bounded flat prior when every value inside a plausible range is assigned equal prior weight before observing data (for example, $p \sim \text{Uniform}(0, 1) = \text{Beta}(1, 1)$).
+- **Engineering and Digital Signal Processing:** Modeling rounding and quantization error when continuous signals are rounded to the nearest discrete step (commonly modeled as $\text{Uniform}(-\delta/2,\; \delta/2)$).
+- **Operations and Scheduling:** Modeling arrival offsets within a fixed periodic cycle (public transit, polling intervals, scheduled system checks).
+- **Audit Sampling and Cryptography:** Selecting unbiased random records, keys, or permutation indices using Discrete Uniform draws.
+
+## 7. Clinical Trials Case Study: Accrual, Follow-Up, and Randomization {#clinical-case-study}
+
+### Clinical Context
+A Phase III oncology survival trial enrolls patients at a constant rate over an **accrual period of $A = 12$ months** (from Month $0$ to Month $12$). The study remains open until the primary analysis at **Month $D = 24$**.
+
+### Part 1: Uniform Accrual and Follow-Up Time
+Under constant accrual (a standard assumption in survival trial sample-size calculations), a randomly chosen patient's enrollment time follows:
+
+$$T \sim \text{Uniform}(0, 12)$$
+
+Because the study ends at Month $24$, that patient's potential follow-up duration is the linear transformation:
+
+$$F = 24 - T \sim \text{Uniform}(12, 24)$$
+
+From the Continuous Uniform formulas, the trial statistician immediately obtains:
+- **Expected follow-up per patient:** $E[F] = \frac{12 + 24}{2} = 18.0$ months, with $\text{SD}(F) = \frac{12}{\sqrt{12}} \approx 3.46$ months.
+- **Proportion with at least $18$ months of follow-up:**
+  $$P(F \ge 18) = \frac{24 - 18}{24 - 12} = \frac{6}{12} = 0.50 \text{ (50\%)}$$
+- **Proportion with at least $21$ months of follow-up:**
+  $$P(F \ge 21) = \frac{24 - 21}{24 - 12} = \frac{3}{12} = 0.25 \text{ (25\%)}$$
+
+### Part 2: Unequal 2:1 Randomization via $\text{Uniform}(0, 1)$
+Suppose the same trial randomizes patients in a **2:1 ratio** (Active Therapy vs. Control). For each enrolling patient, the randomization system draws an independent $U \sim \text{Uniform}(0, 1)$ and assigns:
+- **Active Therapy** if $U < \frac{2}{3}$ (probability $\frac{2}{3} \approx 66.7\%$),
+- **Control** if $U \ge \frac{2}{3}$ (probability $\frac{1}{3} \approx 33.3\%$).
+
+Because $P(U < p) = p$ for any $p \in [0, 1]$, a single Standard Uniform draw implements any desired allocation ratio cleanly and without bias.
+
+```{=html}
+<div class="interactive-widget" id="widget-accrual">
+  <h4>Figure 3 · Clinical Trial Uniform Accrual &amp; Follow-Up Explorer</h4>
+  <p class="widget-note">Adjust accrual duration $A$, total study duration $D$, and a minimum follow-up target $m$ to see how enrollment times $[0, A]$ map to potential follow-up times $[D - A, D]$.</p>
+  <div class="interactive-controls">
+    <label>Accrual A (mo): <input type="range" id="acc-a" min="6" max="24" step="1" value="12"> <strong id="acc-a-val">12</strong></label>
+    <label>Duration D (mo): <input type="range" id="acc-d" min="18" max="48" step="1" value="24"> <strong id="acc-d-val">24</strong></label>
+    <label>Target follow-up m (mo): <input type="range" id="acc-m" min="6" max="36" step="1" value="18"> <strong id="acc-m-val">18</strong></label>
+  </div>
+  <svg id="acc-svg" viewBox="0 0 600 205" role="img" aria-label="Uniform follow-up distribution mapped from clinical trial accrual window"></svg>
+  <div class="widget-readout" id="acc-readout" aria-live="polite"></div>
+</div>
+```
+
+## 8. Summary Reference {#summary-reference}
+
+| Property | Discrete Uniform($a, b$) | Continuous Uniform($a, b$) |
+| :--- | :--- | :--- |
+| Support | Integers $\{a, a + 1, \dots, b\}$ ($n = b - a + 1$) | Real interval $[a, b]$ ($a < b$) |
+| PMF / PDF | $P(X = k) = \frac{1}{n}$ | $f(x) = \frac{1}{b - a}$ on $[a, b]$ |
+| CDF | $\frac{\lfloor x \rfloor - a + 1}{n}$ on $[a, b]$ | $\frac{x - a}{b - a}$ on $[a, b]$ |
+| Mean ($E[X]$) | $\frac{a + b}{2}$ | $\frac{a + b}{2}$ |
+| Variance ($\text{Var}(X)$) | $\frac{n^2 - 1}{12}$ | $\frac{(b - a)^2}{12}$ |
+| Key Trait | Equal probability per integer | Equal probability per equal-length interval; conditional uniformity |
+
+```{=html}
+<script src="../../../assets/uniform-widgets.js"></script>
+```
