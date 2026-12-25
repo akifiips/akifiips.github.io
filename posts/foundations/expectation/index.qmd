@@ -1,0 +1,217 @@
+---
+title: "Expectation"
+subtitle: "Center of mass, linearity, moments, Chebyshev's inequality, and Jensen's inequality"
+author: "Akif Mustafa"
+categories: [Foundations, Expectation]
+description: "An introduction to mathematical expectation: definition, intuition, LOTUS, linearity, moments, Chebyshev's inequality, and Jensen's inequality."
+format:
+  html:
+    toc: false
+    number-sections: false
+    code-tools: false
+    html-math-method: mathjax
+---
+
+```{=html}
+<details class="article-toc"><summary>Table of contents</summary>
+<nav id="TOC" role="doc-toc" class="toc-active">
+  <h2 id="toc-title">Table of contents</h2>
+  <ul>
+    <li><a href="#what-is-expectation"><span class="header-section-number">1</span> What Is Expectation?</a></li>
+    <li><a href="#lotus"><span class="header-section-number">2</span> Expectation of a Function (LOTUS)</a></li>
+    <li><a href="#properties"><span class="header-section-number">3</span> Properties of Expectation</a></li>
+    <li><a href="#moments"><span class="header-section-number">4</span> Moments of a Distribution</a></li>
+    <li><a href="#chebyshev"><span class="header-section-number">5</span> Chebyshev's Inequality</a></li>
+    <li><a href="#jensen"><span class="header-section-number">6</span> Jensen's Inequality</a></li>
+    <li><a href="#summary-reference"><span class="header-section-number">7</span> Summary Reference</a></li>
+  </ul>
+</nav>
+</details>
+```
+
+Expectation is the single most important summary of a probability distribution. Rather than listing every possible outcome and its probability, expectation condenses a random variable into one number that represents its long-run average value.
+
+## 1. What Is Expectation? {#what-is-expectation}
+
+### Formal Definition
+The **expected value** (or mean) of a random variable $X$, denoted $E[X]$ or $\mu$, is the probability-weighted average of all values $X$ can take:
+
+$$E[X] = \begin{cases} \displaystyle \sum_x x\, p(x) & \text{(discrete)} \\[8pt] \displaystyle \int_{-\infty}^{\infty} x\, f(x)\, dx & \text{(continuous)} \end{cases}$$
+
+### Two Ways to Understand Expectation
+1. **Long-Run Average:** If an experiment is repeated independently many times, the arithmetic average of the observed values converges to $E[X]$.
+2. **Center of Mass (Balance Point):** Imagine placing weights equal to $p(x)$ at positions $x$ along a weightless beam. The expected value $E[X]$ is the exact fulcrum point where the beam balances.
+
+### Intuitive Examples
+- **Example 1 (Fair Six-Sided Die):** Each face $1, 2, 3, 4, 5, 6$ occurs with probability $\frac{1}{6}$. The expected value is:
+  $$E[X] = 1\left(\tfrac{1}{6}\right) + 2\left(\tfrac{1}{6}\right) + \dots + 6\left(\tfrac{1}{6}\right) = 3.5$$
+  Notice that $3.5$ cannot occur on any single roll. Expectation is a long-run average, not necessarily a possible outcome.
+- **Example 2 (Asymmetric Lottery Payoff):** A ticket pays $\$100$ with probability $0.01$ and $\$0$ with probability $0.99$. Then:
+  $$E[X] = (100)(0.01) + (0)(0.99) = \$1.00$$
+  Even though $99\%$ of tickets pay nothing, the rare large prize pulls the balance point up to $\$1.00$. If the ticket costs $\$2.00$, the player loses $\$1.00$ per ticket on average in the long run.
+- **Example 3 (Continuous Waiting Time):** A shuttle arrives at a random time uniformly distributed between $0$ and $10$ minutes ($f(x) = \frac{1}{10}$ on $[0, 10]$). The expected waiting time is:
+  $$E[X] = \int_0^{10} x \cdot \frac{1}{10}\, dx = 5 \text{ minutes}$$
+
+```{=html}
+<div class="interactive-widget" id="widget-fulcrum">
+  <h4>Figure 1 · Expectation as the Center of Mass (Balance Point)</h4>
+  <p class="widget-note">Choose a distribution shape or adjust the probability weights on values $1$–$5$. The crimson triangle marks the exact balance point $E[X]$.</p>
+  <div class="interactive-controls">
+    <button type="button" class="w-btn active" data-fpreset="sym">Symmetric</button>
+    <button type="button" class="w-btn" data-fpreset="right">Right-Skewed</button>
+    <button type="button" class="w-btn" data-fpreset="left">Left-Skewed</button>
+    <button type="button" class="w-btn" data-fpreset="bimodal">Bimodal</button>
+  </div>
+  <div class="interactive-controls" id="fulcrum-sliders"></div>
+  <svg id="fulcrum-svg" viewBox="0 0 600 200" role="img" aria-label="Interactive balance beam illustrating expected value as center of mass"></svg>
+  <div class="widget-readout" id="fulcrum-readout" aria-live="polite"></div>
+</div>
+```
+
+## 2. Expectation of a Function (LOTUS) {#lotus}
+
+Often we need the expected value of a transformed random variable $g(X)$, such as $X^2$ or $\log(X)$. The **Law of the Unconscious Statistician (LOTUS)** states that we do not need to derive the distribution of $Y = g(X)$ first; we simply weight $g(x)$ by the distribution of $X$:
+
+$$E[g(X)] = \begin{cases} \displaystyle \sum_x g(x)\, p(x) & \text{(discrete)} \\[8pt] \displaystyle \int_{-\infty}^{\infty} g(x)\, f(x)\, dx & \text{(continuous)} \end{cases}$$
+
+*Example:* For a fair six-sided die, let $g(X) = X^2$. Then:
+$$E[X^2] = \frac{1^2 + 2^2 + 3^2 + 4^2 + 5^2 + 6^2}{6} = \frac{91}{6} \approx 15.17$$
+
+Notice that $E[X^2] \approx 15.17$ is not equal to $(E[X])^2 = 3.5^2 = 12.25$. In general, $E[g(X)] \ne g(E[X])$ unless $g$ is a linear function.
+
+## 3. Properties of Expectation {#properties}
+
+1. **Constant:** For any constant $c$, $E[c] = c$.  
+   *Example:* A fixed consultation fee of $\$50$ has expected value $\$50$.
+2. **Scaling and Shifting:** For constants $a$ and $b$, $E[aX + b] = a\,E[X] + b$.  
+   *Example:* Converting Celsius ($C$) to Fahrenheit ($F = 1.8C + 32$) gives $E[F] = 1.8\,E[C] + 32$.
+3. **Linearity of Expectation:** For any two random variables $X$ and $Y$—**whether independent or dependent**:
+   $$E[X + Y] = E[X] + E[Y]$$
+   *Example:* The expected sum of two fair dice is $3.5 + 3.5 = 7$. Even when variables are dependent—such as drawing two cards without replacement and counting the total number of Aces—the expected total is still $\frac{1}{13} + \frac{1}{13} = \frac{2}{13}$.
+4. **Product of Independent Random Variables:** If $X$ and $Y$ are independent, then:
+   $$E[XY] = E[X]\, E[Y]$$
+   *Example:* For two independent fair dice, $E[XY] = 3.5 \times 3.5 = 12.25$.
+5. **Monotonicity:** If $X \le Y$ for every outcome, then $E[X] \le E[Y]$.  
+   *Example:* If Treatment A always yields at least as many symptom-free days as Treatment B, its expected symptom-free days cannot be smaller.
+
+## 4. Moments of a Distribution {#moments}
+
+**Moments** are expectations of powers of a random variable. They summarize the location, spread, asymmetry, and tail heaviness of a distribution.
+
+- **$k$-th Raw Moment:** $\mu'_k = E[X^k]$. The first raw moment is the mean ($\mu'_1 = \mu$).
+- **$k$-th Central Moment:** $\mu_k = E[(X - \mu)^k]$, measuring behavior around the mean.
+  - **2nd Central Moment (Variance):** $\sigma^2 = E[(X - \mu)^2]$ measures spread.
+  - **3rd Standardized Moment (Skewness):** $\gamma_1 = E\!\left[\left(\frac{X - \mu}{\sigma}\right)^3\right]$ measures asymmetry.  
+    *Example:* Hospital length of stay has a long right tail, so its skewness is positive ($\gamma_1 > 0$).
+  - **4th Standardized Moment (Kurtosis):** $\gamma_2 = E\!\left[\left(\frac{X - \mu}{\sigma}\right)^4\right]$ measures tail heaviness (a Normal distribution has kurtosis $3$).  
+    *Example:* Student's $t$-distribution with low degrees of freedom has heavier tails than the Normal distribution ($\gamma_2 > 3$).
+
+```{=html}
+<div class="interactive-widget">
+  <h4>Figure 2 · What the First Four Moments Capture</h4>
+  <div class="rel-grid">
+    <figure class="rel-card">
+      <svg viewBox="0 0 240 120" role="img" aria-label="First moment: mean shifts location">
+        <line x1="16" y1="98" x2="224" y2="98" stroke="#202126" stroke-width="1"/>
+        <path d="M 28 97 C 54 96, 68 32, 92 32 C 116 32, 130 96, 156 97" fill="none" stroke="#65666f" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <path d="M 84 97 C 110 96, 124 32, 148 32 C 172 32, 186 96, 212 97" fill="none" stroke="#cc2446" stroke-width="1.8"/>
+        <text x="120" y="16" text-anchor="middle" font-size="11" font-weight="700" fill="#202126">1st · Mean (Location)</text>
+      </svg>
+      <figcaption>Shifts the center along the axis.</figcaption>
+    </figure>
+    <figure class="rel-card">
+      <svg viewBox="0 0 240 120" role="img" aria-label="Second moment: variance controls spread">
+        <line x1="16" y1="98" x2="224" y2="98" stroke="#202126" stroke-width="1"/>
+        <path d="M 76 97 C 96 96, 106 24, 120 24 C 134 24, 144 96, 164 97" fill="none" stroke="#cc2446" stroke-width="1.8"/>
+        <path d="M 24 97 C 64 96, 86 62, 120 62 C 154 62, 176 96, 216 97" fill="none" stroke="#65666f" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <text x="120" y="16" text-anchor="middle" font-size="11" font-weight="700" fill="#202126">2nd · Variance (Spread)</text>
+      </svg>
+      <figcaption>Measures dispersion around $\mu$.</figcaption>
+    </figure>
+    <figure class="rel-card">
+      <svg viewBox="0 0 240 120" role="img" aria-label="Third moment: skewness measures asymmetry">
+        <line x1="16" y1="98" x2="224" y2="98" stroke="#202126" stroke-width="1"/>
+        <path d="M 32 97 C 46 96, 56 28, 76 28 C 102 28, 128 84, 214 97" fill="#cc24461c" stroke="#cc2446" stroke-width="1.8"/>
+        <text x="120" y="16" text-anchor="middle" font-size="11" font-weight="700" fill="#202126">3rd · Skewness (Asymmetry)</text>
+      </svg>
+      <figcaption>Captures directional tail pull.</figcaption>
+    </figure>
+    <figure class="rel-card">
+      <svg viewBox="0 0 240 120" role="img" aria-label="Fourth moment: kurtosis measures tail heaviness">
+        <line x1="16" y1="98" x2="224" y2="98" stroke="#202126" stroke-width="1"/>
+        <path d="M 30 97 C 64 96, 86 30, 120 30 C 154 30, 176 96, 210 97" fill="none" stroke="#65666f" stroke-width="1.4" stroke-dasharray="4 3"/>
+        <path d="M 18 89 C 60 88, 96 42, 120 42 C 144 42, 180 88, 222 89" fill="none" stroke="#cc2446" stroke-width="1.8"/>
+        <text x="120" y="16" text-anchor="middle" font-size="11" font-weight="700" fill="#202126">4th · Kurtosis (Tail Weight)</text>
+      </svg>
+      <figcaption>Reflects probability in extreme tails.</figcaption>
+    </figure>
+  </div>
+</div>
+```
+
+## 5. Chebyshev's Inequality {#chebyshev}
+
+When the exact distribution of $X$ is unknown, **Chebyshev's Inequality** guarantees a universal bound on how much probability can lie far from the mean. For any random variable $X$ with finite mean $\mu$ and standard deviation $\sigma > 0$, and any $k > 0$:
+
+$$P(|X - \mu| \ge k\sigma) \le \frac{1}{k^2}$$
+
+Equivalently, at least $1 - \frac{1}{k^2}$ of the probability lies within $k$ standard deviations of $\mu$.
+
+*Example:* For $k = 2$, $P(|X - \mu| \ge 2\sigma) \le \frac{1}{4} = 0.25$. Thus, for **any** distribution—symmetric, skewed, or multimodal—at least $75\%$ of values lie within $\mu \pm 2\sigma$, and at least $88.9\%$ lie within $\mu \pm 3\sigma$. Because it requires no shape assumption, the bound is conservative compared to a Normal distribution (where $95.4\%$ lies within $\mu \pm 2\sigma$).
+
+```{=html}
+<div class="interactive-widget" id="widget-cheb">
+  <h4>Figure 3 · Chebyshev's Universal Bound vs. Normal Tail Probability</h4>
+  <div class="interactive-controls">
+    <label>Distance k (in SDs): <input type="range" id="cheb-k" min="1.1" max="4.5" step="0.1" value="2.0"> <strong id="cheb-k-val">2.0σ</strong></label>
+  </div>
+  <svg id="cheb-svg" viewBox="0 0 600 185" role="img" aria-label="Comparison of Chebyshev tail bound and Normal tail probability"></svg>
+  <div class="widget-readout" id="cheb-readout" aria-live="polite"></div>
+</div>
+```
+
+## 6. Jensen's Inequality {#jensen}
+
+Earlier we noted that $E[g(X)]$ generally differs from $g(E[X])$. **Jensen's Inequality** gives the exact direction of that difference whenever $g$ is convex or concave.
+
+- If $g$ is **convex** (curves upward, $g''(x) \ge 0$):
+  $$E[g(X)] \ge g\big(E[X]\big)$$
+- If $g$ is **concave** (curves downward, $g''(x) \le 0$):
+  $$E[g(X)] \le g\big(E[X]\big)$$
+
+### Geometric Intuition
+For a convex curve, any straight chord joining two points on the curve lies *above* the curve. Averaging $g(X)$ lands on the chord, whereas evaluating $g$ at the average $E[X]$ lands on the curve underneath.
+
+### Concrete Examples
+- **Convex ($g(x) = x^2$):** $E[X^2] \ge (E[X])^2$, which proves directly that $\text{Var}(X) = E[X^2] - (E[X])^2 \ge 0$.
+- **Concave ($g(x) = \log x$ for $X > 0$):** $E[\log X] \le \log E[X]$. Equivalently, the geometric mean never exceeds the arithmetic mean—a fundamental fact when analyzing log-transformed biomarker or pharmacokinetic measurements.
+
+```{=html}
+<div class="interactive-widget" id="widget-jensen">
+  <h4>Figure 4 · Geometric Intuition for Jensen's Inequality</h4>
+  <p class="widget-note">Toggle between convex ($x^2$) and concave ($\sqrt{x}$), and adjust the weight $p$ on $x_2$ to see $(E[X], E[g(X)])$ travel along the chord.</p>
+  <div class="interactive-controls">
+    <button type="button" class="w-btn active" data-jmode="convex">Convex: g(x) = x²</button>
+    <button type="button" class="w-btn" data-jmode="concave">Concave: g(x) = √x</button>
+    <label>Weight p on x₂: <input type="range" id="j-p" min="0.10" max="0.90" step="0.05" value="0.50"> <strong id="j-p-val">0.50</strong></label>
+  </div>
+  <svg id="jensen-svg" viewBox="0 0 600 220" role="img" aria-label="Interactive graph illustrating Jensen's inequality with chord and curve"></svg>
+  <div class="widget-readout" id="jensen-readout" aria-live="polite"></div>
+</div>
+```
+
+## 7. Summary Reference {#summary-reference}
+
+| Concept | Formula | Key Takeaway |
+| :--- | :--- | :--- |
+| Expected value | $E[X] = \sum x\,p(x)$ or $\int x\,f(x)\,dx$ | Probability-weighted center of mass |
+| LOTUS | $E[g(X)] = \sum g(x)\,p(x)$ or $\int g(x)\,f(x)\,dx$ | Expectation of $g(X)$ using $X$'s distribution directly |
+| Linearity | $E[aX + bY + c] = aE[X] + bE[Y] + c$ | Holds even when $X$ and $Y$ are dependent |
+| Independent product | $E[XY] = E[X]\,E[Y]$ | Requires independence between $X$ and $Y$ |
+| $k$-th central moment | $\mu_k = E[(X - \mu)^k]$ | Summarizes spread ($k=2$), skew ($k=3$), tails ($k=4$) |
+| Chebyshev's inequality | $P(\|X - \mu\| \ge k\sigma) \le \frac{1}{k^2}$ | Distribution-free bound on tail probability |
+| Jensen's inequality | $E[g(X)] \ge g(E[X])$ (convex $g$) | Reverses ($\le$) when $g$ is concave |
+
+```{=html}
+<script src="../../../assets/expectation-widgets.js"></script>
+```
