@@ -1,0 +1,246 @@
+---
+title: "Joint Distributions, Covariance, and Correlation"
+subtitle: "Two random variables together — joint, marginal, and conditional distributions, independence, covariance, and correlation"
+author: "Akif Mustafa"
+categories: [Foundations, Distributions]
+description: "An introduction to joint probability distributions, marginal and conditional distributions, independence, covariance, variance of a sum, and Pearson correlation."
+format:
+  html:
+    toc: false
+    number-sections: false
+    code-tools: false
+    html-math-method: mathjax
+---
+
+```{=html}
+<details class="article-toc"><summary>Table of contents</summary>
+<nav id="TOC" role="doc-toc" class="toc-active">
+  <h2 id="toc-title">Table of contents</h2>
+  <ul>
+    <li><a href="#joint-distributions"><span class="header-section-number">1</span> Joint Probability Distributions</a></li>
+    <li><a href="#marginal-and-conditional"><span class="header-section-number">2</span> Marginal and Conditional Distributions</a></li>
+    <li><a href="#covariance"><span class="header-section-number">3</span> Covariance</a></li>
+    <li><a href="#correlation"><span class="header-section-number">4</span> Correlation</a></li>
+    <li><a href="#pitfalls"><span class="header-section-number">5</span> Two Classic Pitfalls</a></li>
+    <li><a href="#summary-reference"><span class="header-section-number">6</span> Summary Reference</a></li>
+  </ul>
+</nav>
+</details>
+```
+
+Real-world data rarely involve a single variable in isolation. In clinical and scientific studies, we routinely measure multiple quantities on the same individual—such as baseline disease severity and post-treatment recovery, or dose and blood concentration. Describing how two random variables behave together requires **joint distributions**, **covariance**, and **correlation**.
+
+## 1. Joint Probability Distributions {#joint-distributions}
+
+When a random experiment produces two numerical values $(X, Y)$ simultaneously, their probabilities are governed by a **joint distribution**.
+
+- **Discrete Case (Joint PMF):** Gives the probability that $X$ and $Y$ take specific values at the same time:
+  $$p(x, y) = P(X = x,\; Y = y)$$
+  A valid joint PMF satisfies $p(x, y) \ge 0$ for all $(x, y)$ and $\sum_x \sum_y p(x, y) = 1$.
+- **Continuous Case (Joint PDF):** A non-negative density surface $f(x, y) \ge 0$ whose total volume equals $1$:
+  $$\int_{-\infty}^{\infty}\int_{-\infty}^{\infty} f(x, y)\, dx\, dy = 1, \qquad P\big((X, Y) \in A\big) = \iint_A f(x, y)\, dx\, dy$$
+
+### Worked Example: Clinical Severity and Improvement
+In a clinical study, each patient is recorded on two discrete scales:
+- **Baseline Severity ($X$):** $1 = \text{Moderate}$, $2 = \text{Severe}$.
+- **Symptom Improvement ($Y$):** $0 = \text{None}$, $1 = \text{Partial}$, $2 = \text{Full}$.
+
+The joint probabilities $p(x, y)$ are listed below. Each interior cell gives the proportion of all patients falling into that exact combination—for instance, $p(1, 2) = 0.30$ means $30\%$ of all patients started with moderate severity and achieved full improvement. Notice that all six interior probabilities sum to $0.06 + 0.24 + 0.30 + 0.14 + 0.16 + 0.10 = 1.00$.
+
+```{=html}
+<div class="interactive-widget" id="widget-joint">
+  <h4>Figure 1 · Interactive Joint, Marginal, and Conditional Distribution Table</h4>
+  <p class="widget-note">Inspect the full joint table, or restrict to a row or column to see how marginal and conditional distributions are derived from the same numbers.</p>
+  <div class="interactive-controls">
+    <button type="button" class="w-btn active" data-jtab="joint">Joint p(x, y)</button>
+    <button type="button" class="w-btn" data-jtab="marg">Marginals pₓ(x), pᵧ(y)</button>
+    <button type="button" class="w-btn" data-jtab="cond1">Condition on X = 1</button>
+    <button type="button" class="w-btn" data-jtab="cond2">Condition on X = 2</button>
+  </div>
+  <div class="article-table" style="margin: 12px 0;" role="region" aria-label="Joint probability distribution table" tabindex="0">
+    <table class="cond-table" id="joint-table">
+      <thead>
+        <tr><th>Baseline Severity (X)</th><th>Y = 0 (None)</th><th>Y = 1 (Partial)</th><th>Y = 2 (Full)</th><th>Row Sum pₓ(x)</th></tr>
+      </thead>
+      <tbody>
+        <tr data-jrow="1"><td><strong>X = 1 (Moderate)</strong></td><td data-jcell="1-0">0.06</td><td data-jcell="1-1">0.24</td><td data-jcell="1-2">0.30</td><td data-jmarg="r1"><strong>0.60</strong></td></tr>
+        <tr data-jrow="2"><td><strong>X = 2 (Severe)</strong></td><td data-jcell="2-0">0.14</td><td data-jcell="2-1">0.16</td><td data-jcell="2-2">0.10</td><td data-jmarg="r2"><strong>0.40</strong></td></tr>
+        <tr data-jrow="tot"><td><strong>Col Sum pᵧ(y)</strong></td><td data-jmarg="c0"><strong>0.20</strong></td><td data-jmarg="c1"><strong>0.40</strong></td><td data-jmarg="c2"><strong>0.40</strong></td><td data-jmarg="all"><strong>1.00</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="widget-readout" id="joint-readout" aria-live="polite"></div>
+</div>
+```
+
+## 2. Marginal and Conditional Distributions {#marginal-and-conditional}
+
+### Marginal Distributions
+To recover the individual distribution of $X$ alone—ignoring $Y$—we sum (or integrate) the joint distribution over all values of $Y$:
+
+$$p_X(x) = \sum_y p(x, y), \qquad f_X(x) = \int_{-\infty}^{\infty} f(x, y)\, dy$$
+
+The name *marginal* comes from writing row and column totals in the margins of a two-way table.  
+*Example:* From Figure 1, the marginal probability of moderate baseline severity is $p_X(1) = 0.06 + 0.24 + 0.30 = 0.60$, and of severe baseline is $p_X(2) = 0.40$. Likewise, across all patients regardless of baseline severity, $p_Y(2) = 0.30 + 0.10 = 0.40$ achieve full improvement.
+
+### Conditional Distributions
+A **conditional distribution** describes one variable after fixing the value of the other:
+
+$$p_{Y \mid X}(y \mid x) = \frac{p(x, y)}{p_X(x)}, \qquad f_{Y \mid X}(y \mid x) = \frac{f(x, y)}{f_X(x)}$$
+
+*Example:* Among patients with severe baseline disease ($X = 2$, which accounts for $p_X(2) = 0.40$ of the study), we divide each entry in row $2$ by $0.40$:
+- $p_{Y \mid X}(0 \mid 2) = \frac{0.14}{0.40} = 0.35$ (no improvement)
+- $p_{Y \mid X}(1 \mid 2) = \frac{0.16}{0.40} = 0.40$ (partial improvement)
+- $p_{Y \mid X}(2 \mid 2) = \frac{0.10}{0.40} = 0.25$ (full improvement)
+
+These three probabilities sum to $0.35 + 0.40 + 0.25 = 1.00$. Compare full improvement across the two groups: $50\%$ of moderate patients ($\frac{0.30}{0.60} = 0.50$) achieve full improvement, versus only $25\%$ of severe patients.
+
+### Independence of Random Variables
+Two random variables $X$ and $Y$ are **independent** if and only if their joint distribution equals the product of their marginal distributions at every point $(x, y)$:
+
+$$p(x, y) = p_X(x)\, p_Y(y) \quad \text{or} \quad f(x, y) = f_X(x)\, f_Y(y)$$
+
+*Example:*
+- **Independent:** Tossing two fair dice $(X, Y)$. Every pair has $p(x, y) = \frac{1}{36} = \frac{1}{6} \cdot \frac{1}{6} = p_X(x)\,p_Y(y)$, so knowing the first die reveals nothing about the second.
+- **Dependent:** In the clinical table above, $p_X(2)\,p_Y(2) = (0.40)(0.40) = 0.16$, which does not equal the observed joint probability $p(2, 2) = 0.10$. Because the product rule fails, baseline severity and improvement are dependent.
+
+## 3. Covariance {#covariance}
+
+**Covariance** measures the direction of linear co-movement between two random variables $X$ and $Y$:
+
+$$\text{Cov}(X, Y) = E\big[(X - \mu_X)(Y - \mu_Y)\big] = E[XY] - E[X]\,E[Y]$$
+
+### Intuition
+Look at the product $(X - \mu_X)(Y - \mu_Y)$:
+- If values of $X$ above its mean tend to occur alongside values of $Y$ above its mean (both positive, or both negative), their product is positive and **$\text{Cov}(X, Y) > 0$**.
+- If above-average values of $X$ tend to pair with below-average values of $Y$ (opposite signs), their product is negative and **$\text{Cov}(X, Y) < 0$**.
+- If positive and negative products balance out on average, **$\text{Cov}(X, Y) = 0$**.
+
+### Elaborate Examples
+- **Worked Calculation (Clinical Table from Section 1):**
+  1. Marginal means: $E[X] = 1(0.60) + 2(0.40) = 1.40$ and $E[Y] = 0(0.20) + 1(0.40) + 2(0.40) = 1.20$.
+  2. Expected product: $E[XY] = (1)(0)(0.06) + (1)(1)(0.24) + (1)(2)(0.30) + (2)(0)(0.14) + (2)(1)(0.16) + (2)(2)(0.10) = 1.56$.
+  3. Covariance: $\text{Cov}(X, Y) = 1.56 - (1.40)(1.20) = 1.56 - 1.68 = -0.12$.  
+  The negative sign directly reflects our earlier observation: higher baseline severity tends to accompany lower symptom improvement.
+- **Scale Dependence (Why Covariance Alone Is Hard to Interpret):** Suppose height $X$ (in meters) and weight $Y$ (in kg) have $\text{Cov}(X, Y) = 0.85\text{ m}\cdot\text{kg}$. If we simply convert height to centimeters ($100X$), the covariance jumps to $85\text{ cm}\cdot\text{kg}$—one hundred times larger—even though not a single person changed height or weight.
+
+### Key Properties and Variance of a Sum
+1. $\text{Cov}(X, X) = \text{Var}(X)$.
+2. $\text{Cov}(aX + b,\; cY + d) = ac\,\text{Cov}(X, Y)$.
+3. If $X$ and $Y$ are independent, then $\text{Cov}(X, Y) = 0$.
+4. **Variance of a Sum:**
+   $$\text{Var}(X + Y) = \text{Var}(X) + \text{Var}(Y) + 2\,\text{Cov}(X, Y)$$
+   *Example:* Suppose two noisy measurements have $\text{Var}(X) = 4$ and $\text{Var}(Y) = 9$.
+   - If they are **independent** ($\text{Cov} = 0$), $\text{Var}(X + Y) = 4 + 9 = 13$.
+   - If they move **together** ($\text{Cov} = +3$), $\text{Var}(X + Y) = 4 + 9 + 6 = 19$ (variability amplifies).
+   - If they move **opposite** ($\text{Cov} = -3$), $\text{Var}(X + Y) = 4 + 9 - 6 = 7$ (fluctuations partly cancel—the mathematical principle behind diversification and paired study designs).
+
+## 4. Correlation {#correlation}
+
+Because covariance depends on measurement units, we standardize it by dividing by both standard deviations. The result is the **Pearson correlation coefficient** $\rho_{X,Y}$:
+
+$$\rho_{X,Y} = \text{Corr}(X, Y) = \frac{\text{Cov}(X, Y)}{\sigma_X\, \sigma_Y}$$
+
+### Key Properties
+1. **Bounded:** $-1 \le \rho_{X,Y} \le 1$.
+2. **Dimensionless and Scale-Invariant:** Converting meters to centimeters or Celsius to Fahrenheit leaves $\rho_{X,Y}$ completely unchanged (for any $a > 0, c > 0$, $\text{Corr}(aX + b, cY + d) = \text{Corr}(X, Y)$).
+3. **Perfect Linear Relationship:** $|\rho_{X,Y}| = 1$ if and only if $Y = aX + b$ for some constants $a \ne 0$ and $b$.
+
+### Worked Example (Continuing the Clinical Table)
+From Section 3, $\text{Cov}(X, Y) = -0.12$. The marginal variances are:
+- $\text{Var}(X) = E[X^2] - (E[X])^2 = \big[1^2(0.60) + 2^2(0.40)\big] - 1.40^2 = 2.20 - 1.96 = 0.24 \implies \sigma_X \approx 0.490$
+- $\text{Var}(Y) = E[Y^2] - (E[Y])^2 = \big[0^2(0.20) + 1^2(0.40) + 2^2(0.40)\big] - 1.20^2 = 2.00 - 1.44 = 0.56 \implies \sigma_Y \approx 0.748$
+
+Dividing gives:
+$$\rho_{X,Y} = \frac{-0.12}{0.490 \times 0.748} \approx -0.327$$
+This indicates a moderate negative linear association between baseline severity and symptom improvement, independent of how either scale is numbered.
+
+```{=html}
+<div class="interactive-widget" id="widget-corr">
+  <h4>Figure 2 · Interactive Correlation Explorer ($\rho \in [-1, +1]$)</h4>
+  <p class="widget-note">Slide $\rho$ to observe how points tighten around a positive or negative linear trend. Quadrant shading shows where $(x - \mu_X)(y - \mu_Y)$ is positive (crimson) vs. negative (gray).</p>
+  <div class="interactive-controls">
+    <label>Correlation ρ: <input type="range" id="corr-rho" min="-1.0" max="1.0" step="0.05" value="0.75"> <strong id="corr-rho-val">+0.75</strong></label>
+  </div>
+  <svg id="corr-svg" viewBox="0 0 600 240" role="img" aria-label="Interactive scatter plot illustrating Pearson correlation from -1 to +1"></svg>
+  <div class="widget-readout" id="corr-readout" aria-live="polite"></div>
+</div>
+```
+
+## 5. Two Classic Pitfalls {#pitfalls}
+
+### Pitfall 1: Zero Correlation Does Not Imply Independence
+Independence implies $\text{Cov}(X, Y) = 0$, but the converse is **false**. Covariance and correlation detect only *linear* relationships.
+
+*Worked Example:* Let $X$ take values $\{-1, 0, 1\}$ with equal probability $\frac{1}{3}$ each, and define $Y = X^2$. Clearly $Y$ is completely determined by $X$—knowing $X$ determines $Y$ with $100\%$ certainty—so $X$ and $Y$ are strongly dependent. Yet:
+- $E[X] = \frac{-1 + 0 + 1}{3} = 0$
+- $E[XY] = E[X^3] = \frac{(-1)^3 + 0^3 + 1^3}{3} = 0$
+- $\text{Cov}(X, Y) = E[XY] - E[X]\,E[Y] = 0 - 0 = 0 \implies \rho_{X,Y} = 0$
+
+Because the upward and downward halves of the parabola cancel symmetrically, the linear correlation is exactly zero despite perfect nonlinear dependence.
+
+### Pitfall 2: Correlation Does Not Imply Causation
+A strong correlation between $X$ and $Y$ does not mean $X$ causes $Y$. Often a third variable—a **confounder**—drives both.
+
+*Example:* Monthly ice cream sales and drowning incidents show a strong positive correlation across the year. Neither causes the other; both increase during hot summer months because warm weather leads more people to buy ice cream and more people to swim. In clinical research, distinguishing correlation from causation is the core reason randomized controlled trials are required.
+
+```{=html}
+<div class="interactive-widget">
+  <h4>Figure 3 · Linear Association vs. Exact Nonlinear Dependence ($\rho = 0$)</h4>
+  <div class="rel-grid">
+    <figure class="rel-card">
+      <svg viewBox="0 0 250 155" role="img" aria-label="Linear scatter plot with positive correlation">
+        <line x1="24" y1="132" x2="234" y2="132" stroke="#202126" stroke-width="1.1"/>
+        <line x1="24" y1="20" x2="24" y2="132" stroke="#202126" stroke-width="1.1"/>
+        <line x1="36" y1="120" x2="220" y2="30" stroke="#cc2446" stroke-width="1.4" stroke-dasharray="4 3"/>
+        <circle cx="48" cy="116" r="3.5" fill="#202126"/>
+        <circle cx="64" cy="102" r="3.5" fill="#202126"/>
+        <circle cx="82" cy="100" r="3.5" fill="#202126"/>
+        <circle cx="96" cy="86" r="3.5" fill="#202126"/>
+        <circle cx="114" cy="88" r="3.5" fill="#202126"/>
+        <circle cx="132" cy="70" r="3.5" fill="#202126"/>
+        <circle cx="150" cy="68" r="3.5" fill="#202126"/>
+        <circle cx="168" cy="52" r="3.5" fill="#202126"/>
+        <circle cx="188" cy="48" r="3.5" fill="#202126"/>
+        <circle cx="206" cy="36" r="3.5" fill="#202126"/>
+        <text x="129" y="15" text-anchor="middle" font-size="11" font-weight="700" fill="#202126">Linear: ρ ≈ +0.96</text>
+      </svg>
+      <figcaption>Strong linear trend captured by $\rho$.</figcaption>
+    </figure>
+    <figure class="rel-card">
+      <svg viewBox="0 0 250 155" role="img" aria-label="Deterministic parabola Y = X squared with zero correlation">
+        <line x1="24" y1="132" x2="234" y2="132" stroke="#202126" stroke-width="1.1"/>
+        <line x1="24" y1="20" x2="24" y2="132" stroke="#202126" stroke-width="1.1"/>
+        <line x1="36" y1="84" x2="222" y2="84" stroke="#cc2446" stroke-width="1.4" stroke-dasharray="4 3"/>
+        <circle cx="48" cy="36" r="3.5" fill="#202126"/>
+        <circle cx="68" cy="68" r="3.5" fill="#202126"/>
+        <circle cx="88" cy="96" r="3.5" fill="#202126"/>
+        <circle cx="108" cy="116" r="3.5" fill="#202126"/>
+        <circle cx="129" cy="124" r="3.5" fill="#202126"/>
+        <circle cx="150" cy="116" r="3.5" fill="#202126"/>
+        <circle cx="170" cy="96" r="3.5" fill="#202126"/>
+        <circle cx="190" cy="68" r="3.5" fill="#202126"/>
+        <circle cx="210" cy="36" r="3.5" fill="#202126"/>
+        <text x="129" y="15" text-anchor="middle" font-size="11" font-weight="700" fill="#cc2446">Y = X²: ρ = 0.00</text>
+      </svg>
+      <figcaption>Exact dependence, yet zero linear correlation.</figcaption>
+    </figure>
+  </div>
+</div>
+```
+
+## 6. Summary Reference {#summary-reference}
+
+| Concept | Formula | Key Takeaway |
+| :--- | :--- | :--- |
+| Joint distribution | $p(x, y)$ or $f(x, y)$ | Describes $(X, Y)$ simultaneously; total sum/volume equals $1$ |
+| Marginal distribution | $p_X(x) = \sum_y p(x, y)$ | Recovers one variable by summing/integrating out the other |
+| Conditional distribution | $p_{Y \mid X}(y \mid x) = \frac{p(x, y)}{p_X(x)}$ | Distribution of $Y$ restricted to a fixed value of $X$ |
+| Independence | $p(x, y) = p_X(x)\,p_Y(y)$ | Joint distribution factors into the product of marginals |
+| Covariance | $\text{Cov}(X, Y) = E[XY] - E[X]E[Y]$ | Sign shows linear direction; magnitude depends on units |
+| Variance of a sum | $\text{Var}(X + Y) = \text{Var}(X) + \text{Var}(Y) + 2\,\text{Cov}(X, Y)$ | Reduces to $\text{Var}(X) + \text{Var}(Y)$ when uncorrelated |
+| Correlation | $\rho_{X,Y} = \frac{\text{Cov}(X, Y)}{\sigma_X \sigma_Y}$ | Scale-invariant linear association bounded in $[-1, 1]$ |
+
+```{=html}
+<script src="../../../assets/joint-widgets.js"></script>
+```
