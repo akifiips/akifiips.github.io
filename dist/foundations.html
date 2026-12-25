@@ -42,14 +42,30 @@
 
 <main class="site-main" id="quarto-document-content">
   <h1>Statistics Foundations</h1>
-  <p class="page-deck">Core statistical ideas explained in plain language, paired with interactive HTML illustrations you can play with directly in the browser.</p>
-  <div class="planned-panel">
-    <h2>First articles coming soon</h2>
-    <p>This new section is dedicated to building intuition from the ground up — no heavy notation before the picture makes sense.</p>
+  <p class="page-deck">Core statistical ideas explained concisely with examples and interactive HTML illustrations.</p>
+  <div class="filters" role="group" aria-label="Filter foundations articles by topic">
+    <button class="filter" type="button" data-filter="all" aria-pressed="true">All</button>
+    <button class="filter" type="button" data-filter="Probability" aria-pressed="false">Probability</button>
+    <button class="filter" type="button" data-filter="Distributions" aria-pressed="false">Distributions</button>
+    <button class="filter" type="button" data-filter="Sampling &amp; CLT" aria-pressed="false">Sampling &amp; CLT</button>
+    <button class="filter" type="button" data-filter="Likelihood" aria-pressed="false">Likelihood</button>
+  </div>
+  <div id="articles">
+  <article class="post-row" data-categories="Foundations|Probability">
+    <time class="post-date" datetime="2026-12-25">25 Dec 2026</time>
+    <div>
+      <a class="post-title" href="posts/foundations/probability/index.html">Introduction to Probability</a>
+      <p class="post-description">A concise, visual introduction to probability: experiments, sample spaces, types of events, probability approaches, axioms, addition and multiplication rules, conditional probability, the law of total probability, and Bayes' theorem.</p>
+      <div class="tags"><span class="tag">Foundations</span><span class="tag">Probability</span></div>
+    </div>
+  </article>
+  </div>
+  <div class="planned-panel" style="margin-top: 40px;">
+    <h2>Upcoming in Statistics Foundations</h2>
     <ul class="planned-list">
-      <li><strong>The Central Limit Theorem</strong> <span>— watching skewed distributions turn normal as sample size grows</span></li>
-      <li><strong>Likelihood &amp; Maximum Likelihood</strong> <span>— sliding parameters to see what the data support</span></li>
       <li><strong>Probability Distributions</strong> <span>— Normal, Binomial, Poisson, Beta, and how they connect</span></li>
+      <li><strong>The Central Limit Theorem</strong> <span>— watching sample means converge to normality</span></li>
+      <li><strong>Likelihood &amp; Maximum Likelihood</strong> <span>— evaluating parameter values against observed data</span></li>
       <li><strong>p-values &amp; Confidence Intervals</strong> <span>— repeated sampling made visual</span></li>
     </ul>
   </div>

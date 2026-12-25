@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Introduction to Probability — Akif Mustafa</title>
+<meta name="description" content="A concise, visual introduction to probability: experiments, sample spaces, types of events, probability approaches, axioms, addition and multiplication rules, conditional probability, the law of total probability, and Bayes' theorem.">
+<link rel="canonical" href="https://akifiips.github.io/posts/foundations/probability/index.html">
+<link rel="icon" type="image/svg+xml" href="../../../assets/favicon.svg">
+<link rel="alternate" type="application/rss+xml" title="Akif Mustafa RSS" href="../../../index.xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Introduction to Probability">
+<meta property="og:description" content="A concise, visual introduction to probability: experiments, sample spaces, types of events, probability approaches, axioms, addition and multiplication rules, conditional probability, the law of total probability, and Bayes' theorem.">
+<meta property="og:url" content="https://akifiips.github.io/posts/foundations/probability/index.html">
+<meta property="og:image" content="https://akifiips.github.io/assets/profile.jpg">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Introduction to Probability">
+<meta name="twitter:description" content="A concise, visual introduction to probability: experiments, sample spaces, types of events, probability approaches, axioms, addition and multiplication rules, conditional probability, the law of total probability, and Bayes' theorem.">
+<meta name="twitter:image" content="https://akifiips.github.io/assets/profile.jpg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#quarto-document-content">Skip to content</a>
+<header class="site-header">
+  <div class="header-left">
+    <a class="identity" href="../../../index.html" data-site-link="index.html">
+      <span class="site-name">Akif Mustafa</span>
+      <span class="site-role">Biostatistician.</span>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="../../../index.html" data-site-link="index.html">Home</a>
+      <a href="../../../foundations.html" data-site-link="foundations.html">Foundations</a>
+      <a href="../../../biostatistics.html" data-site-link="biostatistics.html">Biostatistics</a>
+      <a href="../../../gallery.html" data-site-link="gallery.html">Gallery</a>
+    </nav>
+  </div>
+  <button class="search-button" type="button" aria-label="Search articles" aria-haspopup="dialog">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 6 6"/></svg>
+    <span class="search-label">Search</span>
+  </button>
+</header>
+
+<div id="quarto-content">
+<main class="content" id="quarto-document-content">
+<header id="title-block-header" class="quarto-title-block default">
+  <div class="quarto-title">
+    <h1 class="title">Introduction to Probability</h1>
+    <p class="subtitle lead">Definitions, sample spaces, rules, conditional probability, and Bayes' theorem — explained concisely with examples and visual illustrations</p>
+  </div>
+  <div class="quarto-title-meta">
+    <div><div class="quarto-title-meta-contents"><p>Akif Mustafa · <time datetime="2026-12-25">25 Dec 2026</time> · Statistics Foundations</p></div></div>
+  </div>
+</header>
+
+<details class="article-toc"><summary>Table of contents</summary>
+<nav id="TOC" role="doc-toc" class="toc-active">
+  <h2 id="toc-title">Table of contents</h2>
+  <ul>
+    <li><a href="#basic-definitions"><span class="header-section-number">1</span> Basic Definitions</a></li>
+    <li><a href="#types-of-events"><span class="header-section-number">2</span> Types of Events</a></li>
+    <li><a href="#approaches-to-probability"><span class="header-section-number">3</span> Approaches to Probability</a></li>
+    <li><a href="#axioms-and-basic-rules"><span class="header-section-number">4</span> Axioms and Basic Rules of Probability</a></li>
+    <li><a href="#conditional-probability-and-independence"><span class="header-section-number">5</span> Conditional Probability and Independence</a></li>
+    <li><a href="#law-of-total-probability"><span class="header-section-number">6</span> Law of Total Probability</a></li>
+    <li><a href="#bayes-rule"><span class="header-section-number">7</span> Bayes' Rule</a></li>
+    <li><a href="#summary-reference"><span class="header-section-number">8</span> Summary Reference</a></li>
+  </ul>
+</nav>
+</details>
+
+<p>Probability is the branch of mathematics that quantifies uncertainty. It assigns a number between $0$ and $1$ to every possible event, where $0$ indicates impossibility and $1$ indicates certainty. Every statistical method—from confidence intervals to clinical trial designs—rests on the concepts below.</p>
+
+<section id="basic-definitions" class="level2">
+<h2>1. Basic Definitions</h2>
+<ul>
+  <li><strong>Random Experiment:</strong> A procedure whose outcome cannot be predicted with certainty in advance, even when repeated under identical conditions.<br><em>Example:</em> Tossing a fair coin, or recording whether a patient responds to a new treatment.</li>
+  <li><strong>Outcome:</strong> A single possible result of a random experiment.<br><em>Example:</em> Observing $\text{Heads}$ on a coin toss.</li>
+  <li><strong>Sample Space ($S$):</strong> The set of all possible outcomes of a random experiment.<br><em>Example:</em> For a standard six-sided die, $S = \{1, 2, 3, 4, 5, 6\}$.</li>
+  <li><strong>Event ($E$):</strong> Any subset of the sample space representing one or more outcomes of interest.<br><em>Example:</em> Rolling an even number is the event $E = \{2, 4, 6\} \subseteq S$.</li>
+  <li><strong>Probability ($P(E)$):</strong> A numerical measure between $0$ and $1$ representing the likelihood that event $E$ occurs.<br><em>Example:</em> For a fair coin, $P(\text{Heads}) = 0.5$.</li>
+</ul>
+
+<div class="interactive-widget" id="widget-sample-space">
+  <h4>Figure 1 · Interactive Sample Space (Two Fair Dice, $|S| = 36$)</h4>
+  <p class="widget-note">Select a preset or click individual cells to define an event $E \subseteq S$.</p>
+  <div class="interactive-controls">
+    <button type="button" class="w-btn" data-preset="sum7">Sum = 7</button>
+    <button type="button" class="w-btn" data-preset="has6">At least one 6</button>
+    <button type="button" class="w-btn" data-preset="bothEven">Both even</button>
+    <button type="button" class="w-btn" data-preset="sum10">Sum ≥ 10</button>
+    <button type="button" class="w-btn" data-preset="clear">Clear</button>
+  </div>
+  <div class="dice-layout">
+    <div id="dice-grid" class="dice-grid" role="group" aria-label="6 by 6 two-dice sample space"></div>
+    <div class="widget-readout" id="dice-readout" aria-live="polite"></div>
+  </div>
+</div>
+</section>
+
+<section id="types-of-events" class="level2">
+<h2>2. Types of Events</h2>
+<p>Events are classified by the number of outcomes they contain and how they relate to one another within $S$.</p>
+<ul>
+  <li><strong>Simple Event:</strong> An event consisting of a single outcome.<br><em>Example:</em> Rolling a $4$ on a die, $E = \{4\}$.</li>
+  <li><strong>Compound Event:</strong> An event consisting of two or more outcomes.<br><em>Example:</em> Rolling an odd number, $E = \{1, 3, 5\}$.</li>
+  <li><strong>Complementary Event ($E^c$):</strong> The set of all outcomes in $S$ that are not in $E$.<br><em>Example:</em> If $E = \{6\}$, then $E^c = \{1, 2, 3, 4, 5\}$.</li>
+  <li><strong>Mutually Exclusive (Disjoint) Events:</strong> Two events that cannot occur simultaneously, so $A \cap B = \emptyset$.<br><em>Example:</em> Drawing a heart and drawing a spade on a single card draw.</li>
+  <li><strong>Exhaustive Events:</strong> A collection of events whose union equals the entire sample space, $A_1 \cup A_2 \cup \dots \cup A_k = S$.<br><em>Example:</em> On a die roll, $A_1 = \{1, 3, 5\}$ (odd) and $A_2 = \{2, 4, 6\}$ (even) are exhaustive.</li>
+  <li><strong>Independent Events:</strong> Events where the occurrence of one does not change the probability of the other.<br><em>Example:</em> Tossing a coin and rolling a die.</li>
+  <li><strong>Dependent Events:</strong> Events where the occurrence of one alters the probability of the other.<br><em>Example:</em> Drawing two cards from a deck without replacement.</li>
+</ul>
+
+<div class="interactive-widget">
+  <h4>Figure 2 · Relationships Between Events in a Sample Space $S$</h4>
+  <div class="rel-grid">
+    <figure class="rel-card">
+      <svg viewBox="0 0 180 110" role="img" aria-label="Complementary events E and E complement">
+        <rect x="6" y="6" width="168" height="98" rx="4" fill="#f0f0f3" stroke="#202126" stroke-width="1.2"/>
+        <circle cx="78" cy="55" r="30" fill="#cc244626" stroke="#cc2446" stroke-width="1.6"/>
+        <text x="78" y="59" text-anchor="middle" font-size="13" font-weight="700" fill="#cc2446">E</text>
+        <text x="148" y="26" text-anchor="middle" font-size="12" fill="#65666f">Eᶜ</text>
+        <text x="18" y="22" font-size="11" fill="#65666f">S</text>
+      </svg>
+      <figcaption><strong>Complementary</strong><br>$E \cup E^c = S$, $E \cap E^c = \emptyset$</figcaption>
+    </figure>
+    <figure class="rel-card">
+      <svg viewBox="0 0 180 110" role="img" aria-label="Mutually exclusive events A and B">
+        <rect x="6" y="6" width="168" height="98" rx="4" fill="#fafafa" stroke="#202126" stroke-width="1.2"/>
+        <circle cx="56" cy="56" r="26" fill="#cc244622" stroke="#cc2446" stroke-width="1.6"/>
+        <circle cx="124" cy="56" r="26" fill="#20212618" stroke="#202126" stroke-width="1.6"/>
+        <text x="56" y="60" text-anchor="middle" font-size="13" font-weight="700" fill="#cc2446">A</text>
+        <text x="124" y="60" text-anchor="middle" font-size="13" font-weight="700" fill="#202126">B</text>
+        <text x="18" y="22" font-size="11" fill="#65666f">S</text>
+      </svg>
+      <figcaption><strong>Mutually Exclusive</strong><br>$A \cap B = \emptyset$</figcaption>
+    </figure>
+    <figure class="rel-card">
+      <svg viewBox="0 0 180 110" role="img" aria-label="Exhaustive partition of sample space S into A1, A2, A3">
+        <rect x="6" y="6" width="56" height="98" fill="#cc244618" stroke="#202126" stroke-width="1.2"/>
+        <rect x="62" y="6" width="56" height="98" fill="#f0f0f3" stroke="#202126" stroke-width="1.2"/>
+        <rect x="118" y="6" width="56" height="98" fill="#20212612" stroke="#202126" stroke-width="1.2"/>
+        <text x="34" y="59" text-anchor="middle" font-size="12" font-weight="700" fill="#cc2446">A₁</text>
+        <text x="90" y="59" text-anchor="middle" font-size="12" font-weight="700" fill="#202126">A₂</text>
+        <text x="146" y="59" text-anchor="middle" font-size="12" font-weight="700" fill="#202126">A₃</text>
+      </svg>
+      <figcaption><strong>Exhaustive Partition</strong><br>$A_1 \cup A_2 \cup A_3 = S$</figcaption>
+    </figure>
+    <figure class="rel-card">
+      <svg viewBox="0 0 180 110" role="img" aria-label="Overlapping events A and B with non-empty intersection">
+        <rect x="6" y="6" width="168" height="98" rx="4" fill="#fafafa" stroke="#202126" stroke-width="1.2"/>
+        <circle cx="72" cy="56" r="28" fill="#cc244622" stroke="#cc2446" stroke-width="1.6"/>
+        <circle cx="108" cy="56" r="28" fill="#20212618" stroke="#202126" stroke-width="1.6"/>
+        <text x="58" y="60" text-anchor="middle" font-size="13" font-weight="700" fill="#cc2446">A</text>
+        <text x="122" y="60" text-anchor="middle" font-size="13" font-weight="700" fill="#202126">B</text>
+        <text x="90" y="60" text-anchor="middle" font-size="10" fill="#202126">A∩B</text>
+        <text x="18" y="22" font-size="11" fill="#65666f">S</text>
+      </svg>
+      <figcaption><strong>Overlapping</strong><br>$A \cap B \ne \emptyset$</figcaption>
+    </figure>
+  </div>
+</div>
+</section>
+
+<section id="approaches-to-probability" class="level2">
+<h2>3. Approaches to Probability</h2>
+<p>Four standard approaches are used to define and interpret probability.</p>
+<ol>
+  <li><strong>Classical (A Priori) Probability:</strong> Used when a sample space has finitely many equally likely outcomes: $$P(E) = \frac{|E|}{|S|}$$ <em>Example:</em> Drawing an Ace from a standard 52-card deck gives $P(\text{Ace}) = \frac{4}{52} \approx 0.077$.</li>
+  <li><strong>Empirical (Frequentist) Probability:</strong> Defined as the long-run relative frequency of an event in repeated independent trials: $$P(E) \approx \frac{n_E}{n}$$ <em>Example:</em> If $42$ out of $200$ patients respond to a therapy, the empirical response probability is $\frac{42}{200} = 0.21$.</li>
+  <li><strong>Subjective (Bayesian) Probability:</strong> Represents an individual's degree of belief in an event, based on prior knowledge and updated as new data arrive.<br><em>Example:</em> Before a clinical trial begins, an investigator assigns a prior probability of $0.60$ that a new drug improves survival over standard care.</li>
+  <li><strong>Axiomatic (Kolmogorov) Probability:</strong> Defines probability mathematically as any function $P$ on subsets of $S$ that satisfies three axioms (Section 4), unifying all interpretations above.<br><em>Example:</em> Assigning $P(A) = 0.5$, $P(B) = 0.3$, and $P(C) = 0.2$ to three disjoint outcomes in $S = \{A, B, C\}$.</li>
+</ol>
+
+<div class="interactive-widget" id="widget-coin">
+  <h4>Figure 3 · Empirical vs. Classical Probability (Fair Coin Toss)</h4>
+  <p class="widget-note">Simulate repeated coin tosses and observe the empirical proportion of Heads converge toward the classical value of $0.50$.</p>
+  <div class="interactive-controls">
+    <button type="button" class="w-btn" data-flips="1">Toss 1</button>
+    <button type="button" class="w-btn" data-flips="20">Toss 20</button>
+    <button type="button" class="w-btn" data-flips="200">Toss 200</button>
+    <button type="button" class="w-btn" data-flips="0">Reset</button>
+  </div>
+  <canvas id="coin-canvas" width="760" height="220" aria-label="Running proportion of heads across coin tosses"></canvas>
+  <div class="widget-readout" id="coin-readout" aria-live="polite"></div>
+</div>
+</section>
+
+<section id="axioms-and-basic-rules" class="level2">
+<h2>4. Axioms and Basic Rules of Probability</h2>
+<h3>The Three Axioms</h3>
+<ol>
+  <li><strong>Non-negativity:</strong> $P(E) \ge 0$ for every event $E$.<br><em>Example:</em> A probability cannot be negative, such as $-0.2$.</li>
+  <li><strong>Normalization:</strong> $P(S) = 1$.<br><em>Example:</em> On a six-sided die, $P(\{1, 2, 3, 4, 5, 6\}) = 1$.</li>
+  <li><strong>Additivity for Mutually Exclusive Events:</strong> If $A \cap B = \emptyset$, then $P(A \cup B) = P(A) + P(B)$.<br><em>Example:</em> On a die roll, $P(1 \text{ or } 6) = \frac{1}{6} + \frac{1}{6} = \frac{1}{3}$.</li>
+</ol>
+
+<h3>Core Rules Derived from the Axioms</h3>
+<ul>
+  <li><strong>Bounds:</strong> $0 \le P(E) \le 1$.<br><em>Example:</em> An impossible event has probability $0$; a certain event has probability $1$.</li>
+  <li><strong>Complement Rule:</strong> $P(E^c) = 1 - P(E)$.<br><em>Example:</em> If the probability of rain is $0.30$, the probability of no rain is $1 - 0.30 = 0.70$.</li>
+  <li><strong>General Addition Rule ($A \cup B$):</strong> $$P(A \cup B) = P(A) + P(B) - P(A \cap B)$$ <em>Example:</em> Drawing a King or a Heart from a 52-card deck: $\frac{4}{52} + \frac{13}{52} - \frac{1}{52} = \frac{16}{52} \approx 0.308$.</li>
+  <li><strong>Multiplication Rule ($A \cap B$):</strong>
+    <ul>
+      <li><em>For independent events:</em> $P(A \cap B) = P(A)\, P(B)$.<br><em>Example:</em> Two fair coin tosses both landing Heads: $0.5 \times 0.5 = 0.25$.</li>
+      <li><em>For general (dependent) events:</em> $P(A \cap B) = P(B)\, P(A \mid B)$.<br><em>Example:</em> Drawing two Aces without replacement: $\frac{4}{52} \times \frac{3}{51} \approx 0.0045$.</li>
+    </ul>
+  </li>
+</ul>
+
+<div class="interactive-widget" id="widget-venn">
+  <h4>Figure 4 · Interactive Addition and Complement Rules</h4>
+  <div class="interactive-controls">
+    <label>P(A): <input type="range" id="venn-pa" min="0.10" max="0.70" step="0.05" value="0.40"> <strong id="venn-pa-val">0.40</strong></label>
+    <label>P(B): <input type="range" id="venn-pb" min="0.10" max="0.70" step="0.05" value="0.35"> <strong id="venn-pb-val">0.35</strong></label>
+    <label>P(A ∩ B): <input type="range" id="venn-pab" min="0.00" max="0.35" step="0.05" value="0.15"> <strong id="venn-pab-val">0.15</strong></label>
+  </div>
+  <div class="interactive-controls">
+    <button type="button" class="w-btn active" data-vmode="union">Highlight A ∪ B</button>
+    <button type="button" class="w-btn" data-vmode="inter">Highlight A ∩ B</button>
+    <button type="button" class="w-btn" data-vmode="comp">Highlight Aᶜ</button>
+    <button type="button" class="w-btn" data-vmode="disjoint">Set Mutually Exclusive</button>
+  </div>
+  <svg id="venn-svg" viewBox="0 0 420 190" role="img" aria-label="Interactive Venn diagram of events A and B"></svg>
+  <div class="widget-readout" id="venn-readout" aria-live="polite"></div>
+</div>
+</section>
+
+<section id="conditional-probability-and-independence" class="level2">
+<h2>5. Conditional Probability and Independence</h2>
+<p><strong>Conditional probability</strong> is the probability that event $A$ occurs given that event $B$ has already occurred. For $P(B) > 0$:</p>
+$$P(A \mid B) = \frac{P(A \cap B)}{P(B)}$$
+<p>Conditioning restricts the sample space from $S$ to $B$.<br><em>Example:</em> Among $100$ trial participants, $40$ receive Drug X, $20$ recover overall, and $12$ of those on Drug X recover. Then:</p>
+$$P(\text{Recover} \mid \text{Drug X}) = \frac{12}{40} = 0.30$$
+
+<h3>Formal Criterion for Independence</h3>
+<p>Events $A$ and $B$ are <strong>independent</strong> if and only if knowing $B$ does not alter the probability of $A$:</p>
+$$P(A \mid B) = P(A) \iff P(A \cap B) = P(A)\, P(B)$$
+<p><em>Example:</em> In a 52-card deck, $P(\text{Queen}) = \frac{4}{52} = \frac{1}{13}$ and $P(\text{Queen} \mid \text{Red}) = \frac{2}{26} = \frac{1}{13}$. Suit color and rank are therefore independent.</p>
+
+<h3>Independence vs. Mutual Exclusivity</h3>
+<p>Two events with positive probabilities ($P(A) > 0$ and $P(B) > 0$) <strong>cannot</strong> be both mutually exclusive and independent. If they are mutually exclusive, then $P(A \cap B) = 0$, which forces $P(A \mid B) = 0 \ne P(A)$.<br><em>Example:</em> On a single die roll, rolling a $2$ and rolling a $5$ are mutually exclusive—knowing a $5$ occurred guarantees a $2$ did not, so they are dependent.</p>
+
+<div class="interactive-widget" id="widget-cond">
+  <h4>Figure 5 · Conditional Probability as a Restricted Sample Space ($n = 100$)</h4>
+  <p class="widget-note">Click a condition to restrict the sample space to a single row or column.</p>
+  <div class="interactive-controls">
+    <button type="button" class="w-btn active" data-cond="all">All patients (S)</button>
+    <button type="button" class="w-btn" data-cond="drug">Given Drug X</button>
+    <button type="button" class="w-btn" data-cond="ctrl">Given Control</button>
+    <button type="button" class="w-btn" data-cond="rec">Given Recovered</button>
+  </div>
+  <div class="article-table" style="margin: 12px 0;" role="region" aria-label="Conditional probability contingency table" tabindex="0">
+    <table class="cond-table" id="cond-table">
+      <thead>
+        <tr><th>Group</th><th>Recovered</th><th>Not Recovered</th><th>Total</th></tr>
+      </thead>
+      <tbody>
+        <tr data-row="drug"><td><strong>Drug X</strong></td><td data-cell="drug-rec">12</td><td data-cell="drug-no">28</td><td data-cell="drug-tot">40</td></tr>
+        <tr data-row="ctrl"><td><strong>Control</strong></td><td data-cell="ctrl-rec">8</td><td data-cell="ctrl-no">52</td><td data-cell="ctrl-tot">60</td></tr>
+        <tr data-row="tot"><td><strong>Total</strong></td><td data-cell="tot-rec">20</td><td data-cell="tot-no">80</td><td data-cell="tot-tot">100</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="widget-readout" id="cond-readout" aria-live="polite"></div>
+</div>
+</section>
+
+<section id="law-of-total-probability" class="level2">
+<h2>6. Law of Total Probability</h2>
+<p>Suppose events $B_1, B_2, \dots, B_k$ form a mutually exclusive and exhaustive partition of $S$. The <strong>Law of Total Probability</strong> computes the overall probability of an event $A$ by combining its conditional probabilities across all partitions:</p>
+$$P(A) = \sum_{i=1}^{k} P(A \mid B_i)\, P(B_i)$$
+<p><em>Example:</em> A manufacturer sources components from two factories. Factory 1 supplies $60\%$ of parts with a $2\%$ defect rate. Factory 2 supplies $40\%$ of parts with a $5\%$ defect rate. The overall probability that a randomly selected part is defective is:</p>
+$$P(\text{Defective}) = (0.60)(0.02) + (0.40)(0.05) = 0.012 + 0.020 = 0.032 \text{ (3.2\%)}$$
+
+<div class="interactive-widget">
+  <h4>Figure 6 · Probability Tree for the Law of Total Probability</h4>
+  <svg viewBox="0 0 640 215" role="img" aria-label="Probability tree diagram for Factory 1 and Factory 2 defect rates">
+    <circle cx="42" cy="108" r="5" fill="#202126"/>
+    <line x1="47" y1="108" x2="210" y2="55" stroke="#202126" stroke-width="1.5"/>
+    <line x1="47" y1="108" x2="210" y2="162" stroke="#202126" stroke-width="1.5"/>
+    <text x="115" y="68" font-size="12" fill="#65666f">0.60</text>
+    <text x="115" y="156" font-size="12" fill="#65666f">0.40</text>
+    <rect x="210" y="38" width="96" height="32" rx="4" fill="#f0f0f3" stroke="#202126" stroke-width="1.2"/>
+    <text x="258" y="59" text-anchor="middle" font-size="12" font-weight="700" fill="#202126">Factory 1</text>
+    <rect x="210" y="146" width="96" height="32" rx="4" fill="#f0f0f3" stroke="#202126" stroke-width="1.2"/>
+    <text x="258" y="167" text-anchor="middle" font-size="12" font-weight="700" fill="#202126">Factory 2</text>
+    <line x1="306" y1="54" x2="438" y2="28" stroke="#cc2446" stroke-width="1.8"/>
+    <line x1="306" y1="54" x2="438" y2="82" stroke="#65666f" stroke-width="1.2"/>
+    <line x1="306" y1="162" x2="438" y2="136" stroke="#cc2446" stroke-width="1.8"/>
+    <line x1="306" y1="162" x2="438" y2="190" stroke="#65666f" stroke-width="1.2"/>
+    <text x="366" y="33" font-size="11" fill="#cc2446">0.02</text>
+    <text x="366" y="80" font-size="11" fill="#65666f">0.98</text>
+    <text x="366" y="141" font-size="11" fill="#cc2446">0.05</text>
+    <text x="366" y="188" font-size="11" fill="#65666f">0.95</text>
+    <text x="448" y="32" font-size="12" font-weight="700" fill="#cc2446">Defective: 0.60 × 0.02 = 0.012</text>
+    <text x="448" y="86" font-size="12" fill="#65666f">OK: 0.60 × 0.98 = 0.588</text>
+    <text x="448" y="140" font-size="12" font-weight="700" fill="#cc2446">Defective: 0.40 × 0.05 = 0.020</text>
+    <text x="448" y="194" font-size="12" fill="#65666f">OK: 0.40 × 0.95 = 0.380</text>
+  </svg>
+  <div class="widget-readout">Total defective probability: <strong>0.012 + 0.020 = 0.032 (3.2%)</strong></div>
+</div>
+</section>
+
+<section id="bayes-rule" class="level2">
+<h2>7. Bayes' Rule</h2>
+<p><strong>Bayes' Rule</strong> (or Bayes' Theorem) reverses conditional probability. It computes $P(B \mid A)$ from $P(A \mid B)$ and the prior probability $P(B)$:</p>
+$$P(B \mid A) = \frac{P(A \mid B)\, P(B)}{P(A)} = \frac{P(A \mid B)\, P(B)}{P(A \mid B)\, P(B) + P(A \mid B^c)\, P(B^c)}$$
+<p>Each term has a standard name:</p>
+<ul>
+  <li><strong>Prior, $P(B)$:</strong> Probability of $B$ before observing $A$.</li>
+  <li><strong>Likelihood, $P(A \mid B)$:</strong> Probability of observing $A$ if $B$ is true.</li>
+  <li><strong>Marginal probability, $P(A)$:</strong> Overall probability of observing $A$ (computed via the Law of Total Probability).</li>
+  <li><strong>Posterior, $P(B \mid A)$:</strong> Updated probability of $B$ after observing $A$.</li>
+</ul>
+
+<h3>Worked Example: Diagnostic Screening</h3>
+<p>A disease has prevalence $P(D) = 0.01$ ($1\%$). A screening test has sensitivity $P(+ \mid D) = 0.90$ and specificity $P(- \mid D^c) = 0.95$, so its false-positive rate is $P(+ \mid D^c) = 0.05$. Given a positive test result, the probability that the patient actually has the disease is:</p>
+$$P(D \mid +) = \frac{0.90 \times 0.01}{(0.90 \times 0.01) + (0.05 \times 0.99)} = \frac{0.009}{0.0585} \approx 0.154 \text{ (15.4\%)}$$
+<p>Because the disease is rare, false positives outnumber true positives even when the test is accurate. Adjust the sliders below to see how prevalence, sensitivity, and specificity affect the posterior probability.</p>
+
+<div class="interactive-widget" id="widget-bayes">
+  <h4>Figure 7 · Interactive Bayes' Rule Explorer (200-Person Population)</h4>
+  <div class="interactive-controls">
+    <label>Prevalence P(D): <input type="range" id="b-prev" min="0.5" max="30" step="0.5" value="1"> <strong id="b-prev-val">1.0%</strong></label>
+    <label>Sensitivity P(+|D): <input type="range" id="b-sens" min="50" max="99" step="1" value="90"> <strong id="b-sens-val">90%</strong></label>
+    <label>Specificity P(-|Dᶜ): <input type="range" id="b-spec" min="50" max="99" step="1" value="95"> <strong id="b-spec-val">95%</strong></label>
+  </div>
+  <svg id="bayes-svg" viewBox="0 0 520 220" role="img" aria-label="Natural frequency dot grid for Bayes' theorem"></svg>
+  <div class="bayes-legend">
+    <span><i style="background:#cc2446"></i> True Positive (D, +)</span>
+    <span><i style="background:#e69b5a"></i> False Positive (Dᶜ, +)</span>
+    <span><i style="background:#202126"></i> False Negative (D, −)</span>
+    <span><i style="background:#d5d6dc"></i> True Negative (Dᶜ, −)</span>
+  </div>
+  <div class="widget-readout" id="bayes-readout" aria-live="polite"></div>
+</div>
+</section>
+
+<section id="summary-reference" class="level2">
+<h2>8. Summary Reference</h2>
+<div class="article-table" role="region" aria-label="Probability summary reference table" tabindex="0">
+  <table class="summary-table">
+    <thead>
+      <tr><th>Concept</th><th>Formula</th><th>Interpretation</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Classical probability</td><td>$P(E) = \frac{|E|}{|S|}$</td><td>Ratio of favorable to equally likely outcomes</td></tr>
+      <tr><td>Bounds</td><td>$0 \le P(E) \le 1$</td><td>Impossible ($0$) to certain ($1$)</td></tr>
+      <tr><td>Complement rule</td><td>$P(E^c) = 1 - P(E)$</td><td>Probability that $E$ does not occur</td></tr>
+      <tr><td>Addition rule</td><td>$P(A \cup B) = P(A) + P(B) - P(A \cap B)$</td><td>Probability that $A$ or $B$ (or both) occur</td></tr>
+      <tr><td>Multiplication rule</td><td>$P(A \cap B) = P(B)\, P(A \mid B)$</td><td>Probability that both $A$ and $B$ occur</td></tr>
+      <tr><td>Independence</td><td>$P(A \mid B) = P(A)$</td><td>Occurrence of $B$ does not affect $A$</td></tr>
+      <tr><td>Conditional probability</td><td>$P(A \mid B) = \frac{P(A \cap B)}{P(B)}$</td><td>Probability of $A$ within the restricted space $B$</td></tr>
+      <tr><td>Law of total probability</td><td>$P(A) = \sum_i P(A \mid B_i)\, P(B_i)$</td><td>Overall probability across a partition of $S$</td></tr>
+      <tr><td>Bayes' rule</td><td>$P(B \mid A) = \frac{P(A \mid B)\, P(B)}{P(A)}$</td><td>Posterior probability after observing evidence $A$</td></tr>
+    </tbody>
+  </table>
+</div>
+</section>
+
+</main>
+</div>
+
+<footer class="site-footer">
+  <span>© Akif Mustafa</span>
+  <span><a href="https://www.linkedin.com/in/akif-mustafa-665b0712a/">LinkedIn</a> · <a href="https://medium.com/@akif.iips">Medium</a> · <a href="https://www.researchgate.net/profile/Akif-Mustafa">ResearchGate</a></span>
+</footer>
+<dialog class="search-dialog" aria-labelledby="search-title">
+  <div class="search-top">
+    <h2 id="search-title">Search articles</h2>
+    <button class="search-close" type="button" aria-label="Close search">×</button>
+  </div>
+  <label class="visually-hidden" for="article-search">Search articles</label>
+  <input class="search-input" id="article-search" type="search" placeholder="Try RMST, Bayesian, crossover, or FDA…" autocomplete="off">
+  <p class="search-status" role="status">Search articles by topic, method, or keyword.</p>
+  <ul class="search-results"></ul>
+</dialog>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/probability-widgets.js"></script>
+</body>
+</html>

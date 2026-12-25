@@ -421,9 +421,103 @@ mjx-container[display=true] { overflow-x: auto; overflow-y: hidden; padding: 8px
   border-radius: 6px;
   background: var(--surface);
 }
-.interactive-widget h4 { font-size: 15px; margin: 0 0 12px; }
-.interactive-controls { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; margin-bottom: 14px; font-size: 13px; color: var(--muted); }
+.interactive-widget h4 { font-size: 15px; margin: 0 0 8px; }
+.widget-note { font-size: 13px; color: var(--muted); margin: 0 0 14px; line-height: 1.6; }
+.interactive-controls { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; margin-bottom: 14px; font-size: 13px; color: var(--muted); }
+.interactive-controls label { display: inline-flex; align-items: center; gap: 6px; }
+.interactive-controls input[type="range"] { accent-color: var(--accent); cursor: pointer; }
 .interactive-widget canvas, .interactive-widget svg { max-width: 100%; height: auto; display: block; }
+.w-btn {
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 12px;
+  padding: 5px 11px;
+  border-radius: 3px;
+}
+.w-btn:hover, .w-btn.active {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+.widget-readout {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.65;
+}
+.widget-readout strong { color: var(--ink); }
+
+/* Sample space 6x6 grid */
+.dice-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 5px;
+  max-width: 390px;
+}
+.dice-cell {
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--muted);
+  font-size: 12px;
+  padding: 7px 2px;
+  border-radius: 3px;
+  text-align: center;
+}
+.dice-cell:hover { border-color: var(--accent); color: var(--ink); }
+.dice-cell.is-on {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+/* Event relationship 4-card SVG grid */
+.rel-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.rel-card { margin: 0 !important; text-align: center; }
+.rel-card figcaption { margin-top: 6px; font-size: 12px !important; line-height: 1.5; }
+@media (max-width: 520px) { .rel-grid { grid-template-columns: 1fr; } }
+
+/* Conditional probability interactive table */
+.cond-table { width: 100%; border-collapse: collapse; min-width: 360px; }
+.cond-table th, .cond-table td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  transition: opacity 0.15s ease, background 0.15s ease;
+}
+.cond-table th { background: var(--soft); font-weight: 600; }
+.cond-table .is-dim { opacity: 0.28; }
+.cond-table .is-focus { background: var(--soft); }
+.cond-table .is-hi { background: #cc244620 !important; color: var(--accent); font-weight: 700; }
+
+/* Bayes legend */
+.bayes-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  margin-top: 12px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.bayes-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.bayes-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; }
+
+/* Summary reference table */
+.summary-table { width: 100%; border-collapse: collapse; min-width: 540px; }
+.summary-table th, .summary-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+.summary-table th { background: var(--soft); font-weight: 600; }
 
 .code-copy-button {
   float: right;
