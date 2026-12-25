@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Random Variables and Probability Distributions — Akif Mustafa</title>
+<meta name="description" content="A concise, visual introduction to random variables and probability distributions: discrete and continuous random variables, PMF, PDF, CDF, expected value, variance, and standard deviation.">
+<link rel="canonical" href="https://akifiips.github.io/posts/foundations/random-variables/index.html">
+<link rel="icon" type="image/svg+xml" href="../../../assets/favicon.svg">
+<link rel="alternate" type="application/rss+xml" title="Akif Mustafa RSS" href="../../../index.xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Random Variables and Probability Distributions">
+<meta property="og:description" content="A concise, visual introduction to random variables and probability distributions: discrete and continuous random variables, PMF, PDF, CDF, expected value, variance, and standard deviation.">
+<meta property="og:url" content="https://akifiips.github.io/posts/foundations/random-variables/index.html">
+<meta property="og:image" content="https://akifiips.github.io/assets/profile.jpg">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Random Variables and Probability Distributions">
+<meta name="twitter:description" content="A concise, visual introduction to random variables and probability distributions: discrete and continuous random variables, PMF, PDF, CDF, expected value, variance, and standard deviation.">
+<meta name="twitter:image" content="https://akifiips.github.io/assets/profile.jpg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#quarto-document-content">Skip to content</a>
+<header class="site-header">
+  <div class="header-left">
+    <a class="identity" href="../../../index.html" data-site-link="index.html">
+      <span class="site-name">Akif Mustafa</span>
+      <span class="site-role">Biostatistician.</span>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="../../../index.html" data-site-link="index.html">Home</a>
+      <a href="../../../foundations.html" data-site-link="foundations.html">Foundations</a>
+      <a href="../../../biostatistics.html" data-site-link="biostatistics.html">Biostatistics</a>
+      <a href="../../../gallery.html" data-site-link="gallery.html">Gallery</a>
+    </nav>
+  </div>
+  <button class="search-button" type="button" aria-label="Search articles" aria-haspopup="dialog">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 6 6"/></svg>
+    <span class="search-label">Search</span>
+  </button>
+</header>
+
+<div id="quarto-content">
+<main class="content" id="quarto-document-content">
+<header id="title-block-header" class="quarto-title-block default">
+  <div class="quarto-title">
+    <h1 class="title">Random Variables and Probability Distributions</h1>
+    <p class="subtitle lead">Discrete and continuous random variables, PMFs, PDFs, CDFs, expectation, and variance — explained concisely with examples and visual illustrations</p>
+  </div>
+  <div class="quarto-title-meta">
+    <div><div class="quarto-title-meta-contents"><p>Akif Mustafa · <time datetime="2026-12-25">25 Dec 2026</time> · Statistics Foundations</p></div></div>
+  </div>
+</header>
+
+<details class="article-toc"><summary>Table of contents</summary>
+<nav id="TOC" role="doc-toc" class="toc-active">
+  <h2 id="toc-title">Table of contents</h2>
+  <ul>
+    <li><a href="#what-is-a-random-variable"><span class="header-section-number">1</span> What Is a Random Variable?</a></li>
+    <li><a href="#discrete-vs-continuous"><span class="header-section-number">2</span> Discrete vs. Continuous Random Variables</a></li>
+    <li><a href="#discrete-pmf"><span class="header-section-number">3</span> Discrete Distributions: Probability Mass Function (PMF)</a></li>
+    <li><a href="#continuous-pdf"><span class="header-section-number">4</span> Continuous Distributions: Probability Density Function (PDF)</a></li>
+    <li><a href="#cdf"><span class="header-section-number">5</span> Cumulative Distribution Function (CDF)</a></li>
+    <li><a href="#expectation-and-variance"><span class="header-section-number">6</span> Expectation, Variance, and Standard Deviation</a></li>
+    <li><a href="#summary-reference"><span class="header-section-number">7</span> Summary Reference</a></li>
+  </ul>
+</nav>
+</details>
+
+<p>A random variable converts the outcomes of a random experiment into numbers. Once outcomes are expressed numerically, we can describe their probabilities using functions, compute averages, and measure variability.</p>
+
+<section id="what-is-a-random-variable" class="level2">
+<h2>1. What Is a Random Variable?</h2>
+<ul>
+  <li><strong>Definition:</strong> A <strong>random variable</strong> $X$ is a real-valued function that assigns a number to every outcome $\omega$ in a sample space $S$: $$X: S \to \mathbb{R}$$</li>
+  <li><strong>Notation:</strong> Uppercase letters ($X, Y$) denote random variables; lowercase letters ($x, y$) denote specific realized values.</li>
+  <li><strong>Probability Distribution:</strong> A rule (table, formula, or curve) that specifies how total probability ($1$) is distributed across the possible values of $X$.</li>
+  <li><strong>Example:</strong> Consider tossing two fair coins. The sample space is $S = \{HH, HT, TH, TT\}$. Define $X$ as the number of Heads observed. Then $X(TT) = 0$, $X(HT) = X(TH) = 1$, and $X(HH) = 2$.</li>
+</ul>
+
+<div class="interactive-widget">
+  <h4>Figure 1 · Mapping a Sample Space $S$ to a Random Variable $X$</h4>
+  <svg viewBox="0 0 640 205" role="img" aria-label="Diagram mapping outcomes HH, HT, TH, TT to values 0, 1, 2 on the number line">
+    <rect x="18" y="22" width="150" height="162" rx="6" fill="#fafafa" stroke="#202126" stroke-width="1.2"/>
+    <text x="93" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="#65666f">Sample Space S</text>
+    <rect x="46" y="54" width="94" height="24" rx="4" fill="#f0f0f3" stroke="#202126" stroke-width="1"/>
+    <text x="93" y="70" text-anchor="middle" font-size="12" fill="#202126">TT</text>
+    <rect x="46" y="86" width="94" height="24" rx="4" fill="#f0f0f3" stroke="#202126" stroke-width="1"/>
+    <text x="93" y="102" text-anchor="middle" font-size="12" fill="#202126">HT</text>
+    <rect x="46" y="118" width="94" height="24" rx="4" fill="#f0f0f3" stroke="#202126" stroke-width="1"/>
+    <text x="93" y="134" text-anchor="middle" font-size="12" fill="#202126">TH</text>
+    <rect x="46" y="150" width="94" height="24" rx="4" fill="#f0f0f3" stroke="#202126" stroke-width="1"/>
+    <text x="93" y="166" text-anchor="middle" font-size="12" fill="#202126">HH</text>
+    <defs>
+      <marker id="arr-rv" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#cc2446"/>
+      </marker>
+    </defs>
+    <line x1="142" y1="66" x2="292" y2="66" stroke="#cc2446" stroke-width="1.5" marker-end="url(#arr-rv)"/>
+    <line x1="142" y1="98" x2="292" y2="112" stroke="#cc2446" stroke-width="1.5" marker-end="url(#arr-rv)"/>
+    <line x1="142" y1="130" x2="292" y2="116" stroke="#cc2446" stroke-width="1.5" marker-end="url(#arr-rv)"/>
+    <line x1="142" y1="162" x2="292" y2="162" stroke="#cc2446" stroke-width="1.5" marker-end="url(#arr-rv)"/>
+    <text x="222" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="#cc2446">X(ω) = # Heads</text>
+    <rect x="302" y="22" width="320" height="162" rx="6" fill="#fafafa" stroke="#202126" stroke-width="1.2"/>
+    <text x="462" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="#65666f">Values of X and Probabilities</text>
+    <circle cx="340" cy="66" r="14" fill="#cc244618" stroke="#cc2446" stroke-width="1.5"/>
+    <text x="340" y="70" text-anchor="middle" font-size="12" font-weight="700" fill="#cc2446">0</text>
+    <text x="372" y="70" font-size="12" fill="#202126">P(X = 0) = 1/4 = 0.25</text>
+    <circle cx="340" cy="114" r="14" fill="#cc244618" stroke="#cc2446" stroke-width="1.5"/>
+    <text x="340" y="118" text-anchor="middle" font-size="12" font-weight="700" fill="#cc2446">1</text>
+    <text x="372" y="118" font-size="12" fill="#202126">P(X = 1) = 2/4 = 0.50</text>
+    <circle cx="340" cy="162" r="14" fill="#cc244618" stroke="#cc2446" stroke-width="1.5"/>
+    <text x="340" y="166" text-anchor="middle" font-size="12" font-weight="700" fill="#cc2446">2</text>
+    <text x="372" y="166" font-size="12" fill="#202126">P(X = 2) = 1/4 = 0.25</text>
+  </svg>
+</div>
+</section>
+
+<section id="discrete-vs-continuous" class="level2">
+<h2>2. Discrete vs. Continuous Random Variables</h2>
+<p>Random variables are divided into two primary types based on the values they can take.</p>
+<ul>
+  <li><strong>Discrete Random Variable:</strong> Takes a finite or countably infinite set of isolated values (such as integers).<br><em>Example:</em> The number of patients who respond to a treatment out of $20$ enrolled ($X \in \{0, 1, \dots, 20\}$), or the number of hospital admissions in a day ($X \in \{0, 1, 2, \dots\}$).</li>
+  <li><strong>Continuous Random Variable:</strong> Can take any real value within an interval (uncountably many values).<br><em>Example:</em> Systolic blood pressure in mmHg, patient survival time in months, or adult height in centimeters.</li>
+</ul>
+
+<div class="interactive-widget">
+  <h4>Figure 2 · Discrete Probability Mass vs. Continuous Probability Density</h4>
+  <div class="rel-grid">
+    <figure class="rel-card">
+      <svg viewBox="0 0 260 140" role="img" aria-label="Discrete distribution represented by vertical bars at isolated values">
+        <line x1="28" y1="112" x2="244" y2="112" stroke="#202126" stroke-width="1.2"/>
+        <line x1="28" y1="18" x2="28" y2="112" stroke="#202126" stroke-width="1.2"/>
+        <rect x="52" y="88" width="18" height="24" fill="#cc2446"/>
+        <rect x="92" y="54" width="18" height="58" fill="#cc2446"/>
+        <rect x="132" y="34" width="18" height="78" fill="#cc2446"/>
+        <rect x="172" y="66" width="18" height="46" fill="#cc2446"/>
+        <rect x="212" y="96" width="18" height="16" fill="#cc2446"/>
+        <text x="61" y="128" text-anchor="middle" font-size="10" fill="#65666f">0</text>
+        <text x="101" y="128" text-anchor="middle" font-size="10" fill="#65666f">1</text>
+        <text x="141" y="128" text-anchor="middle" font-size="10" fill="#65666f">2</text>
+        <text x="181" y="128" text-anchor="middle" font-size="10" fill="#65666f">3</text>
+        <text x="221" y="128" text-anchor="middle" font-size="10" fill="#65666f">4</text>
+        <text x="136" y="16" text-anchor="middle" font-size="11" font-weight="700" fill="#202126">Discrete (PMF)</text>
+      </svg>
+      <figcaption>Probability sits at isolated points; bar heights sum to $1$.</figcaption>
+    </figure>
+    <figure class="rel-card">
+      <svg viewBox="0 0 260 140" role="img" aria-label="Continuous distribution represented by shaded area under a smooth curve">
+        <line x1="28" y1="112" x2="244" y2="112" stroke="#202126" stroke-width="1.2"/>
+        <line x1="28" y1="18" x2="28" y2="112" stroke="#202126" stroke-width="1.2"/>
+        <path d="M 38 111 C 72 110, 96 32, 136 32 C 176 32, 200 110, 234 111" fill="none" stroke="#202126" stroke-width="1.8"/>
+        <path d="M 102 112 L 102 62 C 114 42, 125 32, 136 32 C 150 32, 162 46, 172 68 L 172 112 Z" fill="#cc244630" stroke="#cc2446" stroke-width="1.2"/>
+        <text x="102" y="128" text-anchor="middle" font-size="10" fill="#cc2446">a</text>
+        <text x="172" y="128" text-anchor="middle" font-size="10" fill="#cc2446">b</text>
+        <text x="136" y="16" text-anchor="middle" font-size="11" font-weight="700" fill="#202126">Continuous (PDF)</text>
+      </svg>
+      <figcaption>Probability equals the area under the curve; total area equals $1$.</figcaption>
+    </figure>
+  </div>
+</div>
+</section>
+
+<section id="discrete-pmf" class="level2">
+<h2>3. Discrete Distributions: Probability Mass Function (PMF)</h2>
+<p>For a discrete random variable $X$, the <strong>Probability Mass Function (PMF)</strong> gives the exact probability of each possible value $x$:</p>
+$$p(x) = P(X = x)$$
+<p>Every valid PMF satisfies two conditions:</p>
+<ol>
+  <li><strong>Non-negativity:</strong> $0 \le p(x) \le 1$ for every value $x$.</li>
+  <li><strong>Total mass equals one:</strong> $\sum_{\text{all } x} p(x) = 1$.</li>
+</ol>
+<p><em>Example:</em> For the number of Heads $X$ in two fair coin tosses, $p(0) = 0.25$, $p(1) = 0.50$, and $p(2) = 0.25$. Each value lies in $[0, 1]$, and $0.25 + 0.50 + 0.25 = 1$.</p>
+
+<div class="interactive-widget" id="widget-pmf">
+  <h4>Figure 3 · Interactive Discrete PMF Explorer</h4>
+  <p class="widget-note">Adjust $n$ and $p$ for a Binomial distribution (or switch to a Fair Die), then click any bar to inspect $P(X = x)$ and $P(X \le x)$.</p>
+  <div class="interactive-controls">
+    <button type="button" class="w-btn active" data-pmf-mode="binom">Binomial(n, p)</button>
+    <button type="button" class="w-btn" data-pmf-mode="die">Fair Die (1–6)</button>
+    <label id="pmf-n-wrap">n: <input type="range" id="pmf-n" min="2" max="15" step="1" value="8"> <strong id="pmf-n-val">8</strong></label>
+    <label id="pmf-p-wrap">p: <input type="range" id="pmf-p" min="0.10" max="0.90" step="0.05" value="0.50"> <strong id="pmf-p-val">0.50</strong></label>
+  </div>
+  <svg id="pmf-svg" viewBox="0 0 600 220" role="img" aria-label="Interactive discrete probability mass function bar chart"></svg>
+  <div class="widget-readout" id="pmf-readout" aria-live="polite"></div>
+</div>
+</section>
+
+<section id="continuous-pdf" class="level2">
+<h2>4. Continuous Distributions: Probability Density Function (PDF)</h2>
+<p>For a continuous random variable $X$, probabilities are described by a <strong>Probability Density Function (PDF)</strong> $f(x)$. The probability that $X$ falls in an interval $[a, b]$ equals the area under $f(x)$ between $a$ and $b$:</p>
+$$P(a \le X \le b) = \int_a^b f(x)\, dx$$
+<p>Every valid PDF satisfies two conditions:</p>
+<ol>
+  <li><strong>Non-negativity:</strong> $f(x) \ge 0$ for all $x$. <em>(Note: $f(x)$ is a density, not a probability, so $f(x)$ can exceed $1$ as long as the total area equals $1$.)</em></li>
+  <li><strong>Total area equals one:</strong> $\int_{-\infty}^{\infty} f(x)\, dx = 1$.</li>
+</ol>
+
+<h3>Why Point Probabilities Are Zero</h3>
+<p>Because a single point $c$ has zero width, the area above it is zero:</p>
+$$P(X = c) = \int_c^c f(x)\, dx = 0$$
+<p>Consequently, including or excluding endpoints does not change interval probabilities: $P(a \le X \le b) = P(a < X < b)$.<br><em>Example:</em> The probability that an adult's height is <em>exactly</em> $170.0000\dots$ cm is $0$. Instead, we compute the probability over an interval, such as $P(169.5 \le X \le 170.5)$.</p>
+
+<div class="interactive-widget" id="widget-pdf">
+  <h4>Figure 4 · Interactive Continuous PDF &amp; Interval Probability (Standard Normal)</h4>
+  <p class="widget-note">Move bounds $a$ and $b$ to shade the area $P(a \le X \le b)$. Notice the area approaches $0$ as $a \to b$.</p>
+  <div class="interactive-controls">
+    <label>Lower bound a: <input type="range" id="pdf-a" min="-3.0" max="3.0" step="0.1" value="-1.0"> <strong id="pdf-a-val">-1.0</strong></label>
+    <label>Upper bound b: <input type="range" id="pdf-b" min="-3.0" max="3.0" step="0.1" value="1.0"> <strong id="pdf-b-val">1.0</strong></label>
+  </div>
+  <svg id="pdf-svg" viewBox="0 0 600 220" role="img" aria-label="Interactive standard normal density curve with shaded interval"></svg>
+  <div class="widget-readout" id="pdf-readout" aria-live="polite"></div>
+</div>
+</section>
+
+<section id="cdf" class="level2">
+<h2>5. Cumulative Distribution Function (CDF)</h2>
+<p>The <strong>Cumulative Distribution Function (CDF)</strong> applies uniformly to both discrete and continuous random variables. For any real number $x$, it gives the probability that $X$ is at most $x$:</p>
+$$F(x) = P(X \le x)$$
+<ul>
+  <li><strong>Discrete case:</strong> $F(x) = \sum_{t \le x} p(t)$, which forms a non-decreasing <strong>step function</strong>.</li>
+  <li><strong>Continuous case:</strong> $F(x) = \int_{-\infty}^{x} f(t)\, dt$, which forms a smooth non-decreasing <strong>S-shaped curve</strong>, with $f(x) = F'(x)$.</li>
+</ul>
+
+<h3>Key Properties of Every CDF</h3>
+<ol>
+  <li>$0 \le F(x) \le 1$ for all $x$.</li>
+  <li>$F(x)$ is non-decreasing: if $x_1 < x_2$, then $F(x_1) \le F(x_2)$.</li>
+  <li>$\lim_{x \to -\infty} F(x) = 0$ and $\lim_{x \to +\infty} F(x) = 1$.</li>
+  <li>Interval probability: $P(a < X \le b) = F(b) - F(a)$.</li>
+</ol>
+<p><em>Example:</em> For two fair coin tosses, $F(0) = 0.25$, $F(1) = 0.75$, and $F(2) = 1.00$. For a standard normal variable $Z$, $F(0) = 0.50$ and $F(1.96) \approx 0.975$.</p>
+
+<div class="interactive-widget" id="widget-cdf">
+  <h4>Figure 5 · Linked Density/Mass and Cumulative Distribution Function (CDF)</h4>
+  <p class="widget-note">Drag the threshold $x$ to see how cumulative probability to the left of $x$ corresponds directly to the height $F(x)$.</p>
+  <div class="interactive-controls">
+    <button type="button" class="w-btn active" data-cdf-mode="cont">Continuous (Normal)</button>
+    <button type="button" class="w-btn" data-cdf-mode="disc">Discrete (Fair Die)</button>
+    <label>Threshold x: <input type="range" id="cdf-x" min="-3.0" max="3.0" step="0.1" value="0.5"> <strong id="cdf-x-val">0.5</strong></label>
+  </div>
+  <div class="rel-grid">
+    <svg id="cdf-left-svg" viewBox="0 0 290 185" role="img" aria-label="PDF or PMF shaded up to threshold x"></svg>
+    <svg id="cdf-right-svg" viewBox="0 0 290 185" role="img" aria-label="Corresponding CDF evaluated at threshold x"></svg>
+  </div>
+  <div class="widget-readout" id="cdf-readout" aria-live="polite"></div>
+</div>
+</section>
+
+<section id="expectation-and-variance" class="level2">
+<h2>6. Expectation, Variance, and Standard Deviation</h2>
+<p>Two summary measures describe the center and spread of a probability distribution.</p>
+
+<h3>Expected Value ($E[X]$ or $\mu$)</h3>
+<p>The <strong>expected value</strong> (or mean) is the probability-weighted average of all possible values of $X$:</p>
+$$E[X] = \begin{cases} \displaystyle \sum_x x\, p(x) & \text{(discrete)} \\[8pt] \displaystyle \int_{-\infty}^{\infty} x\, f(x)\, dx & \text{(continuous)} \end{cases}$$
+<p><em>Example:</em> For a fair six-sided die, each face has probability $\frac{1}{6}$, so $E[X] = \frac{1 + 2 + 3 + 4 + 5 + 6}{6} = 3.5$. Notice that $E[X]$ need not be a value the random variable can actually take.</p>
+
+<h3>Variance ($\text{Var}(X)$ or $\sigma^2$)</h3>
+<p>The <strong>variance</strong> is the expected squared deviation from the mean, measuring how widely values spread around $\mu$:</p>
+$$\text{Var}(X) = E\big[(X - \mu)^2\big] = E[X^2] - \big(E[X]\big)^2$$
+<p><em>Example:</em> For a fair die, $E[X^2] = \frac{1^2 + 2^2 + 3^2 + 4^2 + 5^2 + 6^2}{6} = \frac{91}{6} \approx 15.17$, so $\text{Var}(X) = 15.17 - (3.5)^2 \approx 2.92$.</p>
+
+<h3>Standard Deviation ($\sigma$)</h3>
+<p>The <strong>standard deviation</strong> is the positive square root of the variance, restoring the original measurement units of $X$:</p>
+$$\sigma = \sqrt{\text{Var}(X)}$$
+<p><em>Example:</em> For a fair die, $\sigma = \sqrt{2.92} \approx 1.71$.</p>
+
+<div class="interactive-widget" id="widget-ms">
+  <h4>Figure 6 · How Mean ($\mu$) and Standard Deviation ($\sigma$) Shape a Distribution</h4>
+  <p class="widget-note">Changing $\mu$ shifts the center without altering shape. Changing $\sigma$ widens or narrows the curve while total area remains $1$.</p>
+  <div class="interactive-controls">
+    <label>Mean μ: <input type="range" id="ms-mu" min="-2.5" max="2.5" step="0.25" value="0"> <strong id="ms-mu-val">0.00</strong></label>
+    <label>SD σ: <input type="range" id="ms-sd" min="0.5" max="2.2" step="0.1" value="1.0"> <strong id="ms-sd-val">1.00</strong></label>
+  </div>
+  <svg id="ms-svg" viewBox="0 0 600 220" role="img" aria-label="Normal density curve responding to mean and standard deviation sliders"></svg>
+  <div class="widget-readout" id="ms-readout" aria-live="polite"></div>
+</div>
+</section>
+
+<section id="summary-reference" class="level2">
+<h2>7. Summary Reference</h2>
+<div class="article-table" role="region" aria-label="Random variables and distributions summary reference table" tabindex="0">
+  <table class="summary-table">
+    <thead>
+      <tr><th>Concept</th><th>Discrete Form</th><th>Continuous Form</th><th>Interpretation</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Distribution function</td><td>PMF: $p(x) = P(X=x)$</td><td>PDF: $f(x) \ge 0$</td><td>Assigns probability mass (discrete) or density (continuous)</td></tr>
+      <tr><td>Normalization</td><td>$\sum_x p(x) = 1$</td><td>$\int_{-\infty}^{\infty} f(x)\,dx = 1$</td><td>Total probability equals $1$</td></tr>
+      <tr><td>Point probability</td><td>$P(X=c) = p(c)$</td><td>$P(X=c) = 0$</td><td>Exact value has positive mass only if discrete</td></tr>
+      <tr><td>Interval probability</td><td>$\sum_{a \le x \le b} p(x)$</td><td>$\int_a^b f(x)\,dx$</td><td>Probability that $X$ lies in $[a, b]$</td></tr>
+      <tr><td>CDF</td><td>$F(x) = \sum_{t \le x} p(t)$</td><td>$F(x) = \int_{-\infty}^x f(t)\,dt$</td><td>Cumulative probability $P(X \le x)$</td></tr>
+      <tr><td>Expected value ($\mu$)</td><td>$\sum_x x\,p(x)$</td><td>$\int_{-\infty}^{\infty} x\,f(x)\,dx$</td><td>Probability-weighted center of the distribution</td></tr>
+      <tr><td>Variance ($\sigma^2$)</td><td>$\sum_x (x-\mu)^2 p(x)$</td><td>$\int_{-\infty}^{\infty} (x-\mu)^2 f(x)\,dx$</td><td>Expected squared spread around $\mu$</td></tr>
+      <tr><td>Standard deviation ($\sigma$)</td><td>$\sqrt{\text{Var}(X)}$</td><td>$\sqrt{\text{Var}(X)}$</td><td>Spread in the original units of $X$</td></tr>
+    </tbody>
+  </table>
+</div>
+</section>
+
+</main>
+</div>
+
+<footer class="site-footer">
+  <span>© Akif Mustafa</span>
+  <span><a href="https://www.linkedin.com/in/akif-mustafa-665b0712a/">LinkedIn</a> · <a href="https://medium.com/@akif.iips">Medium</a> · <a href="https://www.researchgate.net/profile/Akif-Mustafa">ResearchGate</a></span>
+</footer>
+<dialog class="search-dialog" aria-labelledby="search-title">
+  <div class="search-top">
+    <h2 id="search-title">Search articles</h2>
+    <button class="search-close" type="button" aria-label="Close search">×</button>
+  </div>
+  <label class="visually-hidden" for="article-search">Search articles</label>
+  <input class="search-input" id="article-search" type="search" placeholder="Try RMST, Bayesian, crossover, or FDA…" autocomplete="off">
+  <p class="search-status" role="status">Search articles by topic, method, or keyword.</p>
+  <ul class="search-results"></ul>
+</dialog>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/rv-widgets.js"></script>
+</body>
+</html>
