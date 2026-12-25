@@ -17,6 +17,7 @@ listing:
     <button class="filter" type="button" data-filter="all" aria-pressed="true">All</button>
     <button class="filter" type="button" data-filter="Probability" aria-pressed="false">Probability</button>
     <button class="filter" type="button" data-filter="Distributions" aria-pressed="false">Distributions</button>
+    <button class="filter" type="button" data-filter="Expectation" aria-pressed="false">Expectation</button>
     <button class="filter" type="button" data-filter="Sampling &amp; CLT" aria-pressed="false">Sampling &amp; CLT</button>
     <button class="filter" type="button" data-filter="Likelihood" aria-pressed="false">Likelihood</button>
   </div>

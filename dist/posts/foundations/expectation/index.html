@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Expectation — Akif Mustafa</title>
+<meta name="description" content="An introduction to mathematical expectation: definition, intuition, LOTUS, linearity, moments, Chebyshev's inequality, and Jensen's inequality.">
+<link rel="canonical" href="https://akifiips.github.io/posts/foundations/expectation/index.html">
+<link rel="icon" type="image/svg+xml" href="../../../assets/favicon.svg">
+<link rel="alternate" type="application/rss+xml" title="Akif Mustafa RSS" href="../../../index.xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Expectation">
+<meta property="og:description" content="An introduction to mathematical expectation: definition, intuition, LOTUS, linearity, moments, Chebyshev's inequality, and Jensen's inequality.">
+<meta property="og:url" content="https://akifiips.github.io/posts/foundations/expectation/index.html">
+<meta property="og:image" content="https://akifiips.github.io/assets/profile.jpg">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Expectation">
+<meta name="twitter:description" content="An introduction to mathematical expectation: definition, intuition, LOTUS, linearity, moments, Chebyshev's inequality, and Jensen's inequality.">
+<meta name="twitter:image" content="https://akifiips.github.io/assets/profile.jpg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#quarto-document-content">Skip to content</a>
+<header class="site-header">
+  <div class="header-left">
+    <a class="identity" href="../../../index.html" data-site-link="index.html">
+      <span class="site-name">Akif Mustafa</span>
+      <span class="site-role">Biostatistician.</span>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="../../../index.html" data-site-link="index.html">Home</a>
+      <a href="../../../foundations.html" data-site-link="foundations.html">Foundations</a>
+      <a href="../../../biostatistics.html" data-site-link="biostatistics.html">Biostatistics</a>
+      <a href="../../../gallery.html" data-site-link="gallery.html">Gallery</a>
+    </nav>
+  </div>
+  <button class="search-button" type="button" aria-label="Search articles" aria-haspopup="dialog">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 6 6"/></svg>
+    <span class="search-label">Search</span>
+  </button>
+</header>
+
+<div id="quarto-content">
+<main class="content" id="quarto-document-content">
+<header id="title-block-header" class="quarto-title-block default">
+  <div class="quarto-title">
+    <h1 class="title">Expectation</h1>
+    <p class="subtitle lead">Center of mass, linearity, moments, Chebyshev's inequality, and Jensen's inequality</p>
+  </div>
+  <div class="quarto-title-meta">
+    <div><div class="quarto-title-meta-contents"><p>Akif Mustafa · Statistics Foundations</p></div></div>
+  </div>
+</header>
+
+<details class="article-toc"><summary>Table of contents</summary>
+<nav id="TOC" role="doc-toc" class="toc-active">
+  <h2 id="toc-title">Table of contents</h2>
+  <ul>
+    <li><a href="#what-is-expectation"><span class="header-section-number">1</span> What Is Expectation?</a></li>
+    <li><a href="#lotus"><span class="header-section-number">2</span> Expectation of a Function (LOTUS)</a></li>
+    <li><a href="#properties"><span class="header-section-number">3</span> Properties of Expectation</a></li>
+    <li><a href="#moments"><span class="header-section-number">4</span> Moments of a Distribution</a></li>
+    <li><a href="#chebyshev"><span class="header-section-number">5</span> Chebyshev's Inequality</a></li>
+    <li><a href="#jensen"><span class="header-section-number">6</span> Jensen's Inequality</a></li>
+    <li><a href="#summary-reference"><span class="header-section-number">7</span> Summary Reference</a></li>
+  </ul>
+</nav>
+</details>
+
+<p>Expectation is the single most important summary of a probability distribution. Rather than listing every possible outcome and its probability, expectation condenses a random variable into one number that represents its long-run average value.</p>
+
+<section id="what-is-expectation" class="level2">
+<h2>1. What Is Expectation?</h2>
+<h3>Formal Definition</h3>
+<p>The <strong>expected value</strong> (or mean) of a random variable $X$, denoted $E[X]$ or $\mu$, is the probability-weighted average of all values $X$ can take:</p>
+$$E[X] = \begin{cases} \displaystyle \sum_x x\, p(x) & \text{(discrete)} \\[8pt] \displaystyle \int_{-\infty}^{\infty} x\, f(x)\, dx & \text{(continuous)} \end{cases}$$
+
+<h3>Two Ways to Understand Expectation</h3>
+<ol>
+  <li><strong>Long-Run Average:</strong> If an experiment is repeated independently many times, the arithmetic average of the observed values converges to $E[X]$.</li>
+  <li><strong>Center of Mass (Balance Point):</strong> Imagine placing weights equal to $p(x)$ at positions $x$ along a weightless beam. The expected value $E[X]$ is the exact fulcrum point where the beam balances.</li>
+</ol>
+
+<h3>Intuitive Examples</h3>
+<ul>
+  <li><strong>Example 1 (Fair Six-Sided Die):</strong> Each face $1, 2, 3, 4, 5, 6$ occurs with probability $\frac{1}{6}$. The expected value is: $$E[X] = 1\left(\tfrac{1}{6}\right) + 2\left(\tfrac{1}{6}\right) + \dots + 6\left(\tfrac{1}{6}\right) = 3.5$$ Notice that $3.5$ cannot occur on any single roll. Expectation is a long-run average, not necessarily a possible outcome.</li>
+  <li><strong>Example 2 (Asymmetric Lottery Payoff):</strong> A ticket pays $\$100$ with probability $0.01$ and $\$0$ with probability $0.99$. Then: $$E[X] = (100)(0.01) + (0)(0.99) = \$1.00$$ Even though $99\%$ of tickets pay nothing, the rare large prize pulls the balance point up to $\$1.00$. If the ticket costs $\$2.00$, the player loses $\$1.00$ per ticket on average in the long run.</li>
+  <li><strong>Example 3 (Continuous Waiting Time):</strong> A shuttle arrives at a random time uniformly distributed between $0$ and $10$ minutes ($f(x) = \frac{1}{10}$ on $[0, 10]$). The expected waiting time is: $$E[X] = \int_0^{10} x \cdot \frac{1}{10}\, dx = 5 \text{ minutes}$$</li>
+</ul>
+
+<div class="interactive-widget" id="widget-fulcrum">
+  <h4>Figure 1 · Expectation as the Center of Mass (Balance Point)</h4>
+  <p class="widget-note">Choose a distribution shape or adjust the probability weights on values $1$–$5$. The crimson triangle marks the exact balance point $E[X]$.</p>
+  <div class="interactive-controls">
+    <button type="button" class="w-btn active" data-fpreset="sym">Symmetric</button>
+    <button type="button" class="w-btn" data-fpreset="right">Right-Skewed</button>
+    <button type="button" class="w-btn" data-fpreset="left">Left-Skewed</button>
+    <button type="button" class="w-btn" data-fpreset="bimodal">Bimodal</button>
+  </div>
+  <div class="interactive-controls" id="fulcrum-sliders"></div>
+  <svg id="fulcrum-svg" viewBox="0 0 600 200" role="img" aria-label="Interactive balance beam illustrating expected value as center of mass"></svg>
+  <div class="widget-readout" id="fulcrum-readout" aria-live="polite"></div>
+</div>
+</section>
+
+<section id="lotus" class="level2">
+<h2>2. Expectation of a Function (LOTUS)</h2>
+<p>Often we need the expected value of a transformed random variable $g(X)$, such as $X^2$ or $\log(X)$. The <strong>Law of the Unconscious Statistician (LOTUS)</strong> states that we do not need to derive the distribution of $Y = g(X)$ first; we simply weight $g(x)$ by the distribution of $X$:</p>
+$$E[g(X)] = \begin{cases} \displaystyle \sum_x g(x)\, p(x) & \text{(discrete)} \\[8pt] \displaystyle \int_{-\infty}^{\infty} g(x)\, f(x)\, dx & \text{(continuous)} \end{cases}$$
+<p><em>Example:</em> For a fair six-sided die, let $g(X) = X^2$. Then $E[X^2] = \frac{1^2 + 2^2 + 3^2 + 4^2 + 5^2 + 6^2}{6} = \frac{91}{6} \approx 15.17$. Notice that $E[X^2] \approx 15.17$ is not equal to $(E[X])^2 = 3.5^2 = 12.25$. In general, $E[g(X)] \ne g(E[X])$ unless $g$ is a linear function.</p>
+</section>
+
+<section id="properties" class="level2">
+<h2>3. Properties of Expectation</h2>
+<ol>
+  <li><strong>Constant:</strong> For any constant $c$, $E[c] = c$.<br><em>Example:</em> A fixed consultation fee of $\$50$ has expected value $\$50$.</li>
+  <li><strong>Scaling and Shifting:</strong> For constants $a$ and $b$, $E[aX + b] = a\,E[X] + b$.<br><em>Example:</em> Converting Celsius ($C$) to Fahrenheit ($F = 1.8C + 32$) gives $E[F] = 1.8\,E[C] + 32$.</li>
+  <li><strong>Linearity of Expectation:</strong> For any two random variables $X$ and $Y$—<strong>whether independent or dependent</strong>: $$E[X + Y] = E[X] + E[Y]$$ <em>Example:</em> The expected sum of two fair dice is $3.5 + 3.5 = 7$. Even when variables are dependent—such as drawing two cards without replacement and counting the total number of Aces—the expected total is still $\frac{1}{13} + \frac{1}{13} = \frac{2}{13}$.</li>
+  <li><strong>Product of Independent Random Variables:</strong> If $X$ and $Y$ are independent, then $E[XY] = E[X]\, E[Y]$.<br><em>Example:</em> For two independent fair dice, $E[XY] = 3.5 \times 3.5 = 12.25$.</li>
+  <li><strong>Monotonicity:</strong> If $X \le Y$ for every outcome, then $E[X] \le E[Y]$.<br><em>Example:</em> If Treatment A always yields at least as many symptom-free days as Treatment B, its expected symptom-free days cannot be smaller.</li>
+</ol>
+</section>
+
+<section id="moments" class="level2">
+<h2>4. Moments of a Distribution</h2>
+<p><strong>Moments</strong> are expectations of powers of a random variable. They summarize the location, spread, asymmetry, and tail heaviness of a distribution.</p>
+<ul>
+  <li><strong>$k$-th Raw Moment:</strong> $\mu'_k = E[X^k]$. The first raw moment is the mean ($\mu'_1 = \mu$).</li>
+  <li><strong>$k$-th Central Moment:</strong> $\mu_k = E[(X - \mu)^k]$, measuring behavior around the mean.
+    <ul>
+      <li><strong>2nd Central Moment (Variance):</strong> $\sigma^2 = E[(X - \mu)^2]$ measures spread.</li>
+      <li><strong>3rd Standardized Moment (Skewness):</strong> $\gamma_1 = E\!\left[\left(\frac{X - \mu}{\sigma}\right)^3\right]$ measures asymmetry.<br><em>Example:</em> Hospital length of stay has a long right tail, so its skewness is positive ($\gamma_1 > 0$).</li>
+      <li><strong>4th Standardized Moment (Kurtosis):</strong> $\gamma_2 = E\!\left[\left(\frac{X - \mu}{\sigma}\right)^4\right]$ measures tail heaviness (a Normal distribution has kurtosis $3$).<br><em>Example:</em> Student's $t$-distribution with low degrees of freedom has heavier tails than the Normal distribution ($\gamma_2 > 3$).</li>
+    </ul>
+  </li>
+</ul>
+
+<div class="interactive-widget">
+  <h4>Figure 2 · What the First Four Moments Capture</h4>
+  <div class="rel-grid">
+    <figure class="rel-card">
+      <svg viewBox="0 0 240 120" role="img" aria-label="First moment: mean shifts location">
+        <line x1="16" y1="98" x2="224" y2="98" stroke="#202126" stroke-width="1"/>
+        <path d="M 28 97 C 54 96, 68 32, 92 32 C 116 32, 130 96, 156 97" fill="none" stroke="#65666f" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <path d="M 84 97 C 110 96, 124 32, 148 32 C 172 32, 186 96, 212 97" fill="none" stroke="#cc2446" stroke-width="1.8"/>
+        <text x="120" y="16" text-anchor="middle" font-size="11" font-weight="700" fill="#202126">1st · Mean (Location)</text>
+      </svg>
+      <figcaption>Shifts the center along the axis.</figcaption>
+    </figure>
+    <figure class="rel-card">
+      <svg viewBox="0 0 240 120" role="img" aria-label="Second moment: variance controls spread">
+        <line x1="16" y1="98" x2="224" y2="98" stroke="#202126" stroke-width="1"/>
+        <path d="M 76 97 C 96 96, 106 24, 120 24 C 134 24, 144 96, 164 97" fill="none" stroke="#cc2446" stroke-width="1.8"/>
+        <path d="M 24 97 C 64 96, 86 62, 120 62 C 154 62, 176 96, 216 97" fill="none" stroke="#65666f" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <text x="120" y="16" text-anchor="middle" font-size="11" font-weight="700" fill="#202126">2nd · Variance (Spread)</text>
+      </svg>
+      <figcaption>Measures dispersion around $\mu$.</figcaption>
+    </figure>
+    <figure class="rel-card">
+      <svg viewBox="0 0 240 120" role="img" aria-label="Third moment: skewness measures asymmetry">
+        <line x1="16" y1="98" x2="224" y2="98" stroke="#202126" stroke-width="1"/>
+        <path d="M 32 97 C 46 96, 56 28, 76 28 C 102 28, 128 84, 214 97" fill="#cc24461c" stroke="#cc2446" stroke-width="1.8"/>
+        <text x="120" y="16" text-anchor="middle" font-size="11" font-weight="700" fill="#202126">3rd · Skewness (Asymmetry)</text>
+      </svg>
+      <figcaption>Captures directional tail pull.</figcaption>
+    </figure>
+    <figure class="rel-card">
+      <svg viewBox="0 0 240 120" role="img" aria-label="Fourth moment: kurtosis measures tail heaviness">
+        <line x1="16" y1="98" x2="224" y2="98" stroke="#202126" stroke-width="1"/>
+        <path d="M 30 97 C 64 96, 86 30, 120 30 C 154 30, 176 96, 210 97" fill="none" stroke="#65666f" stroke-width="1.4" stroke-dasharray="4 3"/>
+        <path d="M 18 89 C 60 88, 96 42, 120 42 C 144 42, 180 88, 222 89" fill="none" stroke="#cc2446" stroke-width="1.8"/>
+        <text x="120" y="16" text-anchor="middle" font-size="11" font-weight="700" fill="#202126">4th · Kurtosis (Tail Weight)</text>
+      </svg>
+      <figcaption>Reflects probability in extreme tails.</figcaption>
+    </figure>
+  </div>
+</div>
+</section>
+
+<section id="chebyshev" class="level2">
+<h2>5. Chebyshev's Inequality</h2>
+<p>When the exact distribution of $X$ is unknown, <strong>Chebyshev's Inequality</strong> guarantees a universal bound on how much probability can lie far from the mean. For any random variable $X$ with finite mean $\mu$ and standard deviation $\sigma > 0$, and any $k > 0$:</p>
+$$P(|X - \mu| \ge k\sigma) \le \frac{1}{k^2}$$
+<p>Equivalently, at least $1 - \frac{1}{k^2}$ of the probability lies within $k$ standard deviations of $\mu$.</p>
+<p><em>Example:</em> For $k = 2$, $P(|X - \mu| \ge 2\sigma) \le \frac{1}{4} = 0.25$. Thus, for <strong>any</strong> distribution—symmetric, skewed, or multimodal—at least $75\%$ of values lie within $\mu \pm 2\sigma$, and at least $88.9\%$ lie within $\mu \pm 3\sigma$. Because it requires no shape assumption, the bound is conservative compared to a Normal distribution (where $95.4\%$ lies within $\mu \pm 2\sigma$).</p>
+
+<div class="interactive-widget" id="widget-cheb">
+  <h4>Figure 3 · Chebyshev's Universal Bound vs. Normal Tail Probability</h4>
+  <div class="interactive-controls">
+    <label>Distance k (in SDs): <input type="range" id="cheb-k" min="1.1" max="4.5" step="0.1" value="2.0"> <strong id="cheb-k-val">2.0σ</strong></label>
+  </div>
+  <svg id="cheb-svg" viewBox="0 0 600 185" role="img" aria-label="Comparison of Chebyshev tail bound and Normal tail probability"></svg>
+  <div class="widget-readout" id="cheb-readout" aria-live="polite"></div>
+</div>
+</section>
+
+<section id="jensen" class="level2">
+<h2>6. Jensen's Inequality</h2>
+<p>Earlier we noted that $E[g(X)]$ generally differs from $g(E[X])$. <strong>Jensen's Inequality</strong> gives the exact direction of that difference whenever $g$ is convex or concave.</p>
+<ul>
+  <li>If $g$ is <strong>convex</strong> (curves upward, $g''(x) \ge 0$): $$E[g(X)] \ge g\big(E[X]\big)$$</li>
+  <li>If $g$ is <strong>concave</strong> (curves downward, $g''(x) \le 0$): $$E[g(X)] \le g\big(E[X]\big)$$</li>
+</ul>
+
+<h3>Geometric Intuition</h3>
+<p>For a convex curve, any straight chord joining two points on the curve lies <em>above</em> the curve. Averaging $g(X)$ lands on the chord, whereas evaluating $g$ at the average $E[X]$ lands on the curve underneath.</p>
+
+<h3>Concrete Examples</h3>
+<ul>
+  <li><strong>Convex ($g(x) = x^2$):</strong> $E[X^2] \ge (E[X])^2$, which proves directly that $\text{Var}(X) = E[X^2] - (E[X])^2 \ge 0$.</li>
+  <li><strong>Concave ($g(x) = \log x$ for $X > 0$):</strong> $E[\log X] \le \log E[X]$. Equivalently, the geometric mean never exceeds the arithmetic mean—a fundamental fact when analyzing log-transformed biomarker or pharmacokinetic measurements.</li>
+</ul>
+
+<div class="interactive-widget" id="widget-jensen">
+  <h4>Figure 4 · Geometric Intuition for Jensen's Inequality</h4>
+  <p class="widget-note">Toggle between convex ($x^2$) and concave ($\sqrt{x}$), and adjust the weight $p$ on $x_2$ to see $(E[X], E[g(X)])$ travel along the chord.</p>
+  <div class="interactive-controls">
+    <button type="button" class="w-btn active" data-jmode="convex">Convex: g(x) = x²</button>
+    <button type="button" class="w-btn" data-jmode="concave">Concave: g(x) = √x</button>
+    <label>Weight p on x₂: <input type="range" id="j-p" min="0.10" max="0.90" step="0.05" value="0.50"> <strong id="j-p-val">0.50</strong></label>
+  </div>
+  <svg id="jensen-svg" viewBox="0 0 600 220" role="img" aria-label="Interactive graph illustrating Jensen's inequality with chord and curve"></svg>
+  <div class="widget-readout" id="jensen-readout" aria-live="polite"></div>
+</div>
+</section>
+
+<section id="summary-reference" class="level2">
+<h2>7. Summary Reference</h2>
+<div class="article-table" role="region" aria-label="Expectation summary reference table" tabindex="0">
+  <table class="summary-table">
+    <thead>
+      <tr><th>Concept</th><th>Formula</th><th>Key Takeaway</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Expected value</td><td>$E[X] = \sum x\,p(x)$ or $\int x\,f(x)\,dx$</td><td>Probability-weighted center of mass</td></tr>
+      <tr><td>LOTUS</td><td>$E[g(X)] = \sum g(x)\,p(x)$ or $\int g(x)\,f(x)\,dx$</td><td>Expectation of $g(X)$ using $X$'s distribution directly</td></tr>
+      <tr><td>Linearity</td><td>$E[aX + bY + c] = aE[X] + bE[Y] + c$</td><td>Holds even when $X$ and $Y$ are dependent</td></tr>
+      <tr><td>Independent product</td><td>$E[XY] = E[X]\,E[Y]$</td><td>Requires independence between $X$ and $Y$</td></tr>
+      <tr><td>$k$-th central moment</td><td>$\mu_k = E[(X - \mu)^k]$</td><td>Summarizes spread ($k=2$), skew ($k=3$), tails ($k=4$)</td></tr>
+      <tr><td>Chebyshev's inequality</td><td>$P(|X - \mu| \ge k\sigma) \le \frac{1}{k^2}$</td><td>Distribution-free bound on tail probability</td></tr>
+      <tr><td>Jensen's inequality</td><td>$E[g(X)] \ge g(E[X])$ (convex $g$)</td><td>Reverses ($\le$) when $g$ is concave</td></tr>
+    </tbody>
+  </table>
+</div>
+</section>
+
+</main>
+</div>
+
+<footer class="site-footer">
+  <span>© Akif Mustafa</span>
+  <span><a href="https://www.linkedin.com/in/akif-mustafa-665b0712a/">LinkedIn</a> · <a href="https://medium.com/@akif.iips">Medium</a> · <a href="https://www.researchgate.net/profile/Akif-Mustafa">ResearchGate</a></span>
+</footer>
+<dialog class="search-dialog" aria-labelledby="search-title">
+  <div class="search-top">
+    <h2 id="search-title">Search articles</h2>
+    <button class="search-close" type="button" aria-label="Close search">×</button>
+  </div>
+  <label class="visually-hidden" for="article-search">Search articles</label>
+  <input class="search-input" id="article-search" type="search" placeholder="Try RMST, Bayesian, crossover, or FDA…" autocomplete="off">
+  <p class="search-status" role="status">Search articles by topic, method, or keyword.</p>
+  <ul class="search-results"></ul>
+</dialog>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/expectation-widgets.js"></script>
+</body>
+</html>
