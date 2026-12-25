@@ -1,8 +1,15 @@
 ---
 title: "Gallery — Akif Mustafa"
+description: "Photographs by Akif Mustafa — quiet corners, winding roads, and moments along the way."
 title-block-style: none
 ---
 
 ```{=html}
-<div class="site-main"><h1>Gallery</h1><p class="page-deck">Quiet corners, winding roads, and moments along the way.</p><div class="empty-gallery"><p>Photographs will find their way here soon.</p></div></div>
+<div class="site-main">
+  <h1>Gallery</h1>
+  <p class="page-deck">Quiet corners, winding roads, and moments along the way.</p>
+  <div class="empty-gallery">
+    <p>Photographs will find their way here soon.</p>
+  </div>
+</div>
 ```

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Akif Mustafa</title>
+    <link>https://akifiips.github.io</link>
+    <description>Statistics foundations and biostatistics writing by Akif Mustafa.</description>
+    <item><title>Reverse Bayes, Robust Bayes, and Robust Reverse Bayes</title><link>https://akifiips.github.io/posts/reverse-robust-bayes/index.html</link><guid>https://akifiips.github.io/posts/reverse-robust-bayes/index.html</guid><description>Reverse Bayes, robust Bayes, and robust reverse Bayes explained with a worked normal-model example: how to make prior sensitivity visible before a clinical trial decision rests on it.</description><pubDate>Fri, 02 Oct 2026 00:00:00 +0000</pubDate></item>
+    <item><title>Regulatory Communications: A Practical Guide for Biostatisticians</title><link>https://akifiips.github.io/posts/regulatory-communications-practical-guide/index.html</link><guid>https://akifiips.github.io/posts/regulatory-communications-practical-guide/index.html</guid><description>A practical guide to FDA meetings, statistical alignment, briefing packages, and regulatory commitments across the clinical development lifecycle.</description><pubDate>Sat, 19 Sep 2026 00:00:00 +0000</pubDate></item>
+    <item><title>Multi-Crossover Designs in RCTs</title><link>https://akifiips.github.io/posts/multicross-design/index.html</link><guid>https://akifiips.github.io/posts/multicross-design/index.html</guid><description>A practical guide to multi-crossover randomized trials: design, analysis, advantages, and limitations.</description><pubDate>Fri, 11 Sep 2026 00:00:00 +0000</pubDate></item>
+    <item><title>An Introduction to Restricted Mean Survival Time (RMST)</title><link>https://akifiips.github.io/posts/rmst/index.html</link><guid>https://akifiips.github.io/posts/rmst/index.html</guid><description>An introduction to RMST, why it matters when proportional hazards fail, and how to estimate it in R.</description><pubDate>Mon, 01 Jun 2026 00:00:00 +0000</pubDate></item>
+  </channel>
+</rss>

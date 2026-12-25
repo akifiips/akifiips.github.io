@@ -1,0 +1,36 @@
+---
+title: "Biostatistics — Akif Mustafa"
+description: "Applied biostatistics articles by Akif Mustafa on clinical trials, Bayesian methods, survival analysis, and regulatory communication."
+title-block-style: none
+listing:
+  id: articles
+  contents: posts/*/index.qmd
+  exclude:
+    path: "posts/foundations/**"
+  template: _includes/posts.ejs
+  sort: "date desc"
+---
+
+```{=html}
+<div class="site-main">
+  <h1>Biostatistics</h1>
+  <p class="page-deck">Applied notes on clinical trials, Bayesian methods, survival analysis, and regulatory communication.</p>
+  <div class="filters" role="group" aria-label="Filter articles by topic">
+    <button class="filter" type="button" data-filter="all" aria-pressed="true">All</button>
+    <button class="filter" type="button" data-filter="Survival analysis" aria-pressed="false">Survival analysis</button>
+    <button class="filter" type="button" data-filter="Clinical trials" aria-pressed="false">Clinical trials</button>
+    <button class="filter" type="button" data-filter="R" aria-pressed="false">R</button>
+    <button class="filter" type="button" data-filter="Bayesian methods" aria-pressed="false">Bayesian methods</button>
+    <button class="filter" type="button" data-filter="Adaptive designs" aria-pressed="false">Adaptive designs</button>
+    <button class="filter" type="button" data-filter="Regulatory communication" aria-pressed="false">Regulatory communication</button>
+  </div>
+  <div id="articles"></div>
+  <div class="planned-panel" style="margin-top: 40px;">
+    <h2>Upcoming in Biostatistics</h2>
+    <ul class="planned-list">
+      <li><strong>Bayesian Dynamic Borrowing</strong> <span>— power priors, commensurate priors, and effective sample size</span></li>
+      <li><strong>Basket Trials</strong> <span>— borrowing information across biomarker-defined cohorts</span></li>
+    </ul>
+  </div>
+</div>
+```

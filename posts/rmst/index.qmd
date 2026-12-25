@@ -43,7 +43,7 @@ This means the hazard of the event in two groups must always remain proportional
 When hazards are not proportional --- for example, when survival curves cross, when there is a delayed treatment effect, or when the benefit diminishes over time --- a single HR becomes misleading. It no longer summarizes the treatment effect well.
 
 ```{r non-ph-illustration}
-#| fig-cap: "Potential hazard scenarious"
+#| fig-cap: "Potential hazard scenarios"
 #| fig-width: 10
 #| fig-height: 8
 #| echo: false
@@ -517,14 +517,14 @@ The curves initially overlap, reflecting similar early hazards. After 12 months 
 
 ### Check the Proportional Hazards Assumption
 
-#### First, lets fit the cox PH model
+#### First, let's fit the Cox PH model
 
 ```{r}
 cox_fit <- coxph(Surv(time, status) ~ arm, data = dat)
 summary(cox_fit)
 ```
 
-#### Now, check the PH assumption using schoenfeld test
+#### Now, check the PH assumption using the Schoenfeld test
 
 ```{r}
 #| label: schoenfeld-test
@@ -581,16 +581,13 @@ rm
 ```{r}
 #| label: rmst-per-group-table
 
-arm1_vec <- unlist(rm$RMST.arm1)
-arm0_vec <- unlist(rm$RMST.arm0)
+rmst_trt_est  <- as.numeric(rm$RMST.arm1$rmst["Est."])
+rmst_trt_lo   <- as.numeric(rm$RMST.arm1$rmst["lower .95"])
+rmst_trt_hi   <- as.numeric(rm$RMST.arm1$rmst["upper .95"])
 
-rmst_trt_est  <- as.numeric(arm1_vec[1])
-rmst_trt_lo   <- as.numeric(arm1_vec[2])
-rmst_trt_hi   <- as.numeric(arm1_vec[3])
-
-rmst_ctrl_est <- as.numeric(arm0_vec[1])
-rmst_ctrl_lo  <- as.numeric(arm0_vec[2])
-rmst_ctrl_hi  <- as.numeric(arm0_vec[3])
+rmst_ctrl_est <- as.numeric(rm$RMST.arm0$rmst["Est."])
+rmst_ctrl_lo  <- as.numeric(rm$RMST.arm0$rmst["lower .95"])
+rmst_ctrl_hi  <- as.numeric(rm$RMST.arm0$rmst["upper .95"])
 
 rmst_summary <- data.frame(
   Group = c("Treatment", "Control"),

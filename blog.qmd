@@ -1,13 +1,33 @@
 ---
 title: "Blog — Akif Mustafa"
+description: "All writing by Akif Mustafa, organized into Statistics Foundations and Biostatistics."
 title-block-style: none
 listing:
   id: articles
   contents: posts/*/index.qmd
+  exclude:
+    path: "posts/foundations/**"
   template: _includes/posts.ejs
   sort: "date desc"
 ---
 
 ```{=html}
-<div class="site-main"><h1>Blog</h1><p class="page-deck">Notes and explorations in biostatistics.</p><div class="filters" role="group" aria-label="Filter articles by topic"><button class="filter" type="button" data-filter="all" aria-pressed="true">All</button><button class="filter" type="button" data-filter="Survival analysis" aria-pressed="false">Survival analysis</button><button class="filter" type="button" data-filter="Clinical trials" aria-pressed="false">Clinical trials</button><button class="filter" type="button" data-filter="R" aria-pressed="false">R</button><button class="filter" type="button" data-filter="Bayesian methods" aria-pressed="false">Bayesian methods</button><button class="filter" type="button" data-filter="Adaptive designs" aria-pressed="false">Adaptive designs</button><button class="filter" type="button" data-filter="Regulatory communication" aria-pressed="false">Regulatory communication</button></div><div id="articles"></div></div>
+<div class="site-main">
+  <h1>Blog</h1>
+  <p class="page-deck">Two writing tracks: intuitive foundations of statistics and applied biostatistics.</p>
+
+  <div class="blog-section-header">
+    <h2>Statistics Foundations</h2>
+    <a href="foundations.html">View section →</a>
+  </div>
+  <div class="planned-panel" style="border-top: 0; padding-top: 0;">
+    <p>Plain-language notes with interactive HTML illustrations on the Central Limit Theorem, likelihood, distributions, and statistical inference. First articles coming soon.</p>
+  </div>
+
+  <div class="blog-section-header">
+    <h2>Biostatistics</h2>
+    <a href="biostatistics.html">View section →</a>
+  </div>
+  <div id="articles"></div>
+</div>
 ```

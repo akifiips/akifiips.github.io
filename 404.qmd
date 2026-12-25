@@ -1,0 +1,13 @@
+---
+title: "Page Not Found — Akif Mustafa"
+description: "The requested page could not be found."
+title-block-style: none
+---
+
+```{=html}
+<div class="site-main">
+  <h1>Page not found</h1>
+  <p class="page-deck">The page you’re looking for may have been moved or removed.</p>
+  <p><a class="all-posts" href="index.html">← Back to Home</a> · <a class="all-posts" href="biostatistics.html">Browse Biostatistics</a></p>
+</div>
+```
