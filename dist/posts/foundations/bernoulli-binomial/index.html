@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bernoulli and Binomial Distributions — Akif Mustafa</title>
+<meta name="description" content="An introduction to the Bernoulli and Binomial distributions: definitions, conditions, PMF, mean and variance, cross-field applications, and a Phase II oncology clinical trial case study.">
+<link rel="canonical" href="https://akifiips.github.io/posts/foundations/bernoulli-binomial/index.html">
+<link rel="icon" type="image/svg+xml" href="../../../assets/favicon.svg">
+<link rel="alternate" type="application/rss+xml" title="Akif Mustafa RSS" href="../../../index.xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Bernoulli and Binomial Distributions">
+<meta property="og:description" content="An introduction to the Bernoulli and Binomial distributions: definitions, conditions, PMF, mean and variance, cross-field applications, and a Phase II oncology clinical trial case study.">
+<meta property="og:url" content="https://akifiips.github.io/posts/foundations/bernoulli-binomial/index.html">
+<meta property="og:image" content="https://akifiips.github.io/assets/profile.jpg">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Bernoulli and Binomial Distributions">
+<meta name="twitter:description" content="An introduction to the Bernoulli and Binomial distributions: definitions, conditions, PMF, mean and variance, cross-field applications, and a Phase II oncology clinical trial case study.">
+<meta name="twitter:image" content="https://akifiips.github.io/assets/profile.jpg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#quarto-document-content">Skip to content</a>
+<header class="site-header">
+  <div class="header-left">
+    <a class="identity" href="../../../index.html" data-site-link="index.html">
+      <span class="site-name">Akif Mustafa</span>
+      <span class="site-role">Biostatistician.</span>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="../../../index.html" data-site-link="index.html">Home</a>
+      <a href="../../../foundations.html" data-site-link="foundations.html">Foundations</a>
+      <a href="../../../biostatistics.html" data-site-link="biostatistics.html">Biostatistics</a>
+      <a href="../../../gallery.html" data-site-link="gallery.html">Gallery</a>
+    </nav>
+  </div>
+  <button class="search-button" type="button" aria-label="Search articles" aria-haspopup="dialog">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 6 6"/></svg>
+    <span class="search-label">Search</span>
+  </button>
+</header>
+
+<div id="quarto-content">
+<main class="content" id="quarto-document-content">
+<header id="title-block-header" class="quarto-title-block default">
+  <div class="quarto-title">
+    <h1 class="title">Bernoulli and Binomial Distributions</h1>
+    <p class="subtitle lead">Binary outcomes, independent trials, exact probabilities, and clinical trial applications</p>
+  </div>
+  <div class="quarto-title-meta">
+    <div><div class="quarto-title-meta-contents"><p>Akif Mustafa · Statistics Foundations</p></div></div>
+  </div>
+</header>
+
+<details class="article-toc"><summary>Table of contents</summary>
+<nav id="TOC" role="doc-toc" class="toc-active">
+  <h2 id="toc-title">Table of contents</h2>
+  <ul>
+    <li><a href="#bernoulli"><span class="header-section-number">1</span> The Bernoulli Distribution</a></li>
+    <li><a href="#bernoulli-to-binomial"><span class="header-section-number">2</span> From Bernoulli to Binomial</a></li>
+    <li><a href="#binomial-formula"><span class="header-section-number">3</span> The Binomial Formula, Mean, and Variance</a></li>
+    <li><a href="#applications"><span class="header-section-number">4</span> Applications Across Fields</a></li>
+    <li><a href="#clinical-case-study"><span class="header-section-number">5</span> Clinical Trials Case Study: Phase II Oncology Therapy</a></li>
+    <li><a href="#summary-reference"><span class="header-section-number">6</span> Summary Reference</a></li>
+  </ul>
+</nav>
+</details>
+
+<p>Many questions in science, medicine, and engineering reduce to a simple yes-or-no outcome: Did the patient respond to treatment? Did the component pass inspection? Did the user click? The <strong>Bernoulli</strong> and <strong>Binomial</strong> distributions are the foundational probability models for binary outcomes and counts of successes across repeated trials.</p>
+
+<section id="bernoulli" class="level2">
+<h2>1. The Bernoulli Distribution</h2>
+<p>A <strong>Bernoulli trial</strong> is a single random experiment with exactly two mutually exclusive outcomes, conventionally coded as <strong>Success ($1$)</strong> with probability $p$ and <strong>Failure ($0$)</strong> with probability $1 - p$. If $X$ records this outcome, we write $X \sim \text{Bernoulli}(p)$.</p>
+
+<h3>Probability Mass Function</h3>
+$$P(X = x) = p^x (1 - p)^{1 - x}, \qquad x \in \{0, 1\},\quad 0 \le p \le 1$$
+
+<h3>Mean and Variance</h3>
+$$E[X] = 1 \cdot p + 0 \cdot (1 - p) = p$$
+$$\text{Var}(X) = E[X^2] - (E[X])^2 = p - p^2 = p(1 - p)$$
+<p>Notice how variance behaves as $p$ changes: when $p = 0$ or $p = 1$, the outcome is certain and $\text{Var}(X) = 0$. Variance reaches its maximum of $0.25$ at $p = 0.5$, where uncertainty is greatest.</p>
+
+<h3>Intuitive Examples</h3>
+<ul>
+  <li><strong>Example 1 (Clinical Remission):</strong> A single patient receives an experimental therapy with a $35\%$ chance of achieving remission within $12$ weeks ($p = 0.35$). Then $P(X = 1) = 0.35$, $P(X = 0) = 0.65$, $E[X] = 0.35$, and $\text{Var}(X) = 0.35 \times 0.65 = 0.2275$.</li>
+  <li><strong>Example 2 (Microchip Inspection):</strong> A single microchip passes quality control with probability $p = 0.98$. Because passing is nearly certain, its variance is very small: $\text{Var}(X) = 0.98 \times 0.02 = 0.0196$.</li>
+</ul>
+
+<div class="interactive-widget" id="widget-bern">
+  <h4>Figure 1 · Interactive Bernoulli PMF and Variance Curve</h4>
+  <p class="widget-note">Slide $p$ to see the two outcome probabilities alongside the parabolic variance function $\text{Var}(X) = p(1 - p)$.</p>
+  <div class="interactive-controls">
+    <label>Success probability p: <input type="range" id="bern-p" min="0.00" max="1.00" step="0.02" value="0.35"> <strong id="bern-p-val">0.35</strong></label>
+  </div>
+  <div class="rel-grid">
+    <svg id="bern-pmf-svg" viewBox="0 0 280 170" role="img" aria-label="Bernoulli probability mass bars for 0 and 1"></svg>
+    <svg id="bern-var-svg" viewBox="0 0 280 170" role="img" aria-label="Bernoulli variance parabola p times 1 minus p"></svg>
+  </div>
+  <div class="widget-readout" id="bern-readout" aria-live="polite"></div>
+</div>
+</section>
+
+<section id="bernoulli-to-binomial" class="level2">
+<h2>2. From Bernoulli to Binomial</h2>
+<p>Suppose we repeat a $\text{Bernoulli}(p)$ trial <strong>independently $n$ times</strong> and count the total number of successes:</p>
+$$X = \sum_{i=1}^{n} Y_i \sim \text{Binomial}(n, p), \qquad Y_i \stackrel{\text{i.i.d.}}{\sim} \text{Bernoulli}(p)$$
+
+<h3>Four Required Conditions</h3>
+<p>A random variable follows a Binomial distribution if and only if all four conditions hold:</p>
+<ol>
+  <li><strong>Binary outcomes:</strong> Every trial results in either success or failure.</li>
+  <li><strong>Independent trials:</strong> The outcome of one trial does not change the probability of another.</li>
+  <li><strong>Fixed number of trials ($n$):</strong> The sample size $n$ is determined in advance.</li>
+  <li><strong>Same probability ($p$):</strong> The probability of success $p$ remains constant across all $n$ trials.</li>
+</ol>
+
+<h3>Counterexamples (When Binomial Does <em>Not</em> Apply)</h3>
+<ul>
+  <li><strong>Drawing cards without replacement:</strong> Drawing $5$ cards from a 52-card deck and counting Aces violates independence and constant $p$, because each draw alters the remaining deck (this follows a <em>Hypergeometric</em> distribution).</li>
+  <li><strong>Sampling until the first success:</strong> Tossing a coin until the first Head appears violates fixed $n$, because the number of tosses is itself random (this follows a <em>Geometric</em> distribution).</li>
+  <li><strong>Clustered patients:</strong> If outcomes are correlated within households or hospitals, independence fails and the variance exceeds the Binomial variance (known as <em>overdispersion</em>).</li>
+</ul>
+</section>
+
+<section id="binomial-formula" class="level2">
+<h2>3. The Binomial Formula, Mean, and Variance</h2>
+<h3>Probability Mass Function</h3>
+<p>For $k \in \{0, 1, \dots, n\}$:</p>
+$$P(X = k) = \binom{n}{k}\, p^k (1 - p)^{n - k}, \qquad \binom{n}{k} = \frac{n!}{k!(n - k)!}$$
+<p>Each factor has a direct interpretation:</p>
+<ul>
+  <li><strong>$p^k$</strong> is the probability of observing $k$ successes in one specific sequence.</li>
+  <li><strong>$(1 - p)^{n - k}$</strong> is the probability of observing the remaining $n - k$ failures in that sequence.</li>
+  <li><strong>$\binom{n}{k}$</strong> counts how many distinct ways those $k$ successes can be arranged across the $n$ trials.</li>
+</ul>
+
+<h3>Mean and Variance</h3>
+<p>Because $X = Y_1 + \dots + Y_n$ is a sum of $n$ independent $\text{Bernoulli}(p)$ random variables, linearity of expectation and the variance of an independent sum immediately give:</p>
+$$E[X] = np, \qquad \text{Var}(X) = np(1 - p), \qquad \text{SD}(X) = \sqrt{np(1 - p)}$$
+
+<h3>Worked Example: Mild Nausea in Five Patients</h3>
+<p>Suppose a medication causes mild nausea in $30\%$ of patients independently ($p = 0.30$). If $n = 5$ patients take the medication, let $X \sim \text{Binomial}(5, 0.30)$ be the number experiencing nausea:</p>
+<ul>
+  <li><strong>Expected count and spread:</strong> $E[X] = 5(0.30) = 1.5$ patients; $\text{Var}(X) = 5(0.30)(0.70) = 1.05$; $\text{SD}(X) \approx 1.02$.</li>
+  <li><strong>Probability that nobody experiences nausea ($k = 0$):</strong> $$P(X = 0) = \binom{5}{0}(0.30)^0(0.70)^5 = (0.70)^5 \approx 0.1681 \text{ (16.8\%)}$$</li>
+  <li><strong>Probability that exactly two patients experience nausea ($k = 2$):</strong> $$P(X = 2) = \binom{5}{2}(0.30)^2(0.70)^3 = 10 \times 0.09 \times 0.343 = 0.3087 \text{ (30.9\%)}$$</li>
+  <li><strong>Probability that at least one patient experiences nausea ($X \ge 1$):</strong> Using the complement rule: $$P(X \ge 1) = 1 - P(X = 0) = 1 - 0.1681 = 0.8319 \text{ (83.2\%)}$$</li>
+</ul>
+
+<h3>Shape and Connection to the CLT</h3>
+<p>A Binomial distribution is right-skewed when $p < 0.5$, left-skewed when $p > 0.5$, and symmetric when $p = 0.5$. Because a Binomial variable is a sum of $n$ i.i.d. Bernoulli variables, the Central Limit Theorem ensures it is closely approximated by $\mathcal{N}\!\big(np,\; np(1 - p)\big)$ whenever both $np \ge 10$ and $n(1 - p) \ge 10$.</p>
+
+<div class="interactive-widget" id="widget-binom">
+  <h4>Figure 2 · Interactive Binomial PMF &amp; Tail Probability Explorer</h4>
+  <p class="widget-note">Adjust $n$, $p$, and threshold $k$. Toggle the Normal overlay to see the CLT approximation take hold as $n$ increases.</p>
+  <div class="interactive-controls">
+    <label>n: <input type="range" id="bin-n" min="2" max="40" step="1" value="15"> <strong id="bin-n-val">15</strong></label>
+    <label>p: <input type="range" id="bin-p" min="0.05" max="0.95" step="0.05" value="0.30"> <strong id="bin-p-val">0.30</strong></label>
+    <label>Cutoff k: <input type="range" id="bin-k" min="0" max="15" step="1" value="6"> <strong id="bin-k-val">6</strong></label>
+  </div>
+  <div class="interactive-controls">
+    <button type="button" class="w-btn active" data-btail="ge">Shade P(X ≥ k)</button>
+    <button type="button" class="w-btn" data-btail="le">Shade P(X ≤ k)</button>
+    <button type="button" class="w-btn" id="bin-norm-toggle">Show Normal Approx</button>
+  </div>
+  <svg id="bin-svg" viewBox="0 0 600 225" role="img" aria-label="Interactive Binomial probability mass function with shaded tail and optional Normal overlay"></svg>
+  <div class="widget-readout" id="bin-readout" aria-live="polite"></div>
+</div>
+</section>
+
+<section id="applications" class="level2">
+<h2>4. Applications Across Fields</h2>
+<ul>
+  <li><strong>Medicine and Epidemiology:</strong> Modeling the number of clinical responders in a treatment arm, the number of patients experiencing a specific adverse event, or the count of positive tests in a screened population.</li>
+  <li><strong>Quality Control and Manufacturing:</strong> Inspecting a random sample of $n$ items from a production line and counting defects to decide whether to accept or reject a lot.</li>
+  <li><strong>Digital Experimentation (A/B Testing):</strong> Modeling how many of $n$ independent website visitors click a button or complete a checkout under each design variant.</li>
+  <li><strong>Finance and Credit Risk:</strong> Estimating the distribution of loan defaults among $n$ independent borrowers sharing a common default probability $p$.</li>
+  <li><strong>Survey Sampling and Polling:</strong> Modeling the number of respondents supporting a policy in a random sample of $n$ voters drawn from a large electorate.</li>
+</ul>
+</section>
+
+<section id="clinical-case-study" class="level2">
+<h2>5. Clinical Trials Case Study: Phase II Oncology Therapy</h2>
+<h3>Clinical Context</h3>
+<p>A pharmaceutical sponsor conducts a single-arm Phase II clinical trial to evaluate a new targeted therapy in <strong>$n = 20$ patients</strong> with advanced solid tumors. Based on historical data, standard-of-care therapy achieves an objective response rate (ORR) of <strong>$p_0 = 0.20$</strong> ($20\%$). Before committing to a large, expensive Phase III trial, the sponsor needs to know whether the new drug demonstrates genuine antitumor activity above $20\%$.</p>
+
+<h3>Binomial Model and Decision Rule</h3>
+<p>Let $X \sim \text{Binomial}(20, p)$ denote the number of patients who achieve an objective tumor response.</p>
+<ul>
+  <li><strong>Under the null hypothesis ($H_0: p = 0.20$):</strong> The expected number of responders is $E[X] = 20(0.20) = 4$ patients, with standard deviation $\sqrt{20(0.20)(0.80)} \approx 1.79$.</li>
+  <li><strong>Observed trial result:</strong> Suppose <strong>$8$ out of $20$ patients respond</strong> ($\hat{p} = 40\%$). Could $8$ or more responses plausibly happen by chance if the true response rate were still only $20\%$?</li>
+</ul>
+<p>Using the exact Binomial tail probability:</p>
+$$P(X \ge 8 \mid p = 0.20) = \sum_{k=8}^{20} \binom{20}{k} (0.20)^k (0.80)^{20 - k} = 0.0321 \text{ (3.2\%)}$$
+
+<h3>Interpreting Error Rates and Power</h3>
+<p>Setting the go/no-go decision rule to <strong>"advance to Phase III if $X \ge 8$ responders are observed"</strong> yields:</p>
+<ul>
+  <li><strong>False-positive rate (Type I error, $\alpha$):</strong> If the drug is no better than standard care ($p_0 = 0.20$), there is only a <strong>$3.2\%$</strong> chance of mistakenly advancing it (controlling $\alpha < 0.05$). Lowering the cutoff to $X \ge 7$ would raise the false-positive rate to $P(X \ge 7 \mid p = 0.20) = 8.7\%$.</li>
+  <li><strong>Statistical power ($1 - \beta$):</strong> If the new therapy truly achieves a clinically meaningful response rate of <strong>$p_1 = 0.45$</strong> ($E[X] = 9$ responders), the probability of observing $X \ge 8$ and correctly advancing the drug is: $$P(X \ge 8 \mid p = 0.45) = \sum_{k=8}^{20} \binom{20}{k} (0.45)^k (0.55)^{20 - k} = 0.7480 \text{ (74.8\%)}$$</li>
+</ul>
+<p>This exact Binomial calculation is the foundation of classical single-arm Phase II oncology designs (including Fleming's single-stage and Simon's two-stage designs).</p>
+
+<div class="interactive-widget" id="widget-trial">
+  <h4>Figure 3 · Phase II Oncology Trial Decision Explorer ($n = 20$)</h4>
+  <p class="widget-note">Move the minimum responder cutoff $r$ to inspect the trade-off between Type I error ($\alpha$ under $p_0 = 0.20$) and statistical power ($1 - \beta$ under $p_1 = 0.45$).</p>
+  <div class="interactive-controls">
+    <label>Advance if responders X ≥ r: <input type="range" id="trial-r" min="4" max="13" step="1" value="8"> <strong id="trial-r-val">r = 8</strong></label>
+  </div>
+  <svg id="trial-svg" viewBox="0 0 600 230" role="img" aria-label="Null and alternative Binomial distributions for a 20-patient Phase II trial"></svg>
+  <div class="widget-readout" id="trial-readout" aria-live="polite"></div>
+</div>
+</section>
+
+<section id="summary-reference" class="level2">
+<h2>6. Summary Reference</h2>
+<div class="article-table" role="region" aria-label="Bernoulli and Binomial summary reference table" tabindex="0">
+  <table class="summary-table">
+    <thead>
+      <tr><th>Property</th><th>Bernoulli($p$)</th><th>Binomial($n, p$)</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Experiment</td><td>Single binary trial</td><td>$n$ independent identical Bernoulli($p$) trials</td></tr>
+      <tr><td>Support</td><td>$\{0, 1\}$</td><td>$\{0, 1, 2, \dots, n\}$</td></tr>
+      <tr><td>PMF</td><td>$p^x(1 - p)^{1 - x}$</td><td>$\binom{n}{k} p^k (1 - p)^{n - k}$</td></tr>
+      <tr><td>Mean ($E[X]$)</td><td>$p$</td><td>$np$</td></tr>
+      <tr><td>Variance ($\text{Var}(X)$)</td><td>$p(1 - p)$</td><td>$np(1 - p)$</td></tr>
+      <tr><td>Relationship</td><td>Special case of Binomial with $n = 1$</td><td>Sum of $n$ i.i.d. $\text{Bernoulli}(p)$ variables</td></tr>
+    </tbody>
+  </table>
+</div>
+</section>
+
+</main>
+</div>
+
+<footer class="site-footer">
+  <span>© Akif Mustafa</span>
+  <span><a href="https://www.linkedin.com/in/akif-mustafa-665b0712a/">LinkedIn</a> · <a href="https://medium.com/@akif.iips">Medium</a> · <a href="https://www.researchgate.net/profile/Akif-Mustafa">ResearchGate</a></span>
+</footer>
+<dialog class="search-dialog" aria-labelledby="search-title">
+  <div class="search-top">
+    <h2 id="search-title">Search articles</h2>
+    <button class="search-close" type="button" aria-label="Close search">×</button>
+  </div>
+  <label class="visually-hidden" for="article-search">Search articles</label>
+  <input class="search-input" id="article-search" type="search" placeholder="Try RMST, Bayesian, crossover, or FDA…" autocomplete="off">
+  <p class="search-status" role="status">Search articles by topic, method, or keyword.</p>
+  <ul class="search-results"></ul>
+</dialog>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/bernoulli-binomial-widgets.js"></script>
+</body>
+</html>
