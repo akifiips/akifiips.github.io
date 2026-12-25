@@ -25,7 +25,7 @@ listing:
   <div class="planned-panel" style="margin-top: 40px;">
     <h2>Upcoming in Statistics Foundations</h2>
     <ul class="planned-list">
-      <li><strong>The Central Limit Theorem</strong> <span>— watching sample means converge to normality</span></li>
+      <li><strong>Common Probability Distributions</strong> <span>— Bernoulli, Binomial, Poisson, Uniform, Normal, and Exponential</span></li>
       <li><strong>Likelihood &amp; Maximum Likelihood</strong> <span>— evaluating parameter values against observed data</span></li>
       <li><strong>p-values &amp; Confidence Intervals</strong> <span>— repeated sampling made visual</span></li>
     </ul>
