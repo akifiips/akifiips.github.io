@@ -25,12 +25,5 @@ listing:
     <button class="filter" type="button" data-filter="Regulatory communication" aria-pressed="false">Regulatory communication</button>
   </div>
   <div id="articles"></div>
-  <div class="planned-panel" style="margin-top: 40px;">
-    <h2>Upcoming in Biostatistics</h2>
-    <ul class="planned-list">
-      <li><strong>Bayesian Dynamic Borrowing</strong> <span>— power priors, commensurate priors, and effective sample size</span></li>
-      <li><strong>Basket Trials</strong> <span>— borrowing information across biomarker-defined cohorts</span></li>
-    </ul>
-  </div>
 </div>
 ```
