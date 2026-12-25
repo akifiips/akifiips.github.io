@@ -1,0 +1,176 @@
+---
+title: "The Poisson Distribution"
+subtitle: "Counting rare events, equidispersion, the law of rare events, and exposure scaling"
+author: "Akif Mustafa"
+categories: [Foundations, Distributions]
+description: "An introduction to the Poisson distribution: conditions, PMF, equidispersion, the law of rare events, additivity, exposure scaling, overdispersion, cross-field applications, and a clinical trials safety monitoring case study."
+format:
+  html:
+    toc: false
+    number-sections: false
+    code-tools: false
+    html-math-method: mathjax
+---
+
+```{=html}
+<details class="article-toc"><summary>Table of contents</summary>
+<nav id="TOC" role="doc-toc" class="toc-active">
+  <h2 id="toc-title">Table of contents</h2>
+  <ul>
+    <li><a href="#what-is-poisson"><span class="header-section-number">1</span> What Is the Poisson Distribution?</a></li>
+    <li><a href="#pmf-and-equidispersion"><span class="header-section-number">2</span> PMF, Mean, Variance, and Equidispersion</a></li>
+    <li><a href="#properties-and-relationships"><span class="header-section-number">3</span> Important Properties and Relationships</a></li>
+    <li><a href="#applications"><span class="header-section-number">4</span> Applications Across Fields</a></li>
+    <li><a href="#clinical-case-study"><span class="header-section-number">5</span> Clinical Trials Case Study: Safety Signal Detection by a DSMB</a></li>
+    <li><a href="#summary-reference"><span class="header-section-number">6</span> Summary Reference</a></li>
+  </ul>
+</nav>
+</details>
+```
+
+While the Binomial distribution counts successes out of a fixed number of trials $n$, many real-world phenomena involve counting events occurring over a continuous interval of time, space, or exposure—with no fixed upper limit. The **Poisson distribution** is the canonical probability model for such event counts.
+
+## 1. What Is the Poisson Distribution? {#what-is-poisson}
+
+A random variable $X$ follows a **Poisson distribution** with rate parameter $\lambda > 0$, written $X \sim \text{Poisson}(\lambda)$, if it counts the number of events occurring in a fixed interval when events happen randomly and independently at an average rate of $\lambda$ events per interval. Unlike the Binomial distribution, $X$ can take any non-negative integer value: $k \in \{0, 1, 2, 3, \dots\}$.
+
+### Four Conditions of a Poisson Process
+A count variable is well modeled by $\text{Poisson}(\lambda)$ when four conditions hold:
+
+1. **Non-negative integer counts:** We count occurrences over a fixed window of time, area, volume, or person-years.
+2. **Independence across disjoint intervals:** The number of events in one interval does not influence the number in any non-overlapping interval.
+3. **Constant average rate ($\lambda$):** The expected rate of events does not drift during the window.
+4. **No simultaneous events:** Events occur one at a time rather than in simultaneous bursts.
+
+### Counterexamples (When Poisson Fails)
+- **Infectious disease outbreaks:** Cases cluster together because one infection causes others (violating independence).
+- **Emergency arrivals across a full 24-hour day:** Arrival rates surge in the evening and drop overnight (violating constant rate).
+- **Heterogeneous patient risk:** If different patients have very different baseline rates of asthma attacks, the combined count exhibits **overdispersion** (variance greater than the mean).
+
+## 2. PMF, Mean, Variance, and Equidispersion {#pmf-and-equidispersion}
+
+### Probability Mass Function
+For any non-negative integer $k = 0, 1, 2, \dots$ and rate $\lambda > 0$:
+
+$$P(X = k) = \frac{e^{-\lambda}\,\lambda^k}{k!}$$
+
+where $e \approx 2.71828$ is Euler's number and $k!$ is $k$ factorial (with $0! = 1$). Because $\sum_{k=0}^{\infty} \frac{\lambda^k}{k!} = e^{\lambda}$, the probabilities sum exactly to $1$.
+
+### Mean, Variance, and Equidispersion
+$$E[X] = \lambda, \qquad \text{Var}(X) = \lambda, \qquad \text{SD}(X) = \sqrt{\lambda}$$
+
+A defining characteristic of the Poisson distribution is **equidispersion**: its variance equals its mean. In applied data analysis, comparing the sample variance against the sample mean is the quickest check of whether a Poisson model is plausible.
+
+### Shape and Normal Approximation
+For small $\lambda$ (such as $\lambda = 1$ or $2$), the distribution is strongly right-skewed and peaks near zero. As $\lambda$ grows ($\lambda \ge 20$), the distribution becomes nearly symmetric and is well approximated by $\mathcal{N}(\lambda, \lambda)$.
+
+### Worked Examples
+- **Example 1 (Emergency Room Arrivals):** An urgent care clinic receives an average of $\lambda = 3$ emergency arrivals per hour ($\text{SD} = \sqrt{3} \approx 1.73$).
+  - Probability of **no arrivals** in an hour: $P(X = 0) = \frac{e^{-3}\,3^0}{0!} = e^{-3} \approx 0.0498$ ($5.0\%$).
+  - Probability of **exactly $3$ arrivals**: $P(X = 3) = \frac{e^{-3}\,3^3}{3!} = \frac{27 e^{-3}}{6} \approx 0.2240$ ($22.4\%$).
+  - Probability of **overcrowding ($X \ge 6$ arrivals)**: $P(X \ge 6) = 1 - \sum_{k=0}^{5} P(X = k) \approx 0.0839$ ($8.4\%$).
+- **Example 2 (Microscopy Background Artifacts):** A pathology slide averages $\lambda = 0.5$ artifacts per field of view.
+  - Probability a field is **completely clean ($k = 0$)**: $P(X = 0) = e^{-0.5} \approx 0.6065$ ($60.7\%$).
+  - Probability of **two or more artifacts ($X \ge 2$)**: $P(X \ge 2) = 1 - e^{-0.5}(1 + 0.5) \approx 0.0902$ ($9.0\%$).
+
+```{=html}
+<div class="interactive-widget" id="widget-pois">
+  <h4>Figure 1 · Interactive Poisson PMF &amp; Tail Probability Explorer</h4>
+  <p class="widget-note">Adjust rate $\lambda$ and threshold $k$. Toggle the Normal overlay to see $\text{Poisson}(\lambda)$ approach $\mathcal{N}(\lambda, \lambda)$ for large $\lambda$.</p>
+  <div class="interactive-controls">
+    <label>Rate λ: <input type="range" id="pois-lam" min="0.5" max="25" step="0.5" value="3.0"> <strong id="pois-lam-val">3.0</strong></label>
+    <label>Cutoff k: <input type="range" id="pois-k" min="0" max="15" step="1" value="6"> <strong id="pois-k-val">6</strong></label>
+  </div>
+  <div class="interactive-controls">
+    <button type="button" class="w-btn active" data-ptail="ge">Shade P(X ≥ k)</button>
+    <button type="button" class="w-btn" data-ptail="le">Shade P(X ≤ k)</button>
+    <button type="button" class="w-btn" id="pois-norm-toggle">Show Normal Approx</button>
+  </div>
+  <svg id="pois-svg" viewBox="0 0 600 225" role="img" aria-label="Interactive Poisson probability mass function with shaded tail"></svg>
+  <div class="widget-readout" id="pois-readout" aria-live="polite"></div>
+</div>
+```
+
+## 3. Important Properties and Relationships {#properties-and-relationships}
+
+1. **Law of Rare Events (Poisson Approximation to Binomial):** When $n$ is large and $p$ is very small while $\lambda = np$ stays moderate, $\text{Binomial}(n, p) \approx \text{Poisson}(\lambda)$.  
+   *Example:* If a rare vaccine reaction occurs with probability $p = 0.0005$ among $n = 4{,}000$ recipients, $\lambda = 4{,}000 \times 0.0005 = 2.0$. Using $\text{Poisson}(2)$ gives $P(X = 0) = 0.1353$ and $P(X = 2) = 0.2707$, avoiding large factorials with virtually zero error.
+2. **Additivity (Independent Sums):** If $X \sim \text{Poisson}(\lambda_1)$ and $Y \sim \text{Poisson}(\lambda_2)$ are independent, then their sum is also Poisson:
+   $$X + Y \sim \text{Poisson}(\lambda_1 + \lambda_2)$$
+   *Example:* If Clinic A receives $\text{Poisson}(3)$ walk-ins per hour and Clinic B independently receives $\text{Poisson}(5)$ walk-ins per hour, their combined walk-in count follows $\text{Poisson}(8)$.
+3. **Exposure and Interval Scaling:** If events occur at rate $r$ per unit of time or exposure, then over an exposure of $t$ units:
+   $$X \sim \text{Poisson}(r \cdot t)$$
+   *Example:* An incidence rate of $r = 0.5$ exacerbations per patient-year implies $\lambda = 0.5 \times 2 = 1.0$ expected event per patient over $2$ years, or $\lambda = 50$ expected events across $100$ patient-years of follow-up.
+4. **Link to the Exponential Distribution:** When the count of events in any interval of length $t$ follows $\text{Poisson}(rt)$, the continuous waiting time between consecutive events follows $\text{Exponential}(r)$.
+5. **Overdispersion and the Negative Binomial Alternative:** In real clinical count data (such as COPD exacerbations or multiple sclerosis relapses), unobserved patient-to-patient variation often produces $\text{Var}(X) > E[X]$. Ignoring overdispersion leads to artificially narrow confidence intervals; statisticians therefore commonly generalize Poisson regression to the **Negative Binomial** model.
+
+```{=html}
+<div class="interactive-widget" id="widget-rare">
+  <h4>Figure 2 · Law of Rare Events: Binomial($n, p$) vs. Poisson($\lambda = np$)</h4>
+  <p class="widget-note">Increase $n$ while keeping $\lambda = np$ fixed (or decrease $p$) to watch the Binomial bars and crimson Poisson markers converge.</p>
+  <div class="interactive-controls">
+    <label>Trials n: <input type="range" id="rare-n" min="10" max="200" step="10" value="20"> <strong id="rare-n-val">20</strong></label>
+    <label>Target λ = np: <input type="range" id="rare-lam" min="1" max="8" step="0.5" value="3.0"> <strong id="rare-lam-val">3.0</strong></label>
+  </div>
+  <svg id="rare-svg" viewBox="0 0 600 215" role="img" aria-label="Comparison of Binomial bars and Poisson dots for the law of rare events"></svg>
+  <div class="widget-readout" id="rare-readout" aria-live="polite"></div>
+</div>
+```
+
+## 4. Applications Across Fields {#applications}
+
+- **Epidemiology and Biostatistics:** Modeling disease incidence per person-years, hospital admissions, recurrent clinical events (seizures, relapses, exacerbations), and adverse event counts.
+- **Reliability and Quality Engineering:** Counting flaws per square meter of material, soldering defects per circuit board, or unexpected server failures per week.
+- **Operations and Queuing Theory:** Modeling customer arrivals at emergency departments, call centers, and network routers.
+- **Actuarial Science and Insurance:** Modeling claim counts per policy-year (combined with a continuous claim-size model to calculate expected losses).
+- **Physics and Genomics:** Modeling radioactive decay emissions per second and sequencing read counts across genomic intervals.
+
+## 5. Clinical Trials Case Study: Safety Signal Detection by a DSMB {#clinical-case-study}
+
+### Clinical Context
+During a Phase III cardiovascular trial, an independent Data Safety Monitoring Board (DSMB) monitors a rare serious adverse event (SAE). Historical registry data establish a background incidence rate of **$r = 0.02$ events per patient-year** ($2$ events per $100$ patient-years).
+
+### Exposure Scaling and Exact Tail Calculation
+At an interim safety review, the active treatment arm has accumulated **$T = 200$ patient-years** of follow-up. Under the background rate, the number of SAEs follows $X \sim \text{Poisson}(\lambda)$ with:
+
+$$\lambda = r \cdot T = 0.02 \times 200 = 4.0 \text{ events}, \qquad \text{SD}(X) = \sqrt{4.0} = 2.0$$
+
+Suppose the DSMB observes **$9$ SAEs** in the active arm. Could $9$ or more events plausibly occur by chance if the therapy carried no excess risk? Computing the exact upper-tail Poisson probability:
+
+$$P(X \ge 9 \mid \lambda = 4.0) = 1 - \sum_{k=0}^{8} \frac{e^{-4}\,4^k}{k!} = 0.0214 \text{ (2.1\%)}$$
+
+*(For comparison, observing $8$ events yields $P(X \ge 8 \mid \lambda = 4.0) = 0.0511$, just above $5\%$.)*
+
+### Clinical Interpretation
+Because observing $9$ or more SAEs has only a **$2.1\%$** probability under the background rate ($p < 0.05$), the DSMB flags a statistically significant safety signal and triggers a detailed clinical review of patient narratives and benefit-risk balance.
+
+```{=html}
+<div class="interactive-widget" id="widget-dsmb">
+  <h4>Figure 3 · Interactive DSMB Safety Signal Explorer</h4>
+  <p class="widget-note">Adjust the background SAE rate (per 100 patient-years), accumulated follow-up exposure $T$, and observed SAE count to evaluate exact Poisson tail evidence.</p>
+  <div class="interactive-controls">
+    <label>Rate / 100 PY: <input type="range" id="dsmb-r" min="0.5" max="6.0" step="0.5" value="2.0"> <strong id="dsmb-r-val">2.0</strong></label>
+    <label>Exposure T (PY): <input type="range" id="dsmb-t" min="50" max="400" step="25" value="200"> <strong id="dsmb-t-val">200</strong></label>
+    <label>Observed SAEs: <input type="range" id="dsmb-k" min="1" max="20" step="1" value="9"> <strong id="dsmb-k-val">9</strong></label>
+  </div>
+  <svg id="dsmb-svg" viewBox="0 0 600 220" role="img" aria-label="Poisson safety monitoring distribution with observed SAE threshold"></svg>
+  <div class="widget-readout" id="dsmb-readout" aria-live="polite"></div>
+</div>
+```
+
+## 6. Summary Reference {#summary-reference}
+
+| Property | Poisson($\lambda$) |
+| :--- | :--- |
+| Experiment | Count of independent events in a fixed time, space, or exposure window |
+| Support | Non-negative integers $\{0, 1, 2, \dots\}$ |
+| Parameter | Rate $\lambda > 0$ (expected count per interval) |
+| PMF | $P(X = k) = \dfrac{e^{-\lambda}\,\lambda^k}{k!}$ |
+| Mean &amp; Variance | $E[X] = \lambda$, $\text{Var}(X) = \lambda$ *(equidispersion)* |
+| Exposure scaling | Rate $r$ over exposure $t \implies X \sim \text{Poisson}(r \cdot t)$ |
+| Key relationships | Limit of $\text{Binomial}(n, p)$ for large $n$, small $p$; sum of independent Poissons is Poisson; waiting times are Exponential |
+| Practical caution | If $\text{Var}(X) > E[X]$ (overdispersion), consider the Negative Binomial distribution |
+
+```{=html}
+<script src="../../../assets/poisson-widgets.js"></script>
+```
