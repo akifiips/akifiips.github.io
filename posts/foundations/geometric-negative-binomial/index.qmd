@@ -1,0 +1,281 @@
+---
+title: "Geometric and Negative Binomial Distributions"
+subtitle: "Waiting for successes, discrete memorylessness, overdispersed counts, and the Gamma–Poisson connection"
+author: "Akif Mustafa"
+categories: [Foundations, Distributions]
+description: "An introduction to the Geometric and Negative Binomial distributions: waiting-time intuition, memorylessness, overdispersion, the Gamma-Poisson mixture, cross-field applications, and a COPD clinical trials case study."
+format:
+  html:
+    toc: false
+    number-sections: false
+    code-tools: false
+    html-math-method: mathjax
+---
+
+```{=html}
+<details class="article-toc"><summary>Table of contents</summary>
+<nav id="TOC" role="doc-toc" class="toc-active">
+  <h2 id="toc-title">Table of contents</h2>
+  <ul>
+    <li><a href="#waiting-for-successes"><span class="header-section-number">1</span> From Counting Successes to Waiting for Successes</a></li>
+    <li><a href="#geometric"><span class="header-section-number">2</span> The Geometric Distribution (Special Case r = 1)</a></li>
+    <li><a href="#negative-binomial"><span class="header-section-number">3</span> The Negative Binomial Distribution (General r ≥ 1)</a></li>
+    <li><a href="#properties-and-relationships"><span class="header-section-number">4</span> Important Properties and Relationships</a></li>
+    <li><a href="#applications"><span class="header-section-number">5</span> Applications Across Fields</a></li>
+    <li><a href="#clinical-case-study"><span class="header-section-number">6</span> Clinical Trials Case Study: Overdispersed Exacerbations in COPD</a></li>
+    <li><a href="#summary-reference"><span class="header-section-number">7</span> Summary Reference</a></li>
+  </ul>
+</nav>
+</details>
+```
+
+In a [Binomial](../bernoulli-binomial/index.html) experiment, the effort is fixed in advance and the achievement is random: we run $n$ trials and ask how many successes occur. Many scientific and clinical problems reverse this perspective. Instead of fixing the number of trials, we fix the **goal**—one eligible patient, $r$ confirmed responses, or $r$ equipment failures—and ask how much waiting is required to reach it. This inversion gives rise to the **Geometric** and **Negative Binomial** distributions.
+
+## 1. From Counting Successes to Waiting for Successes {#waiting-for-successes}
+
+Consider a sequence of independent $\text{Bernoulli}(p)$ trials, each succeeding with constant probability $p \in (0, 1)$ and failing with probability $1 - p$. Rather than stopping after a fixed number of trials $n$, we continue until we observe a predetermined target of **$r$ successes**.
+
+### Conditions and Counterexamples
+The waiting-time formulation requires three conditions:
+1. **Binary outcomes:** Each trial results in either success or failure.
+2. **Independent trials:** Past trial outcomes do not alter the probabilities of future trials.
+3. **Constant probability ($p$):** The chance of success stays identical on every trial.
+
+**When these assumptions fail:**
+- *Sampling without replacement from a small finite pool:* Screening patients from a small clinic with only $2$ eligible cases changes $p$ after every draw (violating independence and constant $p$).
+- *Learning, fatigue, or wear-out:* If a technician's assay success rate improves with practice—or a machine degrades with each run—$p$ drifts across trials.
+- *Clustered trials:* If outcomes are correlated within families or hospital sites, independence breaks down.
+
+### A Note on Conventions
+Textbooks use two closely related ways to define the random variable:
+
+1. **Number of failures before the $r$-th success** ($X \in \{0, 1, 2, \dots\}$): used by statistical software such as R (`dgeom`, `dnbinom`) and directly compatible with count-data regression models.
+2. **Total number of trials needed to achieve the $r$-th success** ($N = X + r \in \{r, r + 1, \dots\}$): simply shifts every value upward by the constant $r$.
+
+Throughout this article, we use the **failures convention** ($X \in \{0, 1, 2, \dots\}$) so the waiting-time model and the clinical count-data model share the exact same support starting at zero. Adding $r$ converts any expected value immediately into total trials ($E[N] = E[X] + r$), while the variance remains unchanged.
+
+## 2. The Geometric Distribution (Special Case $r = 1$) {#geometric}
+
+The **Geometric distribution** models the number of failures $X$ observed **before the very first success** occurs. We write $X \sim \text{Geometric}(p)$.
+
+### Intuition Behind the Formula
+To observe exactly $k$ failures before the first success, the sequence of outcomes is uniquely determined: the first $k$ trials must all fail, and the $(k + 1)$-th trial must succeed. Because the trials are independent, their probabilities multiply directly:
+
+$$P(X = k) = (1 - p)^k\, p, \qquad k \in \{0, 1, 2, \dots\}$$
+
+Each additional failure multiplies the probability by the constant factor $(1 - p) < 1$. The probabilities therefore form a strictly decreasing geometric progression—hence the name *Geometric distribution*. Similarly, observing at least $k$ failures before the first success simply means that the first $k$ trials all fail, yielding remarkably clean tail and cumulative formulas:
+
+$$P(X \ge k) = (1 - p)^k, \qquad F(k) = P(X \le k) = 1 - (1 - p)^{k + 1}$$
+
+### Mean and Variance
+$$E[X] = \frac{1 - p}{p}, \qquad \text{Var}(X) = \frac{1 - p}{p^2}, \qquad \text{SD}(X) = \frac{\sqrt{1 - p}}{p}$$
+
+In terms of total trials $N = X + 1$, the expected wait is $E[N] = \frac{1}{p}$. Philosophically, this agrees with everyday intuition: if an event succeeds $20\%$ of the time ($p = 0.20$), it takes on average $\frac{1}{0.20} = 5$ trials ($4$ failures plus $1$ success) to observe it once. Yet the right tail decays slowly, meaning long unlucky streaks remain surprisingly common.
+
+### Worked Examples
+- **Example 1 (Biomarker Screening in Oncology):** Suppose $20\%$ of screened lung-cancer patients carry a target genetic mutation ($p = 0.20$). Let $X \sim \text{Geometric}(0.20)$ be the number of ineligible patients (screen failures) before identifying the first eligible patient.
+  - **Expected wait:** $E[X] = \frac{0.80}{0.20} = 4$ screen failures ($5$ patients screened in total), with $\text{Var}(X) = \frac{0.80}{0.04} = 20$ and $\text{SD}(X) \approx 4.47$.
+  - **Immediate match ($k = 0$):** $P(X = 0) = 0.20$ ($20.0\%$).
+  - **Exactly $3$ screen failures ($k = 3$):** $P(X = 3) = (0.80)^3(0.20) = 0.1024$ ($10.2\%$).
+  - **Long screening delay ($X \ge 5$ failures):** $P(X \ge 5) = (0.80)^5 \approx 0.3277$ ($32.8\%$)—nearly one-third of the time, the site must screen at least $6$ patients just to enroll the first participant.
+- **Example 2 (Laboratory Assay Retries):** An automated diagnostic assay succeeds on any independent run with probability $p = 0.85$. Then $85\%$ of runs succeed on the first attempt ($k = 0$), the expected number of failed runs is $\frac{0.15}{0.85} \approx 0.18$, and the probability of two or more consecutive failures is $P(X \ge 2) = (0.15)^2 = 0.0225$ ($2.25\%$).
+
+```{=html}
+<div class="interactive-widget" id="widget-geom">
+  <h4>Figure 1 · Interactive Geometric PMF &amp; Tail Explorer</h4>
+  <p class="widget-note">Adjust success probability $p$ and failure cutoff $k$. Notice that probabilities decay geometrically at every step, yet rare-event tails ($p$ small) stretch far to the right.</p>
+  <div class="interactive-controls">
+    <label>Success prob p: <input type="range" id="geom-p" min="0.05" max="0.90" step="0.05" value="0.20"> <strong id="geom-p-val">0.20</strong></label>
+    <label>Cutoff k: <input type="range" id="geom-k" min="0" max="20" step="1" value="5"> <strong id="geom-k-val">5</strong></label>
+  </div>
+  <svg id="geom-svg" viewBox="0 0 600 220" role="img" aria-label="Interactive Geometric probability mass function bar chart"></svg>
+  <div class="widget-readout" id="geom-readout" aria-live="polite"></div>
+</div>
+```
+
+## 3. The Negative Binomial Distribution (General $r \ge 1$) {#negative-binomial}
+
+The **Negative Binomial distribution** generalizes the Geometric distribution from $1$ success to any positive integer **$r \in \{1, 2, \dots\}$ successes**. Let $X$ denote the number of failures occurring before the $r$-th independent success, where each trial succeeds with probability $p$. We write $X \sim \text{Negative Binomial}(r, p)$. Setting $r = 1$ recovers $\text{Geometric}(p)$.
+
+### Piece-by-Piece Derivation of the PMF
+For $k \in \{0, 1, 2, \dots\}$ failures to precede the $r$-th success, the experiment must end on trial $k + r$ with the $r$-th success. In the preceding $k + r - 1$ trials, exactly $k$ failures and $r - 1$ successes can appear in any order:
+
+$$P(X = k) = \binom{k + r - 1}{k}\, p^r (1 - p)^k, \qquad k \in \{0, 1, 2, \dots\}$$
+
+- **$p^r (1 - p)^k$** is the probability of one specific sequence containing $r$ successes and $k$ failures.
+- **$\binom{k + r - 1}{k}$** counts how many distinct arrangements of the $k$ failures and $r - 1$ earlier successes can precede the final ($r$-th) success. *(The name "Negative Binomial" comes from the negative-exponent binomial series $(1 - q)^{-r} = \sum_{k=0}^{\infty} \binom{k+r-1}{k} q^k$, where $\binom{k+r-1}{k} = (-1)^k \binom{-r}{k}$.)*
+
+### Mean and Variance
+Because waiting for $r$ independent successes is simply the sum of $r$ independent Geometric waits (Section 4), linearity of expectation and independence give:
+
+$$E[X] = \frac{r(1 - p)}{p}, \qquad \text{Var}(X) = \frac{r(1 - p)}{p^2}, \qquad \text{SD}(X) = \frac{\sqrt{r(1 - p)}}{p}$$
+
+### Worked Example: Recruiting Three Biomarker-Positive Patients
+Continuing the oncology screening example ($p = 0.20$), suppose a small pilot cohort requires **$r = 3$ eligible patients**. Let $X \sim \text{Negative Binomial}(3, 0.20)$ be the number of screen failures before the third eligible patient is enrolled:
+
+- **Expected failures and total screened:** $E[X] = \frac{3(0.80)}{0.20} = 12$ screen failures, meaning $12 + 3 = 15$ patients must be screened on average.
+- **Uncertainty:** $\text{Var}(X) = \frac{3(0.80)}{(0.20)^2} = 60$, so $\text{SD}(X) = \sqrt{60} \approx 7.75$ patients—substantial recruitment variability that trial planners must budget for.
+- **Exact probability of $k = 5$ screen failures:**
+  $$P(X = 5) = \binom{5 + 3 - 1}{5}(0.20)^3(0.80)^5 = \binom{7}{5}(0.008)(0.32768) = 21 \times 0.00262144 \approx 0.0551 \text{ (5.5\%)}$$
+
+```{=html}
+<div class="interactive-widget" id="widget-nb">
+  <h4>Figure 2 · Interactive Negative Binomial PMF Explorer</h4>
+  <p class="widget-note">Set $r = 1$ to see pure Geometric decay, then increase $r$ to watch the distribution form a right-skewed peak and gradually approach a symmetric bell shape.</p>
+  <div class="interactive-controls">
+    <label>Successes r: <input type="range" id="nb-r" min="1" max="15" step="1" value="3"> <strong id="nb-r-val">3</strong></label>
+    <label>Success prob p: <input type="range" id="nb-p" min="0.15" max="0.85" step="0.05" value="0.40"> <strong id="nb-p-val">0.40</strong></label>
+  </div>
+  <svg id="nb-svg" viewBox="0 0 600 220" role="img" aria-label="Interactive Negative Binomial probability mass function bar chart"></svg>
+  <div class="widget-readout" id="nb-readout" aria-live="polite"></div>
+</div>
+```
+
+## 4. Important Properties and Relationships {#properties-and-relationships}
+
+### 1. Discrete Memorylessness (Geometric Only)
+The Geometric distribution possesses a striking philosophical property called **memorylessness**: past failures exert zero influence on future trials. For any integers $m \ge 0$ and $k \ge 0$:
+
+$$P(X \ge m + k \mid X \ge m) = \frac{(1 - p)^{m + k}}{(1 - p)^m} = (1 - p)^k = P(X \ge k)$$
+
+Whether a clinical site has already screened $0$ ineligible patients or $10$ ineligible patients in a row, the distribution of *additional* failures remaining until the first match is completely unchanged—the process does not age, wear down, or become "due" for a success. The Geometric distribution is the **only** discrete distribution with this property (its continuous counterpart is the Exponential distribution; by contrast, a [Uniform](../uniform-distribution/index.html) waiting time is *not* memoryless). Note that a Negative Binomial distribution with $r > 1$ is **not** memoryless: knowing $X \ge m$ no longer guarantees zero successes have occurred—some of the $r - 1$ intermediate successes may already have occurred alongside those $m$ failures, bringing the process closer to completion.
+
+```{=html}
+<div class="interactive-widget">
+  <h4>Figure 3 · Geometric Memorylessness: The Tail Is an Exact Rescaled Copy</h4>
+  <div class="rel-grid">
+    <figure class="rel-card">
+      <svg viewBox="0 0 265 152" role="img" aria-label="Original Geometric(0.35) distribution with tail from k equals 2 highlighted">
+        <line x1="28" y1="120" x2="250" y2="120" stroke="#202126" stroke-width="1.1"/>
+        <line x1="28" y1="22" x2="28" y2="120" stroke="#202126" stroke-width="1.1"/>
+        <rect x="40" y="36.0" width="22" height="84.0" fill="#20212628"/>
+        <text x="51" y="31" text-anchor="middle" font-size="8.5" fill="#65666f">0.35</text>
+        <rect x="70" y="65.4" width="22" height="54.6" fill="#20212628"/>
+        <rect x="100" y="84.5" width="22" height="35.5" fill="#cc2446"/>
+        <text x="111" y="79" text-anchor="middle" font-size="8.5" font-weight="700" fill="#cc2446">0.15</text>
+        <rect x="130" y="96.9" width="22" height="23.1" fill="#cc2446"/>
+        <rect x="160" y="105.0" width="22" height="15.0" fill="#cc2446"/>
+        <rect x="190" y="110.3" width="22" height="9.7" fill="#cc2446"/>
+        <rect x="220" y="113.7" width="22" height="6.3" fill="#cc2446"/>
+        <line x1="96" y1="24" x2="96" y2="120" stroke="#cc2446" stroke-width="1.3" stroke-dasharray="4 3"/>
+        <text x="51" y="135" text-anchor="middle" font-size="9" fill="#65666f">0</text>
+        <text x="81" y="135" text-anchor="middle" font-size="9" fill="#65666f">1</text>
+        <text x="111" y="135" text-anchor="middle" font-size="9" font-weight="700" fill="#cc2446">2</text>
+        <text x="141" y="135" text-anchor="middle" font-size="9" fill="#cc2446">3</text>
+        <text x="171" y="135" text-anchor="middle" font-size="9" fill="#cc2446">4</text>
+        <text x="201" y="135" text-anchor="middle" font-size="9" fill="#cc2446">5</text>
+        <text x="231" y="135" text-anchor="middle" font-size="9" fill="#cc2446">6</text>
+        <text x="139" y="15" text-anchor="middle" font-size="10.5" font-weight="700" fill="#202126">Original Geometric(0.35)</text>
+      </svg>
+      <figcaption>Condition on surviving $m = 2$ failures ($X \ge 2$).</figcaption>
+    </figure>
+    <figure class="rel-card">
+      <svg viewBox="0 0 265 152" role="img" aria-label="Rescaled conditional distribution of remaining failures identical to original Geometric(0.35)">
+        <line x1="28" y1="120" x2="250" y2="120" stroke="#202126" stroke-width="1.1"/>
+        <line x1="28" y1="22" x2="28" y2="120" stroke="#202126" stroke-width="1.1"/>
+        <rect x="40" y="36.0" width="22" height="84.0" fill="#cc2446"/>
+        <text x="51" y="31" text-anchor="middle" font-size="8.5" font-weight="700" fill="#cc2446">0.35</text>
+        <rect x="70" y="65.4" width="22" height="54.6" fill="#cc2446"/>
+        <rect x="100" y="84.5" width="22" height="35.5" fill="#cc2446"/>
+        <rect x="130" y="96.9" width="22" height="23.1" fill="#cc2446"/>
+        <rect x="160" y="105.0" width="22" height="15.0" fill="#cc2446"/>
+        <rect x="190" y="110.3" width="22" height="9.7" fill="#cc2446"/>
+        <rect x="220" y="113.7" width="22" height="6.3" fill="#cc2446"/>
+        <text x="51" y="135" text-anchor="middle" font-size="9" font-weight="700" fill="#cc2446">0</text>
+        <text x="81" y="135" text-anchor="middle" font-size="9" fill="#cc2446">1</text>
+        <text x="111" y="135" text-anchor="middle" font-size="9" fill="#cc2446">2</text>
+        <text x="141" y="135" text-anchor="middle" font-size="9" fill="#cc2446">3</text>
+        <text x="171" y="135" text-anchor="middle" font-size="9" fill="#cc2446">4</text>
+        <text x="201" y="135" text-anchor="middle" font-size="9" fill="#cc2446">5</text>
+        <text x="231" y="135" text-anchor="middle" font-size="9" fill="#cc2446">6</text>
+        <text x="139" y="15" text-anchor="middle" font-size="10.5" font-weight="700" fill="#cc2446">Remaining Wait (X − 2 | X ≥ 2)</text>
+      </svg>
+      <figcaption>Dividing by $P(X \ge 2) = 0.65^2$ restores the exact same heights.</figcaption>
+    </figure>
+  </div>
+</div>
+```
+
+### 2. Sum of Independent Geometric Variables
+Because the waiting process resets fresh after every success, waiting for $r$ successes decomposes into $r$ independent, identically distributed Geometric waiting times:
+
+$$Y_1, Y_2, \dots, Y_r \stackrel{\text{i.i.d.}}{\sim} \text{Geometric}(p) \implies X = \sum_{i=1}^{r} Y_i \sim \text{Negative Binomial}(r, p)$$
+
+By the [Central Limit Theorem](../lln-and-clt/index.html), this sum structure also explains why the Negative Binomial distribution becomes progressively more bell-shaped as $r$ increases (as seen in Figure 2). More generally, if $X \sim \text{NB}(r_1, p)$ and $Y \sim \text{NB}(r_2, p)$ are independent with the same $p$, then $X + Y \sim \text{NB}(r_1 + r_2, p)$.
+
+### 3. Inherent Overdispersion ($\text{Var}(X) > E[X]$)
+Dividing variance by mean yields:
+
+$$\frac{\text{Var}(X)}{E[X]} = \frac{1}{p} > 1 \qquad (\text{for all } 0 < p < 1)$$
+
+Unlike the [Poisson distribution](../poisson-distribution/index.html) (where variance always equals the mean), a Negative Binomial distribution is **always overdispersed**: its variance strictly exceeds its mean.
+
+### 4. The Gamma–Poisson Mixture (Why Biostatistics Uses Negative Binomial for Count Data)
+In applied statistics, the Negative Binomial distribution is used far more often to model **overdispersed counts** than to count coin-flip failures. Why does the same distribution serve both roles?
+
+Suppose every patient's annual event count follows $\text{Poisson}(\lambda_i)$, **but** each patient has a different underlying risk rate $\lambda_i$ drawn from a **Gamma distribution** (some patients are frail with high $\lambda_i$; others are stable with low $\lambda_i$). When we pool across the population, the marginal count $X$ follows a **Negative Binomial distribution**—where $r > 0$ can now be *any positive real number* (the **dispersion** or **size** parameter), not just an integer. Extending factorials to real numbers via the Gamma function $\Gamma(n) = (n - 1)!$ and setting $\mu = \frac{r(1 - p)}{p}$ (so $p = \frac{r}{r + \mu}$) yields the standard **mean–dispersion parameterization**:
+
+$$P(X = k) = \frac{\Gamma(k + r)}{k!\,\Gamma(r)} \left(\frac{r}{r + \mu}\right)^r \left(\frac{\mu}{r + \mu}\right)^k, \qquad E[X] = \mu, \qquad \text{Var}(X) = \mu + \frac{\mu^2}{r}$$
+
+Philosophically, the extra variance term $\frac{\mu^2}{r}$ quantifies **unobserved heterogeneity** across individuals. As $r \to \infty$, individual rates become identical, $\frac{\mu^2}{r} \to 0$, and the Negative Binomial collapses cleanly back to the equidispersed $\text{Poisson}(\mu)$ distribution. *(Software note: R uses the size parameter `size` $= r$ with $\text{Var}(X) = \mu + \mu^2 / r$, whereas SAS and Stata often report the inverse dispersion $\alpha = 1 / r$ with $\text{Var}(X) = \mu + \alpha\mu^2$.)*
+
+## 5. Applications Across Fields {#applications}
+
+- **Biostatistics and Clinical Trials:** Modeling recurrent clinical events with patient-to-patient heterogeneity—COPD exacerbations, multiple sclerosis relapses, asthma flares, and epileptic seizures—as well as biomarker screening recruitment counts.
+- **Genomics and Bioinformatics (RNA-seq):** Standard probability model for gene-expression read counts across biological replicates (used in `DESeq2` and `edgeR`), where biological variability creates substantial overdispersion beyond Poisson sequencing noise.
+- **Actuarial Science and Insurance:** Modeling annual claim frequencies across diverse policyholders whose individual accident risks differ widely.
+- **Reliability and Manufacturing:** Counting the number of non-defective units produced before observing the $r$-th defective component.
+- **Marketing and E-Commerce:** Modeling repeat purchases or website visits per customer when engagement varies strongly across users.
+
+## 6. Clinical Trials Case Study: Overdispersed Exacerbations in COPD {#clinical-case-study}
+
+### Clinical Context
+A Phase III respiratory trial follows patients with moderate-to-severe chronic obstructive pulmonary disease (COPD) for $1$ year and counts moderate-to-severe acute exacerbations. In the control arm, patients experience an average of **$\mu = 1.2$ exacerbations per patient-year**. However, clinical experience shows pronounced heterogeneity: many patients remain completely exacerbation-free all year, while a subset of "frequent exacerbators" experience $4$ or more episodes. Reflecting this spread, the observed sample variance is **$\text{Var}(X) = 2.64$**—more than double the Poisson variance of $1.20$.
+
+### Fitting the Negative Binomial Model
+Matching the sample mean and variance (method of moments) to $\text{Var}(X) = \mu + \frac{\mu^2}{r}$ gives:
+
+$$2.64 = 1.2 + \frac{1.2^2}{r} \implies \frac{1.44}{r} = 1.44 \implies r = 1.0$$
+
+With $\mu = 1.2$ and $r = 1.0$, the equivalent success probability is $p = \frac{r}{r + \mu} = \frac{1.0}{2.2} \approx 0.4545$. Because $r = 1.0$, this fitted Negative Binomial model coincides with $\text{Geometric}(p = 1/2.2)$, allowing us to use the exact Geometric upper-tail formula $(1 - p)^4$ directly *(for general $r \ne 1$, one sums $1 - \sum_{k=0}^{3} P(X = k)$)*.
+
+### Poisson vs. Negative Binomial Predictions
+Comparing what the equidispersed $\text{Poisson}(1.2)$ model and the $\text{Negative Binomial}(\mu = 1.2, r = 1.0)$ model predict for the exact same mean rate of $1.2$ exacerbations/year reveals a dramatic divergence at both ends of the distribution:
+
+- **Zero exacerbations ($X = 0$):**
+  - Poisson predicts $e^{-1.2} \approx 0.3012$ (**$30.1\%$**).
+  - Negative Binomial predicts $\left(\frac{1}{2.2}\right)^1 \approx 0.4545$ (**$45.5\%$**)—accurately reflecting the large share of stable patients.
+- **Frequent exacerbators ($X \ge 4$):**
+  - Poisson predicts $1 - \sum_{k=0}^{3} \frac{e^{-1.2}\,1.2^k}{k!} \approx 0.0338$ (**$3.4\%$**).
+  - Negative Binomial predicts $\left(\frac{1.2}{2.2}\right)^4 \approx 0.0885$ (**$8.9\%$**)—**$2.6\times$ more frequent exacerbators** than a Poisson model anticipates.
+
+### Biostatistical Takeaway
+If a statistician fits a standard (model-based) Poisson regression model to these overdispersed trial data, the model assumes $\text{Var}(X) = 1.20$ instead of $2.64$. It therefore underestimates standard errors, produces overly narrow confidence intervals, and inflates the Type I error rate (false-positive treatment claims). For this reason, regulatory agencies (FDA and EMA) routinely expect **Negative Binomial regression** as the primary analysis method for recurrent exacerbation and relapse endpoints.
+
+```{=html}
+<div class="interactive-widget" id="widget-overdisp">
+  <h4>Figure 4 · Interactive Poisson vs. Negative Binomial Overdispersion Explorer</h4>
+  <p class="widget-note">Keep mean $\mu$ fixed and lower dispersion $r$ to increase patient-to-patient heterogeneity. Watch how overdispersion simultaneously elevates $P(X = 0)$ and thickens the right tail ($X \ge 4$) relative to the crimson Poisson markers.</p>
+  <div class="interactive-controls">
+    <label>Mean rate μ: <input type="range" id="od-mu" min="0.5" max="5.0" step="0.1" value="1.2"> <strong id="od-mu-val">1.2</strong></label>
+    <label>Dispersion r: <input type="range" id="od-r" min="0.5" max="20.0" step="0.5" value="1.0"> <strong id="od-r-val">1.0</strong></label>
+  </div>
+  <svg id="od-svg" viewBox="0 0 600 225" role="img" aria-label="Comparison of Negative Binomial bars and Poisson markers illustrating overdispersion"></svg>
+  <div class="widget-readout" id="od-readout" aria-live="polite"></div>
+</div>
+```
+
+## 7. Summary Reference {#summary-reference}
+
+| Property | Geometric($p$) | Negative Binomial($r, p$) | Negative Binomial($\mu, r$) *(Count Form)* |
+| :--- | :--- | :--- | :--- |
+| Interpretation | Failures before $1$st success | Failures before $r$-th success | Overdispersed count (Gamma–Poisson mixture) |
+| Support | $\{0, 1, 2, \dots\}$ | $\{0, 1, 2, \dots\}$ | $\{0, 1, 2, \dots\}$ |
+| PMF | $(1 - p)^k p$ | $\binom{k + r - 1}{k} p^r (1 - p)^k$ | $\frac{\Gamma(k + r)}{k!\,\Gamma(r)} \left(\frac{r}{r+\mu}\right)^r \left(\frac{\mu}{r+\mu}\right)^k$ |
+| Mean ($E[X]$) | $\frac{1 - p}{p}$ | $\frac{r(1 - p)}{p}$ | $\mu$ |
+| Variance ($\text{Var}(X)$) | $\frac{1 - p}{p^2}$ | $\frac{r(1 - p)}{p^2}$ | $\mu + \frac{\mu^2}{r}$ |
+| Key Trait | Only memoryless discrete distribution | Sum of $r$ i.i.d. Geometric($p$) variables | Captures $\text{Var} > \text{Mean}$; approaches $\text{Poisson}(\mu)$ as $r \to \infty$ |
+
+```{=html}
+<script src="../../../assets/geom-nb-widgets.js"></script>
+```
