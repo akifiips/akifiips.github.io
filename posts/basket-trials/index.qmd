@@ -3,8 +3,8 @@ title: "Basket Trials in Clinical Development"
 subtitle: "Master protocols, information borrowing, Bayesian hierarchical models, and tissue-agnostic evidence"
 author: "Akif Mustafa"
 date: 2026-12-26
-categories: [Clinical trials, Adaptive designs, Bayesian methods, R]
-description: "An intuitive guide to basket design clinical trials: the philosophy of lumping vs. splitting, information borrowing, BHM and EXNEX models, simulation-based calibration, regulatory thinking, and the VE-BASKET case study."
+categories: [Clinical trials, Adaptive designs, Bayesian methods]
+description: "An introduction to basket design clinical trials: master protocol structures, the trade-off between pooling and stratification, Bayesian information borrowing, operating characteristics, regulatory considerations, and the VE-BASKET case study."
 format:
   html:
     toc: true
@@ -16,30 +16,28 @@ execute:
   message: false
 ---
 
-For most of modern medicine, clinical trials have been organized by geography—the geography of the human body. Lung cancer was studied in lung cancer trials, colon cancer in colon cancer trials, and rare cancers often had no trials at all because too few patients existed to fill one.
+Historically, oncology clinical trials have been organized by anatomical site of origin: lung cancers were studied in lung cancer trials, colorectal cancers in colorectal cancer trials, and rare malignancies often lacked dedicated clinical trials because patient numbers were too small to sustain a standalone study.
 
-Molecular oncology quietly challenged that map. If a lung tumor, a thyroid tumor, and a rare blood disorder are all driven by the exact same genetic mutation, should we still treat them as completely separate diseases? Or does a shared molecular engine mean one targeted drug might work across all of them?
-
-**Basket trials** were invented to test that question directly. At their heart, they are not merely a clever statistical trick—they are the clinical expression of a deep philosophical tension in science: **when should we lump different groups together, and when must we keep them apart?**
+Advances in molecular profiling introduced an alternative organizing principle. When tumors arising in different organs share the same actionable genetic alteration, a single targeted agent may produce clinical benefit across multiple histologies. **Basket trials** were developed to evaluate this hypothesis systematically. At a conceptual level, they reflect a recurring question in clinical research: **when is it scientifically justified to combine evidence across distinct disease subgroups, and when must each subgroup be evaluated separately?**
 
 ## 1. What Is a Basket Trial? {#what-is-a-basket-trial}
 
-A **basket trial** evaluates a **single targeted therapy** (or drug combination) across **multiple disease types or tumor histologies** that all share a common biological feature—usually a predictive biomarker such as a genetic mutation, gene fusion, or molecular pathway.
+A **basket trial** evaluates a **single targeted therapy** (or regimen) across **multiple disease types or tumor histologies** united by a common predictive biomarker, such as a specific mutation, gene fusion, or pathway alteration.
 
-Imagine a screening clinic testing patients with many different advanced cancers. Whenever a patient's tumor carries the target mutation (for example, *BRAF* V600E or an *NTRK* fusion), that patient enters the trial and receives the same targeted drug. Inside the protocol, however, patients are sorted into separate disease-specific cohorts—the **"baskets"**—such as a lung cancer basket, a thyroid cancer basket, and a colorectal cancer basket.
+Patients with diverse cancers are screened for the shared molecular target. Eligible patients receive the same therapy, while the protocol groups them into parallel disease-specific cohorts—referred to as **baskets**—so that efficacy and safety can be examined both within each histology and across the trial as a whole.
 
-### Where Basket Trials Sit Among Master Protocols
+### Master Protocol Taxonomy
 
-Basket trials belong to a broader family called **master protocols**: overarching trial frameworks designed to answer multiple clinical questions under one shared infrastructure rather than launching dozens of standalone studies. Three terms appear constantly in this space, and distinguishing them keeps the whole field clear:
+Basket trials form one branch of **master protocols**: unified trial frameworks designed to address multiple clinical questions under a shared operational infrastructure. Three designs are commonly distinguished:
 
-- **Basket trial (1 drug, 1 biomarker, many diseases):** Keeps the *drug and molecular target fixed* while varying the *organ or disease*. Useful when a mutation is rare across individual cancers but collectively meaningful across many.
-- **Umbrella trial (1 disease, many biomarkers, many drugs):** Keeps the *disease fixed* (say, non-small-cell lung cancer) and uses genomic profiling to route patients to different matched drugs. One disease sits under one "umbrella" of sub-trials.
-- **Platform trial (perpetual multi-arm engine):** Keeps the *trial infrastructure running continuously* within a disease area, typically against a shared control arm. Weak therapies drop out early, winning therapies graduate, and new candidate drugs enter mid-stream (as in RECOVERY or I-SPY 2).
+- **Basket trial (one therapy, one biomarker, multiple diseases):** The therapy and molecular target remain fixed while tumor histology varies. This structure is particularly valuable when a biomarker is rare within individual cancer types.
+- **Umbrella trial (one disease, multiple biomarkers, multiple therapies):** The disease histology remains fixed (for example, non-small-cell lung cancer), and genomic screening assigns patients to matched targeted sub-studies within that disease.
+- **Platform trial (continuous multi-arm infrastructure):** A standing trial evaluates multiple interventions over time against a shared control arm, allowing futile arms to close early and new candidate therapies to enter under pre-specified rules (as in RECOVERY or I-SPY 2).
 
 ```{=html}
 <div class="interactive-widget">
   <h4>Figure 1 · Master Protocol Architecture Comparator</h4>
-  <p class="widget-note">Switch between Basket, Umbrella, and Platform designs to see what stays fixed and what varies in each framework.</p>
+  <p class="widget-note">Select Basket, Umbrella, or Platform to compare which design elements remain fixed and which vary across each framework.</p>
   <div class="interactive-controls">
     <button class="w-btn active" type="button" data-master-type="basket">Basket Trial</button>
     <button class="w-btn" type="button" data-master-type="umbrella">Umbrella Trial</button>
@@ -50,98 +48,73 @@ Basket trials belong to a broader family called **master protocols**: overarchin
 </div>
 ```
 
-### When a Basket Trial Makes Sense—and When It Does Not
+### Conditions for Appropriate Use
 
-A basket design is only as strong as the biology behind it.
+A basket design is appropriate when four conditions hold:
 
-- **Good fit:** Strong laboratory or early clinical evidence that the biomarker actively *drives* the disease across multiple tissues; a drug that directly blocks that target; low mutation prevalence in individual cancers (making standalone trials impractical); and an outcome measure that means roughly the same thing across baskets.
-- **Poor fit (counterexamples):**
-  - *Prognostic rather than predictive markers:* If a biomarker merely signals that patients generally live longer regardless of treatment, grouping patients by that marker tells us nothing about whether the drug works.
-  - *Organ-dominated biology:* When tissue-specific signaling pathways easily bypass the drug (as we will see in colorectal cancer in Section 7), treating all baskets as interchangeable leads to serious errors.
-  - *Incompatible endpoints:* If tumor shrinkage works well in solid tumors but cannot be measured comparably in a hematologic or neurological basket, pooling outcomes across baskets loses clinical meaning.
+1. **Biological plausibility:** Preclinical or early clinical evidence indicates that the biomarker acts as a causal driver across the included histologies.
+2. **Predictive rather than purely prognostic biomarker:** The marker should predict response to the targeted intervention, not merely indicate favorable prognosis regardless of treatment.
+3. **Comparable endpoints:** Efficacy can be measured consistently across cohorts (for example, objective tumor response).
+4. **Feasibility rationale:** Low mutation prevalence within individual tumor types makes separate standalone trials impractical.
 
-## 2. How a Basket Trial Is Built {#design-architecture}
+**Counterexamples (when a basket design is unsuitable):** If tissue-specific resistance pathways dominate treatment response, or if primary endpoints cannot be defined consistently across solid, hematologic, and neurological cohorts, pooling evidence across baskets becomes clinically misleading.
 
-Before any fancy statistical model enters the room, a basket trial rests on four practical design decisions.
+## 2. Core Design Architecture {#design-architecture}
+
+Before selecting a statistical model, four foundational design choices govern how a basket trial operates.
 
 ### Single-Arm vs. Randomized Baskets
 
-Most Phase II basket trials are **single-arm** and use **Objective Response Rate (ORR)**—the proportion of patients whose tumors shrink meaningfully—as the primary endpoint. There is a clear intuitive reason for this. When a mutation occurs in only 1% of patients across five rare cancers, splitting a tiny 10-patient basket into treatment and control arms leaves too few patients to learn anything. Moreover, advanced solid tumors rarely shrink on their own; seeing 40% of tumors shrink substantially is already strong evidence of biological activity.
+Most Phase II basket trials use **single-arm cohorts** with **Objective Response Rate (ORR)** as the primary endpoint. Two practical considerations motivate this choice. First, when a mutation occurs in only $1\%$ to $2\%$ of patients within a tumor type, randomizing a small cohort of $10$ to $15$ patients into treatment and control arms leaves too few observations for reliable comparison. Second, spontaneous tumor regression in advanced solid malignancies is rare, so substantial objective response rates provide direct evidence of antitumor activity.
 
-Randomized internal control arms become necessary, however, when:
+Internal randomized control arms become necessary when:
 
-- The primary endpoint is **time-to-event** (progression-free survival or overall survival), because baseline survival differs dramatically between, say, thyroid cancer and pancreatic cancer.
-- The therapy slows tumor growth without shrinking tumors (cytostatic agents), making single-arm response rates uninformative.
-- Standard of care already produces meaningful response rates that vary widely across baskets.
+- The primary endpoint is **time-to-event** (such as progression-free survival or overall survival), because baseline prognosis varies substantially across tumor histologies.
+- The intervention is cytostatic (slowing progression without producing tumor shrinkage), making ORR insensitive.
+- Existing standard therapies already yield substantial response rates that differ across baskets.
 
-### Two-Stage Futility Monitoring: Stopping Early When a Basket Fails
+### Two-Stage Futility Monitoring
 
-Ethically, we do not want to keep enrolling patients into a cancer subtype where the drug is clearly doing nothing. Many basket trials therefore build **two-stage stopping rules**—most classically **Simon's two-stage design**—into each basket.
+To avoid exposing patients to an ineffective therapy in a non-responsive tumor type, basket trials commonly incorporate interim futility rules—frequently **Simon's two-stage design**—within each cohort.
 
-The intuition is simple: enroll a small Stage 1 group first. If too few patients respond, close that basket early for futility while leaving the other baskets open. Only baskets that show early promise expand into Stage 2.
+A small Stage 1 sample is enrolled first. If the number of responders fails to exceed a pre-specified threshold, that basket closes early for futility while other baskets continue accruing. Only cohorts demonstrating early activity expand into Stage 2.
 
-For example, suppose a background response rate of $p_0 = 15\%$ is considered unpromising, while $p_1 = 40\%$ would signal genuine activity (with one-sided $\alpha \le 5\%$ and at least $80\%$ power). Simon's optimal two-stage design works as follows:
+**Worked Example:** Suppose a background response rate of $p_0 = 15\%$ is considered unpromising, whereas $p_1 = 40\%$ represents clinically meaningful activity (targeting one-sided $\alpha \le 5\%$ and power $\ge 80\%$). Simon's optimal two-stage design specifies:
 
-1. **Stage 1:** Enroll $n_1 = 7$ patients. If $1$ or fewer respond ($r_1 = 1$), close the basket early. If the drug truly fails ($p = 15\%$), there is a **71.7%** chance of stopping right here—saving patients and resources.
-2. **Stage 2:** Otherwise, enroll $18$ more patients (total $N = 25$). Declare the basket promising if at least $7$ of the $25$ patients respond ($r = 6$). This achieves actual $\alpha = 4.9\%$ and power $= 80.6\%$, with an average sample size of just $12.1$ patients when the drug is inactive.
+1. **Stage 1:** Enroll $n_1 = 7$ patients. Stop the basket for futility if $1$ or fewer responses are observed ($r_1 = 1$). Under the null rate ($p_0 = 15\%$), the probability of early termination is **$71.7\%$**.
+2. **Stage 2:** If $2$ or more responses occur in Stage 1, enroll $18$ additional patients (total $N = 25$) and declare the basket promising if at least $7$ responses occur ($r = 6$). This rule achieves exact $\alpha = 4.9\%$, power $= 80.6\%$, and an expected sample size of $12.1$ patients under $p_0$.
 
-You can verify any Simon two-stage rule in a few lines of base R—no specialized packages needed:
+### Operational Considerations
 
-```r
-# Verify operating characteristics of a Simon two-stage basket rule
-# Stage 1: n1 = 7, stop if <= 1 response; Total: N = 25, succeed if >= 7 responses
-simon_oc <- function(p, n1 = 7, r1 = 1, N = 25, r = 6) {
-  n2 <- N - n1
-  pet <- pbinom(r1, n1, p)  # probability of early termination
-  x1  <- (r1 + 1):n1        # Stage 1 counts that continue to Stage 2
-  prob_success <- sum(dbinom(x1, n1, p) * (1 - pbinom(r - x1, n2, p)))
-  c(early_stop = pet, success = prob_success, expected_n = n1 + (1 - pet) * n2)
-}
+- **Differential accrual rates:** Common histologies often complete enrollment rapidly, whereas rare tumor types may accrue slowly over several years. Protocols should pre-specify whether fast-accruing cohorts may be analyzed prior to completion of slower cohorts.
+- **Biomarker assays and estimands:** Patients are frequently enrolled via local genomic assays followed by central confirmatory testing. Following ICH E9(R1), the protocol must pre-specify how assay-discordant patients and non-evaluable responses are handled, and how response criteria (such as RECIST v1.1) are aligned across cohorts.
 
-round(simon_oc(0.15), 4)  # Under null (p0 = 0.15): early_stop = 0.7166, alpha = 0.0491
-round(simon_oc(0.40), 4)  # Under target (p1 = 0.40): early_stop = 0.1586, power = 0.8056
-```
+## 3. The Central Statistical Problem: Pooling, Stratification, and Borrowing {#lumping-splitting-borrowing}
 
-### Practical Operational Realities
+Given binary outcomes $(y_k, n_k)$ across $K$ baskets, the central statistical question is how much information—if any—should be shared across tumor types.
 
-Two operational challenges show up in almost every real basket trial:
+Consider a hypothetical 5-basket Phase II trial evaluated against a null response benchmark of $p_0 = 15\%$:
 
-- **Uneven accrual speeds:** Common cancers (such as lung or breast cancer) often fill their baskets in months, while ultra-rare tumors may take years to enroll six patients. Protocols must specify whether fast baskets can be analyzed before slow baskets finish.
-- **Assay concordance and response criteria:** Patients are often screened at local hospitals using different genomic tests before central confirmation. Under ICH E9(R1), the team must decide in advance how to handle patients whose local test was positive but central test was negative, and how to align response definitions (such as RECIST v1.1 for solid tumors vs. disease-specific criteria for brain or blood cancers).
+- **Basket A (Common Histology 1):** $8 / 20$ responders ($40.0\%$)
+- **Basket B (Common Histology 2):** $7 / 18$ responders ($38.9\%$)
+- **Basket C (Moderate Histology):** $6 / 15$ responders ($40.0\%$)
+- **Basket D (Ultra-Rare Histology):** $3 / 6$ responders ($50.0\%$)
+- **Basket E (Resistant Histology):** $1 / 15$ responders ($6.7\%$)
 
-## 3. The Central Statistical Dilemma: Lumping, Splitting, and Borrowing {#lumping-splitting-borrowing}
+Baskets A, B, and C all show consistent activity near $40\%$. Basket D has an encouraging sample proportion ($50.0\%$) based on only $6$ patients, whereas Basket E shows minimal activity ($6.7\%$). Three analytical frameworks represent the core spectrum of choices:
 
-Once the data arrive from $K$ baskets—each with $y_k$ responders out of $n_k$ patients—we face the philosophical core of basket trial statistics.
-
-Suppose we run a 5-basket Phase II trial testing a targeted drug against a null benchmark of $p_0 = 15\%$:
-
-- **Basket A (Common Cancer 1):** $8 / 20$ responders ($40.0\%$)
-- **Basket B (Common Cancer 2):** $7 / 18$ responders ($38.9\%$)
-- **Basket C (Moderate Cancer):** $6 / 15$ responders ($40.0\%$)
-- **Basket D (Ultra-Rare Cancer):** $3 / 6$ responders ($50.0\%$)
-- **Basket E (Resistant Cancer):** $1 / 15$ responders ($6.7\%$)
-
-Pause and look at those five numbers with plain common sense before touching any equation. Baskets A, B, and C all sit comfortably around $40\%$. Basket D looks very encouraging ($3$ out of $6$), *but* with only $6$ patients, its data alone are noisy. Meanwhile, Basket E ($1$ out of $15$) looks completely different—the drug does not appear to work there at all.
-
-How should we analyze these five cohorts? There are three fundamental philosophies:
-
-1. **Complete Pooling ("Lumping"):** Combine all five baskets into one big bucket: $25 / 74$ responders ($33.8\%$).
-   - *Upside:* High precision and strong power if the drug truly works identically in every organ.
-   - *Fatal flaw:* It declares the exact same posterior response rate (**33.5%**, $\Pr(p > 15\%) = 100\%$) for *every* basket—including Basket E, where $14$ of $15$ patients failed to respond! Lumping erases real biological differences.
-2. **Independent Analysis ("Splitting"):** Evaluate each basket in complete isolation, pretending the other four baskets never happened.
-   - *Upside:* Basket E is safely protected (posterior mean **8.8%**, $\Pr(p > 15\%) = 14.6\%$).
-   - *Fatal flaw:* Rare Basket D ($3/6$) is left with a huge 95% credible interval (**13.8% to 79.1%**) that dips below the $15\%$ null benchmark. If we require strict standalone proof in every ultra-rare cancer, patients with rare diseases rarely get access to effective drugs.
-3. **Dynamic Information Borrowing ("Listening to Neighbors"):** Share information across baskets *when their data tell a consistent story*, and stop borrowing *when a basket clearly disagrees*.
-   - In plain English: let Baskets A, B, and C reassure us about tiny Basket D, while recognizing that Basket E is marching to a different drummer and letting it stand on its own.
+1. **Complete Pooling:** Combines all cohorts into a single sample ($25 / 74 = 33.8\%$), assuming a common true response rate $p_1 = \dots = p_K$. While complete pooling maximizes statistical power when efficacy is truly uniform, it assigns the same posterior estimate (**$33.5\%$**, $P(p > 15\%) = 100.0\%$) to every cohort—obscuring the lack of activity in Basket E.
+2. **Independent Analysis (Stratification):** Analyzes each basket separately, ignoring information from other histologies. This protects Basket E from false-positive inflation (independent Bayesian posterior mean **$8.8\%$**, $P(p > 15\%) = 15.9\%$), but leaves rare Basket D ($n = 6$) with a wide $95\%$ credible interval (**$[14.2\%, 78.6\%]$**) that crosses the $15\%$ null benchmark.
+3. **Dynamic Information Borrowing:** Shares statistical strength across baskets whose observed response rates are consistent, while reducing or halting borrowing for cohorts whose data diverge. In this example, dynamic borrowing narrows uncertainty in Basket D using the concordant signal from Baskets A–C, while allowing Basket E to be judged primarily on its own outcomes.
 
 <div class="article-table" role="region" tabindex="0">
 <table class="summary-table">
-  <caption>Comparison of four analysis philosophies on the 5-basket trial example (null benchmark $p_0 = 15\%$).</caption>
+  <caption>Posterior means and 95% credible intervals across four analysis methods for the 5-basket example ($p_0 = 15\%$).</caption>
   <thead>
     <tr>
-      <th>Basket ($y / n$, raw)</th>
+      <th>Basket ($y / n$, observed)</th>
       <th>Complete Pooling</th>
-      <th>Independent</th>
+      <th>Independent Bayesian</th>
       <th>Standard BHM</th>
       <th>EXNEX ($\pi = 0.5$)</th>
     </tr>
@@ -149,52 +122,52 @@ How should we analyze these five cohorts? There are three fundamental philosophi
   <tbody>
     <tr>
       <td><strong>A</strong> (8/20, 40.0%)</td>
-      <td>33.5% [23.7, 43.8]</td>
-      <td>38.9% [19.5, 60.3]</td>
-      <td>35.8% [22.3, 52.1]</td>
-      <td>39.2% [22.3, 58.3]</td>
+      <td>33.5% [23.1, 45.0]</td>
+      <td>38.9% [19.8, 59.9]</td>
+      <td>35.8% [21.4, 52.5]</td>
+      <td>39.2% [21.4, 57.4]</td>
     </tr>
     <tr>
       <td><strong>B</strong> (7/18, 38.9%)</td>
-      <td>33.5% [23.7, 43.8]</td>
-      <td>37.7% [18.2, 60.3]</td>
-      <td>35.3% [20.9, 52.1]</td>
-      <td>38.6% [20.9, 56.2]</td>
+      <td>33.5% [23.1, 45.0]</td>
+      <td>37.7% [18.2, 59.9]</td>
+      <td>35.3% [21.4, 52.5]</td>
+      <td>38.6% [21.4, 57.4]</td>
     </tr>
     <tr>
       <td><strong>C</strong> (6/15, 40.0%)</td>
-      <td>33.5% [23.7, 43.8]</td>
-      <td>38.5% [17.0, 62.2]</td>
-      <td>35.5% [20.9, 54.2]</td>
-      <td>39.1% [20.9, 58.3]</td>
+      <td>33.5% [23.1, 45.0]</td>
+      <td>38.5% [16.8, 62.2]</td>
+      <td>35.5% [19.8, 55.0]</td>
+      <td>39.0% [19.8, 59.9]</td>
     </tr>
     <tr>
       <td><strong>D · Rare</strong> (3/6, 50.0%)</td>
-      <td>33.5% [23.7, 43.8]</td>
-      <td>45.2% [13.8, 79.1]</td>
-      <td>36.6% [19.5, 60.3]</td>
-      <td>42.3% [18.2, 73.1]</td>
+      <td>33.5% [23.1, 45.0]</td>
+      <td>45.2% [14.2, 78.6]</td>
+      <td>36.7% [18.2, 62.2]</td>
+      <td>42.4% [18.2, 73.1]</td>
     </tr>
     <tr>
       <td><strong>E · Resistant</strong> (1/15, 6.7%)</td>
-      <td><strong>33.5%</strong> ($P = 1.00$)</td>
-      <td>8.8% ($P = 0.15$)</td>
-      <td><strong>25.4%</strong> ($P = 0.85$)</td>
-      <td><strong>10.6%</strong> ($P = 0.23$)</td>
+      <td><strong>33.5%</strong> ($P = 100.0\%$)</td>
+      <td>8.8% ($P = 15.9\%$)</td>
+      <td><strong>25.2%</strong> ($P = 85.5\%$)</td>
+      <td><strong>10.6%</strong> ($P = 24.3\%$)</td>
     </tr>
   </tbody>
 </table>
 </div>
 
-Look closely at the bottom row (Basket E, $1/15 = 6.7\%$). Notice why borrowing must be done thoughtfully: naive pooling pulls Basket E to $33.5\%$, and even a standard hierarchical model pulls it all the way up to $25.4\%$. Only **EXNEX**—borrowing with an escape hatch—keeps Basket E close to its own reality ($10.6\%$) while still tightening the interval for rare Basket D.
+In Basket E ($1/15 = 6.7\%$), complete pooling yields an estimate of $33.5\%$, and even a standard hierarchical model shrinks the estimate upward to $25.2\%$ ($P(p > 15\%) = 85.5\%$). By contrast, EXNEX keeps Basket E close to its observed rate ($10.6\%$, $P = 24.3\%$) while still improving precision in rare Basket D ($95\%$ CrI $[18.2\%, 73.1\%]$ vs. $[14.2\%, 78.6\%]$ independently).
 
 ```{=html}
 <div class="interactive-widget">
-  <h4>Figure 2 · Lumping vs. Splitting vs. Dynamic Borrowing Explorer</h4>
-  <p class="widget-note">Switch between analysis philosophies and slide the responder counts in Rare Basket D and Resistant Basket E. Hollow rings mark raw observed rates; solid dots and bars show the model estimate and 95% credible interval.</p>
+  <h4>Figure 2 · Pooling, Stratification, and Dynamic Borrowing Explorer</h4>
+  <p class="widget-note">Compare four analysis methods and adjust responder counts in Rare Basket D and Resistant Basket E. Hollow circles denote observed sample proportions; solid circles and bars show posterior means and 95% credible intervals.</p>
   <div class="interactive-controls">
     <button class="w-btn" type="button" data-borrow-mode="pooled">Complete Pooling</button>
-    <button class="w-btn" type="button" data-borrow-mode="independent">Independent</button>
+    <button class="w-btn" type="button" data-borrow-mode="independent">Independent Bayesian</button>
     <button class="w-btn" type="button" data-borrow-mode="bhm">Standard BHM</button>
     <button class="w-btn active" type="button" data-borrow-mode="exnex">EXNEX</button>
   </div>
@@ -207,202 +180,153 @@ Look closely at the bottom row (Basket E, $1/15 = 6.7\%$). Notice why borrowing 
 </div>
 ```
 
-## 4. How Information Borrowing Works (Without the Jargon) {#borrowing-models}
+## 4. Models for Information Borrowing {#borrowing-models}
 
-How do statisticians actually teach a model to "listen to neighboring baskets"? You only need two intuitive ideas to understand nearly the entire literature.
+Most statistical methods for basket trials build upon two foundational concepts: **hierarchical exchangeability** and **robust mixture borrowing**.
 
-### Idea 1: One Shared Family — The Bayesian Hierarchical Model (BHM)
+### Bayesian Hierarchical Model (BHM)
 
-Introduced for basket trials by Berry et al. (2013), the **Bayesian Hierarchical Model (BHM)** imagines that each basket's true response rate $p_k$ is drawn from one shared "family" distribution. Working on the log-odds (logit) scale $\theta_k = \log\!\left(\frac{p_k}{1 - p_k}\right)$:
+Proposed for basket trials by Berry et al. (2013), the **Bayesian Hierarchical Model (BHM)** assumes that the basket-specific response rates $p_1, \dots, p_K$ are drawn from a single common population distribution. On the log-odds (logit) scale $\theta_k = \log\!\left(\frac{p_k}{1 - p_k}\right)$:
 
 $$Y_k \mid p_k \sim \text{Binomial}(n_k, p_k), \qquad \theta_k \sim \mathcal{N}(\mu, \tau^2)$$
 
-Read that second expression in plain English:
+Here, $\mu$ denotes the overall mean log-odds across baskets, and $\tau$ governs the **between-basket heterogeneity**:
 
-- $\mu$ is the **family average** response across all tumor types carrying the biomarker.
-- $\tau$ is the **family spread**—how much different organs naturally vary around that average.
+- When $\tau$ is close to $0$, baskets are treated as nearly identical and borrowing is strong (approaching complete pooling).
+- When $\tau$ is large, baskets vary substantially and borrowing weakens (approaching independent analysis).
 
-When $\tau$ is close to $0$, all baskets behave almost identically and the model borrows heavily (approaching complete pooling). When $\tau$ is large, baskets behave very differently and the model borrows very little (approaching independent analysis). Because the data help estimate $\tau$, borrowing adapts automatically.
+**Limitation with few baskets:** Most basket trials include only $4$ to $6$ cohorts. With so few groups, the data carry limited information about $\tau$, making posterior inference sensitive to the prior placed on $\tau$. More fundamentally, a standard BHM assumes that *all* baskets belong to one exchangeable distribution. When several baskets are active and one basket is biologically resistant, a standard BHM still shrinks the inactive basket upward toward the active group.
 
-**The subtle catch with small trials:** Most basket trials only have $4$ to $6$ baskets. Trying to estimate the spread $\tau$ from just five groups is like guessing the diversity of an entire city from five residents—there is very little information about $\tau$. As a result, a standard BHM leans heavily on its prior assumption about $\tau$ and assumes *every* basket belongs to the same family. If four baskets respond strongly ($40\%$) and one basket is biologically resistant ($6.7\%$), the standard BHM still tries to tug the outsider upward toward the crowd.
+### Robust Borrowing: EXNEX and Clustering Models
 
-### Idea 2: Giving Outsiders an Escape Hatch — EXNEX and Clustering Models
+To protect against exchangeability failure, Neuenschwander et al. (2016) introduced the **EXNEX** (*Exchangeability–Nonexchangeability*) framework. Rather than forcing every basket into a single hierarchical family, EXNEX assigns each basket a two-component mixture prior:
 
-To fix the "one-family" problem, Neuenschwander et al. (2016) introduced **EXNEX** (*Exchangeability–Nonexchangeability*). The philosophy is remarkably human:
+- With prior probability $\pi$ (for example, $\pi = 0.50$), the basket belongs to the **exchangeable (EX)** hierarchical distribution and borrows strength from other exchangeable baskets.
+- With prior probability $1 - \pi$, the basket follows a **non-exchangeable (NEX)** independent prior and is evaluated on its own data.
 
-> *"Before seeing the data, we think each basket has a probability $\pi$ (say, $50\%$) of belonging to the shared biomarker family (**EX**), and a probability $1 - \pi$ of marching to its own drum (**NEX**)."*
-
-Once the trial data arrive, Bayes' rule automatically updates that belonging probability for each basket:
-
-- Baskets whose outcomes agree with the majority gain higher weight on the **EX** (shared family) component and borrow strength from one another—especially helping tiny rare-cancer baskets.
-- A basket whose outcomes clash sharply with the others gets shifted onto the **NEX** (independent) component—effectively activating its escape hatch so it is judged mostly on its own patients.
-
-In our 5-basket example above, EXNEX assigned Basket D ($3/6$) a **68%** posterior chance of belonging to the active group, while dropping resistant Basket E ($1/15$) down to just **15%**—preventing it from being dragged past the efficacy threshold.
+As data accumulate, Bayes' theorem updates the posterior probability of exchangeability for each cohort. Cohorts whose response rates align with the majority retain high exchangeable weight and benefit from borrowing, whereas a discordant cohort shifts toward the non-exchangeable component. In the 5-basket example from Section 3, EXNEX assigned rare Basket D a $68\%$ posterior probability of exchangeability while reducing resistant Basket E to $15\%$.
 
 ```{=html}
 <div class="interactive-widget">
-  <h4>Figure 3 · Protecting an Outsider Basket: Standard BHM vs. EXNEX</h4>
-  <p class="widget-note">Suppose four baskets respond at ~40%, while a fifth basket (n = 15) responds poorly. Compare the posterior curve for that fifth basket under Standard BHM (dashed gray) vs. EXNEX (crimson). Adjust its responders or your prior belief π in exchangeability.</p>
+  <h4>Figure 3 · Standard BHM vs. EXNEX for a Discordant Basket</h4>
+  <p class="widget-note">Four baskets exhibit ~40% response rates while a fifth cohort (n = 15) shows low response. Compare the posterior density for the fifth cohort under Standard BHM (dashed gray) and EXNEX (crimson) across different observed counts and prior exchangeability weights π.</p>
   <div class="interactive-controls">
-    <label>Outsider responders (y/15): <input id="bt-out-y" type="range" min="0" max="7" step="1" value="1"> <strong id="bt-out-y-val">1 / 15</strong></label>
-    <label>Prior belonging weight π: <input id="bt-pi-slider" type="range" min="0.1" max="0.9" step="0.1" value="0.5"> <strong id="bt-pi-val">50%</strong></label>
+    <label>Cohort 5 responders (y/15): <input id="bt-out-y" type="range" min="0" max="7" step="1" value="1"> <strong id="bt-out-y-val">1 / 15</strong></label>
+    <label>Prior exchangeability weight π: <input id="bt-pi-slider" type="range" min="0.1" max="0.9" step="0.1" value="0.5"> <strong id="bt-pi-val">50%</strong></label>
   </div>
-  <svg id="bt-exnex-svg" viewBox="0 0 600 225" role="img" aria-label="Posterior density comparison between standard BHM and EXNEX for a resistant outsider basket"></svg>
+  <svg id="bt-exnex-svg" viewBox="0 0 600 225" role="img" aria-label="Posterior density comparison between standard BHM and EXNEX for a discordant basket"></svg>
   <div class="widget-readout" id="bt-exnex-readout" aria-live="polite"></div>
 </div>
 ```
 
-*(Notice how closely this echoes prior-sensitivity thinking in our earlier article on [Reverse Bayes and Robust Bayes](../reverse-robust-bayes/index.html): making your assumptions about exchangeability explicit—and seeing how much a decision changes as $\pi$ moves—is far healthier than hiding behind a single rigid prior.)*
+*(Examining how conclusions change across values of $\pi$ parallels the prior-sensitivity framework discussed in [Reverse Bayes, Robust Bayes, and Robust Reverse Bayes](../reverse-robust-bayes/index.html).)*
 
-### Other Popular Borrowing Ideas (At a Glance)
+### Related Borrowing Frameworks
 
-Several other modern designs share this same spirit of *selective borrowing*:
+Several additional methods extend this selective-borrowing principle:
 
-- **Clustering / Partition Models (MEM & BMA):** Methods like *Multi-source Exchangeability Models* (Hobbs & Landin, 2018) and *Bayesian Model Averaging* (Psioda et al., 2021) allow baskets to form multiple clusters—say, a "high-response cluster" and a "null cluster"—so borrowing happens only *within* compatible clusters.
-- **Calibrated BHM (CBHM):** Chu & Yuan (2018) tie the spread parameter $\tau^2$ directly to a test of heterogeneity across baskets, forcing borrowing to drop steeply whenever baskets diverge.
-- **Frequentist Pruning-and-Pooling:** Two-stage frequentist designs (such as Cunanan et al., 2017) inspect homogeneity at an interim look: if all baskets look similar, pool them for maximum efficiency; if they look different, drop futile baskets and analyze the remaining ones separately.
+- **Partition and Clustering Models (MEM and BMA):** Multi-source Exchangeability Models (Hobbs &amp; Landin, 2018) and Bayesian Model Averaging (Psioda et al., 2021) evaluate subsets of baskets that may share a common response rate, borrowing selectively only among compatible clusters.
+- **Calibrated BHM (CBHM):** Chu &amp; Yuan (2018) specify $\tau^2$ as a direct function of a heterogeneity test statistic, ensuring borrowing decreases sharply when observed rates diverge.
+- **Frequentist Pruning-and-Pooling:** Two-stage frequentist designs (such as Cunanan et al., 2017) assess cross-basket homogeneity at an interim analysis, pooling cohorts when homogeneous and analyzing them separately otherwise.
 
 <div class="article-table" role="region" tabindex="0">
 <table class="summary-table">
-  <caption>Plain-language comparison of common basket trial analysis approaches.</caption>
+  <caption>Summary comparison of common basket trial analysis methods.</caption>
   <thead>
     <tr>
       <th>Method</th>
-      <th>Core Philosophy</th>
-      <th>Main Strength</th>
-      <th>Main Caution</th>
+      <th>Underlying Assumption</th>
+      <th>Primary Advantage</th>
+      <th>Primary Limitation</th>
     </tr>
   </thead>
   <tbody>
     <tr>
       <td><strong>Complete Pooling</strong></td>
-      <td>All baskets share one true response rate.</td>
-      <td>Maximum power if drug is truly tissue-agnostic.</td>
-      <td>Masks inactive baskets; extreme false-positive risk under heterogeneity.</td>
+      <td>Identical response rate across all baskets.</td>
+      <td>Highest power under true homogeneity.</td>
+      <td>Severe Type I error inflation when inactive baskets are present.</td>
     </tr>
     <tr>
       <td><strong>Independent</strong></td>
-      <td>Every basket is a separate trial.</td>
-      <td>Strict basket-wise error control; transparent.</td>
-      <td>Very low power in ultra-rare tumor baskets.</td>
+      <td>Complete separation across baskets.</td>
+      <td>Strict basket-wise error control.</td>
+      <td>Low statistical power in rare cohorts with small sample sizes.</td>
     </tr>
     <tr>
       <td><strong>Standard BHM</strong></td>
-      <td>All baskets come from one shared family.</td>
-      <td>Smoothly borrows into small baskets under homogeneity.</td>
-      <td>Can over-borrow into an inactive outlier when $K$ is small.</td>
+      <td>All baskets arise from one exchangeable distribution.</td>
+      <td>Smoothly improves precision in small baskets under homogeneity.</td>
+      <td>Prone to over-borrowing into an inactive outlier when $K$ is small.</td>
     </tr>
     <tr>
       <td><strong>EXNEX</strong></td>
-      <td>Shared family + individual escape hatch.</td>
-      <td>Protects outliers while still borrowing among concordant baskets.</td>
-      <td>Requires pre-specifying prior belonging weight $\pi$ and calibrating via simulation.</td>
+      <td>Mixture of exchangeable and independent components.</td>
+      <td>Limits false-positive inflation in discordant baskets while retaining borrowing.</td>
+      <td>Requires pre-specification of $\pi$ and simulation calibration.</td>
     </tr>
     <tr>
       <td><strong>MEM / BMA</strong></td>
-      <td>Baskets self-sort into compatible clusters.</td>
-      <td>Handles two or more distinct response levels naturally.</td>
-      <td>Computationally heavier as the number of baskets grows.</td>
+      <td>Baskets partition into homogeneous clusters.</td>
+      <td>Accommodates multiple distinct response levels cleanly.</td>
+      <td>Computational complexity grows rapidly with the number of baskets.</td>
     </tr>
   </tbody>
 </table>
 </div>
 
-### A Short R Illustration of Shrinkage Intuition
+## 5. Operating Characteristics and Simulation-Based Calibration {#operating-characteristics}
 
-Even without MCMC software, a 15-line base-R script illustrates the intuition of partial pooling—how a basket's estimate blends its own evidence with the group average depending on its sample size and how much it agrees with its neighbors:
+Information borrowing introduces a fundamental trade-off: **higher power when baskets agree comes at the cost of potential Type I error inflation when baskets disagree.**
 
-```r
-# Intuitive comparison: raw rates, pooled rate, and simple shrinkage
-baskets <- data.frame(
-  name = c("A", "B", "C", "D_Rare", "E_Resistant"),
-  y    = c(8, 7, 6, 3, 1),
-  n    = c(20, 18, 15, 6, 15)
-)
+To compare borrowing methods fairly, statisticians calibrate each method so that all candidate designs achieve the **same basket-wise Type I error rate under the Global Null** (for example, approximately $5\%$ to $6\%$ when the drug is inactive in every cohort). Once calibrated, designs are evaluated by simulation across a concise set of true-response scenarios:
 
-raw_p    <- baskets$y / baskets$n
-pooled_p <- sum(baskets$y) / sum(baskets$n)
-
-# Simple Beta-Binomial shrinkage toward the group mean (prior strength M = 6 patients)
-M <- 6
-shrink_p <- (baskets$y + M * pooled_p) / (baskets$n + M)
-
-# Selective shrinkage: dampen borrowing when a basket strongly disagrees with the group
-z_diff   <- abs(raw_p - pooled_p) / sqrt(pooled_p * (1 - pooled_p) / baskets$n)
-weight   <- exp(-0.5 * z_diff^2)                # near 1 if consistent, small if outlier
-dyn_p    <- (baskets$y + (M * weight) * pooled_p) / (baskets$n + M * weight)
-
-data.frame(
-  basket   = baskets$name,
-  raw      = round(raw_p, 3),
-  pooled   = round(pooled_p, 3),
-  shrink   = round(shrink_p, 3),
-  dynamic  = round(dyn_p, 3),
-  agree_wt = round(weight, 2)
-)
-```
-
-Notice what happens when you run that script: Rare Basket D (`3/6`, only 6 patients) agrees well with the group and borrows gently, whereas Resistant Basket E (`1/15`) has a large disagreement score (`z_diff`), shrinking its borrowing weight (`agree_wt`) close to zero so its estimate stays grounded in its own data.
-
-## 5. Stress-Testing Before Launch: Multiplicity and Simulations {#operating-characteristics}
-
-Here is the unavoidable trade-off of information borrowing: **there is no free lunch in statistics.**
-
-Whenever you allow baskets to borrow strength from one another, you gain power when the drug works across tissues—at the cost of potentially inflating false positives in an inactive basket that happens to sit next to successful ones. In biostatistics, we examine two sides of this trade-off:
-
-- **Power vs. False Positives (Type I Error):** Controlling strict Family-Wise Error Rate across five baskets (making sure not even one false positive occurs anywhere) often crushes power in rare cancers. Instead, teams and regulators usually inspect **basket-wise Type I error** across mixed scenarios to make sure an inactive basket is not accidentally declared a winner.
-- **The Bias–Variance Trade-Off:** Borrowing reduces random noise (variance), shrinking wide confidence intervals. Yet if a basket is genuinely weaker or stronger than its neighbors, pulling it toward the group introduces a modest pull (**bias**) toward the average.
-
-Because adaptive borrowing rules depend on how all baskets behave *together*, neat textbook sample-size formulas no longer suffice. Before enrolling the first patient, biostatisticians run thousands of simulated trials across **five canonical "what-if" worlds**:
-
-1. **Global Null:** The drug fails in every basket (all $15\%$).
-2. **Global Alternative:** The drug works in every basket (all $40\%$)—true tissue-agnostic success.
-3. **One Lone Winner ("Single Nugget"):** The drug works in only $1$ cancer type ($40\%$) and fails in the other $4$ ($15\%$).
-4. **One Dead Basket ("Single Null"):** The drug works in $4$ cancer types ($40\%$) and fails in $1$ ($15\%$)—the classic stress test for false-positive inflation.
-5. **Mixed World:** $3$ baskets respond ($40\%$) and $2$ do not ($15\%$).
+- **Global Null:** All baskets are inactive ($p = 15\%$).
+- **Global Active:** All baskets are active ($p = 35\%$).
+- **One Inactive Basket:** Four baskets are active ($35\%$) and one is inactive ($15\%$).
+- **One Active Basket:** One basket is active ($35\%$) and four are inactive ($15\%$).
 
 ```{=html}
 <div class="interactive-widget">
-  <h4>Figure 4 · Stress-Testing Across Five "What-If" Worlds (1,000 Simulated Trials)</h4>
-  <p class="widget-note">Simulated operating characteristics for 5 baskets (n = 15 per basket, null p₀ = 15%, target p₁ = 40%, declaring success when P(p &gt; 15%) &gt; 90%). Click each scenario to compare power (charcoal) and false-positive rate in inactive baskets (crimson).</p>
+  <h4>Figure 4 · Calibrated Operating Characteristics Across Four Scenarios (2,500 Simulated Trials)</h4>
+  <p class="widget-note">Five baskets ($n = 19$ per basket, null $p_0 = 15\%$, active target $p_1 = 35\%$). Each method is calibrated to achieve roughly $5.5\%$ basket-wise Type I error under the Global Null. Select a scenario to compare power in active baskets (charcoal) and Type I error in inactive baskets (crimson).</p>
   <div class="interactive-controls">
     <button class="w-btn" type="button" data-oc-scen="global_null">Global Null</button>
     <button class="w-btn" type="button" data-oc-scen="global_alt">Global Active</button>
-    <button class="w-btn" type="button" data-oc-scen="single_active">One Lone Winner</button>
-    <button class="w-btn active" type="button" data-oc-scen="single_null">One Dead Basket</button>
-    <button class="w-btn" type="button" data-oc-scen="mixed">Mixed (3 vs. 2)</button>
+    <button class="w-btn active" type="button" data-oc-scen="one_inactive">One Inactive Basket</button>
+    <button class="w-btn" type="button" data-oc-scen="one_active">One Active Basket</button>
   </div>
-  <svg id="bt-oc-svg" viewBox="0 0 620 238" role="img" aria-label="Bar chart comparing simulated power and false positive rates across four basket analysis methods"></svg>
+  <svg id="bt-oc-svg" viewBox="0 0 620 205" role="img" aria-label="Bar chart comparing calibrated power and Type I error across Independent, Standard BHM, and EXNEX"></svg>
   <div class="widget-readout" id="bt-oc-readout" aria-live="polite"></div>
 </div>
 ```
 
-Look closely at the **One Dead Basket** scenario in Figure 4—it explains almost everything regulators worry about in basket trials:
+Three practical conclusions follow directly from Figure 4:
 
-- **Complete Pooling** approves the inactive basket **99.7%** of the time.
-- **Standard BHM** approves the inactive basket **58.5%** of the time (pulling its estimated rate upward by $+12.5$ percentage points on average).
-- **EXNEX** lifts power in the four active baskets from $78.5\%$ to **89.4%**, while slashing the dead-basket false-positive rate from $58.5\%$ down to **17.8%**. (In a confirmatory setting, sponsors further tune the decision threshold—say from $90\%$ to $95\%$—until that worst-case false-positive rate meets regulatory comfort.)
+1. **Power gain under homogeneity:** When all five cohorts respond at $35\%$, borrowing raises power substantially compared to independent evaluation ($70.6\%$), reaching $84.9\%$ under EXNEX and $96.0\%$ under Standard BHM.
+2. **Inflation under mixed efficacy:** In the *One Inactive Basket* scenario, Standard BHM inflates the false-positive rate in the single inactive cohort to **$43.5\%$**, whereas EXNEX reduces that inflation to **$14.2\%$** while still preserving $81.6\%$ power in the active cohorts.
+3. **Protection of a single active histology:** In the *One Active Basket* scenario, Standard BHM shrinks the lone active cohort downward (reducing power from $70.1\%$ to $64.0\%$), whereas EXNEX preserves $69.6\%$ power with minimal Type I error inflation ($6.4\%$).
 
-## 6. The Regulatory Mindset and Tissue-Agnostic Approvals {#regulatory-perspective}
+Because closed-form formulas cannot capture these joint dynamics across baskets, pre-trial simulation studies are standard practice when justifying sample sizes, priors, and decision thresholds.
 
-From a regulator's chair at the FDA or EMA, a basket trial is exciting—it brings treatments to rare-cancer patients who might otherwise wait forever—but it also raises sharp questions. Both the **FDA Master Protocols Guidance (2022/2023)** and the **FDA Tissue-Agnostic Drug Development Guidance (2022)** return to four core expectations:
+## 6. Regulatory Perspective and Tissue-Agnostic Approvals {#regulatory-perspective}
 
-1. **Biology before statistics:** Borrowing information across organs must be anchored in strong scientific rationale showing that the biomarker truly drives tumor growth across those histologies—not post-hoc subgroup fishing after a trial ends.
-2. **No "coattail" (free-rider) approvals:** Regulators carefully guard against a resistant or barely studied cancer type hitching a free ride onto the label of a large, highly responsive basket. Every tumor type included in a tissue-agnostic claim needs credible, consistent evidence—or clear scientific exclusion if resistance is seen.
-3. **Pre-specification and early alignment:** Borrowing models, priors, stopping rules, and full simulation reports across the five scenarios above should be locked in *before* unblinding and discussed early with agencies (as covered in our [Regulatory Communications Guide](../regulatory-communications-practical-guide/index.html)).
-4. **Companion diagnostics (CDx) and safety:** If a drug is approved for a biomarker across all solid tumors, the diagnostic test detecting that biomarker must be validated reliably across diverse tissue types, and safety must be checked across organs with very different baseline risks.
+Regulatory guidance—including the **FDA Master Protocols Guidance (2022)** and the **FDA Tissue-Agnostic Drug Development Draft Guidance (2022)**—highlights four core expectations for basket trials intended to support registration:
 
-Despite that high bar, basket trials have already transformed oncology, anchoring several landmark **tissue-agnostic FDA approvals**:
+1. **Biological justification:** Information borrowing must be grounded in scientific evidence that the biomarker drives pathogenesis across the targeted histologies, rather than post-hoc subgroup pooling.
+2. **Preventing unwarranted extrapolation:** Regulators scrutinize whether an inactive or under-represented tumor type could be included in a broad tissue-agnostic indication primarily due to strong efficacy in another histology (often termed a *coattail effect*). Tumor types showing biological resistance or insufficient evidence are typically excluded from the label.
+3. **Pre-specification and early engagement:** Borrowing models, prior distributions, stopping rules, and operating-characteristic simulations should be pre-specified before unblinding and aligned with regulatory agencies early in development (see [Regulatory Communications: A Practical Guide for Biostatisticians](../regulatory-communications-practical-guide/index.html)).
+4. **Companion diagnostics and cross-tissue safety:** The biomarker assay must be analytically and clinically validated across the relevant tumor tissues, and safety must be characterized adequately across heterogeneous patient populations.
 
 <div class="article-table" role="region" tabindex="0">
 <table class="summary-table">
-  <caption>Selected landmark tissue-agnostic FDA approvals built on basket-trial evidence.</caption>
+  <caption>Selected tissue-agnostic FDA approvals supported by basket-trial evidence.</caption>
   <thead>
     <tr>
       <th>Year</th>
       <th>Therapy</th>
-      <th>Shared Biomarker</th>
-      <th>Key Evidence Milestone</th>
+      <th>Biomarker</th>
+      <th>Clinical &amp; Regulatory Context</th>
     </tr>
   </thead>
   <tbody>
@@ -410,63 +334,61 @@ Despite that high bar, basket trials have already transformed oncology, anchorin
       <td>2017</td>
       <td><strong>Pembrolizumab</strong></td>
       <td>MSI-H / dMMR</td>
-      <td>First tissue-agnostic cancer approval in FDA history (pooled across 5 multi-cohort trials, 15 tumor types).</td>
+      <td>First tissue-agnostic oncology approval, supported by pooled multi-cohort evidence across 15 tumor types.</td>
     </tr>
     <tr>
       <td>2018</td>
       <td><strong>Larotrectinib</strong></td>
       <td>*NTRK* gene fusions</td>
-      <td>Remarkably consistent ~75% ORR across 17 adult and pediatric tumor types—the textbook case of true tissue-agnostic biology.</td>
+      <td>Consistent ~75% ORR across 17 adult and pediatric tumor types, demonstrating strong cross-histology homogeneity.</td>
     </tr>
     <tr>
       <td>2022</td>
       <td><strong>Dabrafenib + Trametinib</strong></td>
       <td>*BRAF* V600E</td>
-      <td>Approved across unresectable/metastatic solid tumors—explicitly <em>excluding</em> colorectal cancer due to known EGFR-mediated resistance.</td>
+      <td>Approved across solid tumors while explicitly <em>excluding</em> colorectal cancer due to established resistance.</td>
     </tr>
     <tr>
       <td>2024</td>
       <td><strong>Trastuzumab deruxtecan (T-DXd)</strong></td>
       <td>HER2-positive (IHC 3+)</td>
-      <td>Supported by DESTINY-PanTumor02 and companion studies, showing strong activity across multiple HER2-expressing solid tumors.</td>
+      <td>Supported by DESTINY-PanTumor02 and companion cohorts demonstrating durable activity across multiple solid tumors.</td>
     </tr>
   </tbody>
 </table>
 </div>
 
-Notice the telling footnote on the 2022 *BRAF* V600E approval: **"explicitly excluding colorectal cancer."** Why did colorectal cancer have to be carved out? That brings us directly to the most famous case study in basket trial history.
+The exclusion of colorectal cancer from the 2022 *BRAF* V600E approval reflects a central empirical finding established in the VE-BASKET trial.
 
 ## 7. Case Study: The *BRAF* V600E Vemurafenib Basket Trial (VE-BASKET) {#case-study-vebasket}
 
-### The Clinical Question
+### Clinical Context and Trial Design
 
-By 2011, the targeted drug **vemurafenib** had revolutionized the treatment of *BRAF* V600E-mutant melanoma, shrinking tumors in roughly half of patients. Genetic sequencing soon revealed that the exact same *BRAF* V600E mutation also shows up—at much lower frequencies—in lung cancer, thyroid cancer, bile duct cancer, colorectal cancer, and rare histiocytic disorders.
+Following the approval of the BRAF inhibitor **vemurafenib** in *BRAF* V600E-mutant melanoma, sequencing studies identified the same mutation at lower frequencies across several non-melanoma malignancies. Hyman et al. (*New England Journal of Medicine*, 2015) conducted **VE-BASKET** (`NCT01524978`), an open-label Phase II basket trial enrolling $122$ patients across prespecified non-melanoma tumor cohorts. Each cohort was evaluated separately against a null response rate of $p_0 = 15\%$ using Simon two-stage stopping rules.
 
-Could vemurafenib work across all of them? To find out, Hyman et al. (*New England Journal of Medicine*, 2015) launched **VE-BASKET** (`NCT01524978`), a landmark Phase II histology-independent basket trial enrolling $122$ patients across prespecified non-melanoma tumor baskets, evaluated against a null response benchmark of $p_0 = 15\%$ using Simon two-stage stopping rules within each basket.
+### Observed Outcomes Across Monotherapy Cohorts
 
-### What Happened: Same Mutation, Different Outcomes
+The five primary vemurafenib monotherapy cohorts demonstrated marked cross-histology heterogeneity despite sharing the identical *BRAF* V600E driver mutation:
 
-The five key vemurafenib monotherapy cohorts produced one of the clearest lessons in modern precision medicine:
+- **Non-Small-Cell Lung Cancer (NSCLC):** $8 / 19$ responses (**$42.1\%$**)
+- **Erdheim-Chester Disease / Langerhans'-Cell Histiocytosis (ECD/LCH):** $6 / 14$ responses (**$42.9\%$**)
+- **Anaplastic Thyroid Cancer (ATC):** $2 / 7$ responses (**$28.6\%$**)
+- **Cholangiocarcinoma (CCA):** $1 / 8$ responses (**$12.5\%$**)
+- **Colorectal Cancer (CRC, vemurafenib monotherapy):** $0 / 10$ responses (**$0.0\%$**)
 
-- **Non-Small-Cell Lung Cancer (NSCLC):** $8 / 19$ responders (**42.1%**) — clear, compelling activity.
-- **Erdheim-Chester Disease / Langerhans'-Cell Histiocytosis (ECD/LCH):** $6 / 14$ responders (**42.9%**) — durable tumor shrinkage in an ultra-rare disorder with no approved targeted therapy.
-- **Anaplastic Thyroid Cancer (ATC):** $2 / 7$ responders (**28.6%**) — encouraging signal in an aggressive, rare cancer, though based on just seven patients.
-- **Cholangiocarcinoma (CCA, bile duct):** $1 / 8$ responders (**12.5%**) — modest, uncertain activity.
-- **Colorectal Cancer (CRC, vemurafenib alone):** $0 / 10$ responders (**0.0%**) — complete primary resistance.
+Mechanistic studies established that in colorectal cancer cells, BRAF inhibition triggers rapid **EGFR-mediated feedback reactivation**, conferring primary resistance to single-agent vemurafenib. The protocol was subsequently amended to evaluate **vemurafenib plus cetuximab** (an anti-EGFR monoclonal antibody) in a dedicated cohort of $27$ colorectal cancer patients ($26$ evaluable, yielding $1$ confirmed partial response and improved disease stabilization), informing subsequent combination trials that established BRAF plus EGFR inhibition as standard therapy in *BRAF*-mutant colorectal cancer.
 
-Why did the exact same mutation respond at $42\%$ in lung cancer and $0\%$ in colon cancer? Laboratory follow-up revealed the biological culprit: in colorectal tissue, blocking *BRAF* triggers a rapid **feedback loop through EGFR receptors**, bypassing the drug almost immediately. In response, the trial investigators amended the protocol to test **vemurafenib plus cetuximab** (an anti-EGFR antibody) in a separate cohort of $27$ colorectal cancer patients ($26$ evaluable, yielding $1$ confirmed partial response and improved disease stabilization), helping launch the dual-blockade research that eventually established BRAF + EGFR combinations (such as encorafenib plus cetuximab) as standard therapy in *BRAF*-mutant colorectal cancer.
+### Comparative Statistical Re-Analysis
 
-### Re-Analyzing VE-BASKET: Four Statistical Lenses
-
-The VE-BASKET monotherapy data have become the classic benchmark in biostatistics because they show, with real patients, exactly what happens under each borrowing philosophy (using the study's null benchmark $p_0 = 15\%$):
+Re-analyzing the five published vemurafenib monotherapy cohorts under a common benchmark ($p_0 = 15\%$) illustrates how each analytical framework behaves under genuine biological heterogeneity:
 
 <div class="article-table" role="region" tabindex="0">
 <table class="summary-table">
-  <caption>Re-analysis of the five VE-BASKET vemurafenib monotherapy cohorts ($p_0 = 15\%$).</caption>
+  <caption>Comparative re-analysis of the five VE-BASKET vemurafenib monotherapy cohorts: posterior mean and $P(p > 15\%)$.</caption>
   <thead>
     <tr>
-      <th>Cohort ($y / n$, raw)</th>
-      <th>Independent</th>
+      <th>Cohort ($y / n$, observed)</th>
+      <th>Independent Bayesian</th>
       <th>Complete Pooling</th>
       <th>Standard BHM</th>
       <th>EXNEX ($\pi = 0.5$)</th>
@@ -475,49 +397,51 @@ The VE-BASKET monotherapy data have become the classic benchmark in biostatistic
   <tbody>
     <tr>
       <td><strong>NSCLC</strong> (8/19, 42.1%)</td>
-      <td>40.8% ($P = 0.996$)</td>
-      <td>29.1% ($P = 0.996$)</td>
-      <td>33.8% ($P = 0.995$)</td>
-      <td>39.1% ($P = 0.997$)</td>
+      <td>40.8% (99.7%)</td>
+      <td>29.1% (99.7%)</td>
+      <td>33.9% (99.6%)</td>
+      <td>39.1% (99.7%)</td>
     </tr>
     <tr>
       <td><strong>ECD / LCH</strong> (6/14, 42.9%)</td>
-      <td>41.1% ($P = 0.990$)</td>
-      <td>29.1% ($P = 0.996$)</td>
-      <td>33.2% ($P = 0.989$)</td>
-      <td>39.0% ($P = 0.991$)</td>
+      <td>41.1% (99.2%)</td>
+      <td>29.1% (99.7%)</td>
+      <td>33.3% (99.1%)</td>
+      <td>39.0% (99.3%)</td>
     </tr>
     <tr>
       <td><strong>ATC</strong> (2/7, 28.6%)</td>
-      <td>27.6% ($P = 0.776$)</td>
-      <td>29.1% ($P = 0.996$)</td>
-      <td>27.8% ($P = 0.909$)</td>
-      <td>29.7% ($P = 0.845$)</td>
+      <td>27.6% (79.0%)</td>
+      <td>29.1% (99.7%)</td>
+      <td>27.8% (91.8%)</td>
+      <td>29.7% (85.5%)</td>
     </tr>
     <tr>
       <td><strong>CCA</strong> (1/8, 12.5%)</td>
-      <td>14.6% ($P = 0.385$)</td>
-      <td>29.1% ($P = 0.996$)</td>
-      <td>23.7% ($P = 0.805$)</td>
-      <td>18.9% ($P = 0.546$)</td>
+      <td>14.6% (40.2%)</td>
+      <td>29.1% (99.7%)</td>
+      <td>23.6% (81.7%)</td>
+      <td>18.9% (56.0%)</td>
     </tr>
     <tr>
       <td><strong>CRC Mono</strong> (0/10, 0.0%)</td>
-      <td><strong>5.4%</strong> ($P = 0.065$)</td>
-      <td><strong>29.1%</strong> ($P = 0.996$)</td>
-      <td><strong>20.0%</strong> ($P = 0.662$)</td>
-      <td><strong>7.1%</strong> ($P = 0.128$)</td>
+      <td><strong>5.4%</strong> (7.1%)</td>
+      <td><strong>29.1%</strong> (99.7%)</td>
+      <td><strong>19.8%</strong> (67.4%)</td>
+      <td><strong>7.1%</strong> (13.6%)</td>
     </tr>
   </tbody>
 </table>
 </div>
 
+*Note on the Independent Bayesian column:* Each independent cohort is analyzed with the same weakly informative prior used in the non-exchangeable component of EXNEX. Consequently, observing $0/10$ responses (sample proportion $0.0\%$) yields a small positive posterior mean of $5.4\%$ rather than exactly $0\%$, reflecting residual uncertainty with $n = 10$ patients.
+
 ```{=html}
 <div class="interactive-widget">
   <h4>Figure 5 · VE-BASKET Case Study Re-Analysis Explorer (Hyman et al., NEJM 2015)</h4>
-  <p class="widget-note">Toggle between four statistical analyses of the five published vemurafenib monotherapy cohorts. Watch how Complete Pooling and Standard BHM pull the 0/10 colorectal cancer basket upward, while EXNEX keeps it anchored near zero.</p>
+  <p class="widget-note">Switch between analysis methods for the five published vemurafenib monotherapy cohorts. All posterior means and $P(p > 15\%)$ values correspond directly to the table above.</p>
   <div class="interactive-controls">
-    <button class="w-btn" type="button" data-ve-mode="independent">Independent</button>
+    <button class="w-btn" type="button" data-ve-mode="independent">Independent Bayesian</button>
     <button class="w-btn" type="button" data-ve-mode="pooled">Complete Pooling</button>
     <button class="w-btn" type="button" data-ve-mode="bhm">Standard BHM</button>
     <button class="w-btn active" type="button" data-ve-mode="exnex">EXNEX</button>
@@ -527,15 +451,13 @@ The VE-BASKET monotherapy data have become the classic benchmark in biostatistic
 </div>
 ```
 
-### Three Takeaways from VE-BASKET
+### Key Lessons from VE-BASKET
 
-1. **The mutation matters—and the organ still gets a vote.** *BRAF* V600E predicted strong responses in lung cancer and Erdheim-Chester disease, yet colorectal tumors bypassed the exact same drug completely.
-2. **Naive borrowing would have misled clinicians.** Complete pooling claimed a 29.1% response rate for colorectal cancer despite zero observed responses; even a standard BHM dragged colorectal cancer up to 20.0% while pulling NSCLC and ECD/LCH downward from ~42% to ~33%. EXNEX respected the heterogeneity—giving colorectal cancer just a 21% posterior chance of belonging to the active family and keeping its estimate at 7.1%.
-3. **Real clinical impact for rare diseases.** Based on the VE-BASKET ECD cohort (expanded to 22 patients), the FDA approved vemurafenib for Erdheim-Chester disease in 2017—the first FDA approval ever anchored in a basket trial cohort, proving that smart master protocols can deliver life-changing therapies to ultra-rare populations.
+1. **Tissue context remains clinically decisive:** Even when tumors share the exact same driver mutation, response rates can range from $>40\%$ (NSCLC and ECD/LCH) to $0\%$ (colorectal cancer monotherapy).
+2. **Excessive borrowing distorts heterogeneous cohorts:** Complete pooling produces a $29.1\%$ estimate ($P = 99.7\%$) for colorectal cancer despite zero observed responses, and Standard BHM pulls colorectal cancer upward to $19.8\%$ ($P = 67.4\%$) while attenuating NSCLC and ECD/LCH from $\sim 42\%$ to $\sim 33\%$. EXNEX mitigates this distortion by assigning colorectal cancer a low posterior exchangeability weight ($21\%$), keeping its estimate at $7.1\%$ ($P = 13.6\%$).
+3. **Regulatory impact in rare diseases:** Expansion of the VE-BASKET Erdheim-Chester disease cohort (to $22$ patients) supported FDA approval of vemurafenib for *BRAF* V600-mutant ECD in 2017—the first regulatory approval derived directly from a basket trial cohort.
 
-## 8. Practical Summary & Reference Checklist {#summary-checklist}
-
-Basket trials succeed when clinical intuition, biological humility, and disciplined simulation work hand in hand. They fail when we treat borrowing as an automatic shortcut for small sample sizes.
+## 8. Summary Reference {#summary-checklist}
 
 <div class="article-table" role="region" tabindex="0">
 <table class="summary-table">
@@ -543,33 +465,33 @@ Basket trials succeed when clinical intuition, biological humility, and discipli
   <thead>
     <tr>
       <th>Dimension</th>
-      <th>Practical Guidance</th>
+      <th>Guidance</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td><strong>Best suited for</strong></td>
-      <td>Targeted therapies tied to a predictive biomarker shared across multiple cancers or rare diseases where standalone trials are infeasible.</td>
+      <td><strong>Appropriate use</strong></td>
+      <td>Targeted therapies linked to a predictive biomarker shared across multiple tumor types or rare diseases where standalone trials are infeasible.</td>
     </tr>
     <tr>
-      <td><strong>Avoid when</strong></td>
-      <td>The biomarker is merely prognostic, tissue biology overwhelms the target pathway, or endpoints cannot be harmonized across cohorts.</td>
+      <td><strong>Contraindications</strong></td>
+      <td>Prognostic-only biomarkers, dominant tissue-specific resistance mechanisms, or endpoints that cannot be harmonized across cohorts.</td>
     </tr>
     <tr>
-      <td><strong>Design basics</strong></td>
-      <td>Use single-arm ORR with interim futility stopping (e.g., Simon two-stage) for early signal-seeking; add randomized controls for time-to-event endpoints or active standard of care.</td>
+      <td><strong>Design structure</strong></td>
+      <td>Single-arm ORR with interim futility stopping (e.g., Simon two-stage) for early signal-seeking; randomized controls for time-to-event endpoints or active standard of care.</td>
     </tr>
     <tr>
-      <td><strong>Statistical borrowing</strong></td>
-      <td>Never default to blind pooling. Prefer models with an escape hatch (EXNEX, MEM, BMA, or calibrated BHM) so an inactive basket cannot ride the coattails of active ones.</td>
+      <td><strong>Statistical analysis</strong></td>
+      <td>Avoid naive complete pooling. Prefer robust borrowing models (EXNEX, MEM, BMA, or calibrated BHM) that limit shrinkage into discordant baskets.</td>
     </tr>
     <tr>
       <td><strong>Calibration</strong></td>
-      <td>Stress-test Type I error, power, and bias via simulation across all five worlds (Global Null, Global Active, One Winner, One Dead Basket, Mixed) before starting enrollment.</td>
+      <td>Calibrate Type I error under the Global Null and verify power and error inflation via simulation across homogeneous and heterogeneous scenarios.</td>
     </tr>
     <tr>
       <td><strong>Regulatory alignment</strong></td>
-      <td>Anchor borrowing in biological rationale, pre-specify models and decision thresholds, validate the companion diagnostic across tissues, and align early with FDA/EMA.</td>
+      <td>Ground borrowing in biological rationale, pre-specify models and thresholds prior to unblinding, validate companion diagnostics across tissues, and engage agencies early.</td>
     </tr>
   </tbody>
 </table>
@@ -577,7 +499,7 @@ Basket trials succeed when clinical intuition, biological humility, and discipli
 
 ## References {#references}
 
-### Landmark Trials & Case Studies
+### Landmark Trials
 - Hyman, D. M., Puzanov, I., Subbiah, V., Faris, J. E., Chau, I., Blay, J. Y., ... & Baselga, J. (2015). *Vemurafenib in multiple nonmelanoma cancers with BRAF V600 mutations.* New England Journal of Medicine, 373(8), 726–736.
 - Drilon, A., Laetsch, T. W., Kummar, S., DuBois, S. G., Lassen, U. N., Demetri, G. D., ... & Hyman, D. M. (2018). *Efficacy of larotrectinib in TRK fusion–positive cancers in adults and children.* New England Journal of Medicine, 378(8), 731–739.
 - Meric-Bernstam, F., Makker, V., Oaknin, A., Oh, D. Y., Banerjee, S., González-Martín, A., ... & Lee, J. Y. (2024). *Efficacy and safety of trastuzumab deruxtecan in patients with HER2-expressing solid tumors: Primary results from the DESTINY-PanTumor02 Phase II trial.* Journal of Clinical Oncology, 42(1), 47–58.
