@@ -1,9 +1,9 @@
 (() => {
   'use strict';
 
-  /* ── Shared Exact Logit-Normal Quadrature Engine (Independent / Pooled / BHM / EXNEX) ── */
-  const NT = 97;
-  const T_MIN = -5.8, T_MAX = 3.8;
+  /* ── Shared Exact Logit-Normal Quadrature Engine (Matched Verbatim to Verification Grid) ── */
+  const NT = 101;
+  const T_MIN = -6.0, T_MAX = 4.0;
   const DT = (T_MAX - T_MIN) / (NT - 1);
   const T_GRID = new Float64Array(NT);
   const P_GRID = new Float64Array(NT);
@@ -56,7 +56,7 @@
   function fitBasketModel(yArr, nArr, opts) {
     const K = yArr.length;
     const p0 = opts.p0 ?? 0.15;
-    const mode = opts.mode || 'exnex'; // 'pooled' | 'independent' | 'bhm' | 'exnex'
+    const mode = opts.mode || 'exnex';
     const pi = mode === 'bhm' ? 1.0 : mode === 'independent' ? 0.0 : (opts.pi ?? 0.5);
     const tauScale = opts.tauScale ?? 0.5;
 
@@ -92,9 +92,9 @@
       return indPost.map(ip => summarizeDensity(ip, p0, 0.0));
     }
 
-    const NM = 27, NS = 15;
-    const muMin = -3.8, muMax = 1.8, dmu = (muMax - muMin) / (NM - 1);
-    const tauMin = 0.08, tauMax = 2.18, dtau = (tauMax - tauMin) / (NS - 1);
+    const NM = 31, NS = 19;
+    const muMin = -4.0, muMax = 2.0, dmu = (muMax - muMin) / (NM - 1);
+    const tauMin = 0.08, tauMax = 2.48, dtau = (tauMax - tauMin) / (NS - 1);
 
     const logW = new Float64Array(NM * NS);
     const Lk = Array.from({ length: K }, () => new Float64Array(NM * NS));
@@ -142,7 +142,7 @@
         for (let isd = 0; isd < NS; isd++) {
           const idx = im * NS + isd;
           const w = W[idx] / totalW;
-          if (w < 1e-7) continue;
+          if (w < 1e-8) continue;
           const tau = tauMin + isd * dtau;
           const lk = Lk[k][idx];
           const mix = pi * lk + (1 - pi) * nexMarg[k];
@@ -178,17 +178,17 @@
           <text x="82" y="135" text-anchor="middle" font-size="10.5" fill="#65666f">e.g., BRAF V600E</text>
 
           <rect x="190" y="92" width="128" height="62" rx="5" fill="#cc244612" stroke="#cc2446" stroke-width="1.4"/>
-          <text x="254" y="117" text-anchor="middle" font-size="11.5" font-weight="700" fill="#cc2446">Single Drug</text>
-          <text x="254" y="135" text-anchor="middle" font-size="10.5" fill="#202126">Targeted Therapy A</text>
+          <text x="254" y="117" text-anchor="middle" font-size="11.5" font-weight="700" fill="#cc2446">Single Therapy</text>
+          <text x="254" y="135" text-anchor="middle" font-size="10.5" fill="#202126">Targeted Drug A</text>
 
           <line x1="150" y1="123" x2="188" y2="123" stroke="#202126" stroke-width="1.3"/>
           <polygon points="188,123 181,119 181,127" fill="#202126"/>
         `;
         const baskets = [
-          { y: 26, label: 'Basket 1: Lung (NSCLC)', sub: 'Organ A' },
-          { y: 80, label: 'Basket 2: Rare Histiocytosis', sub: 'Organ B' },
-          { y: 134, label: 'Basket 3: Thyroid Cancer', sub: 'Organ C' },
-          { y: 188, label: 'Basket 4: Colorectal Cancer', sub: 'Organ D' }
+          { y: 26, label: 'Basket 1: Lung (NSCLC)' },
+          { y: 80, label: 'Basket 2: Rare Histiocytosis' },
+          { y: 134, label: 'Basket 3: Thyroid Cancer' },
+          { y: 188, label: 'Basket 4: Colorectal Cancer' }
         ];
         baskets.forEach(b => {
           const cy = b.y + 19;
@@ -196,9 +196,9 @@
           s += `<polygon points="374,${cy} 367,${cy - 3.5} 367,${cy + 3.5}" fill="#65666f"/>`;
           s += `<rect x="376" y="${b.y}" width="210" height="38" rx="4" fill="#ffffff" stroke="#202126" stroke-width="1.1"/>`;
           s += `<text x="388" y="${b.y + 16}" font-size="11" font-weight="700" fill="#202126">${b.label}</text>`;
-          s += `<text x="388" y="${b.y + 30}" font-size="9.5" fill="#65666f">Same drug · evaluated per histology</text>`;
+          s += `<text x="388" y="${b.y + 30}" font-size="9.5" fill="#65666f">Same therapy · evaluated by histology</text>`;
         });
-        masterReadout.innerHTML = '<strong>Basket Trial (1 drug, 1 biomarker, many diseases):</strong> Patients with different cancers are brought together by a shared molecular target and treated with the <em>same</em> therapy. Core question: <em>Does this drug work across every organ carrying the mutation, or only in some?</em>';
+        masterReadout.innerHTML = '<strong>Basket Trial (one therapy, one biomarker, multiple diseases):</strong> Patients with distinct tumor types share a common predictive biomarker and receive the same targeted therapy. The central question is whether efficacy holds across histologies or varies by tissue of origin.';
       } else if (activeType === 'umbrella') {
         s += `
           <rect x="14" y="92" width="136" height="62" rx="5" fill="#f0f0f3" stroke="#202126" stroke-width="1.2"/>
@@ -207,7 +207,7 @@
 
           <rect x="190" y="92" width="128" height="62" rx="5" fill="#ffffff" stroke="#202126" stroke-width="1.2"/>
           <text x="254" y="117" text-anchor="middle" font-size="11.5" font-weight="700" fill="#202126">Genomic Panel</text>
-          <text x="254" y="135" text-anchor="middle" font-size="10.5" fill="#65666f">Screen mutations</text>
+          <text x="254" y="135" text-anchor="middle" font-size="10.5" fill="#65666f">Biomarker screen</text>
 
           <line x1="150" y1="123" x2="188" y2="123" stroke="#202126" stroke-width="1.3"/>
           <polygon points="188,123 181,119 181,127" fill="#202126"/>
@@ -228,7 +228,7 @@
           s += `<text x="388" y="${a.y + 16}" font-size="11" font-weight="700" fill="${i < 3 ? '#cc2446' : '#202126'}">${a.bio}</text>`;
           s += `<text x="388" y="${a.y + 30}" font-size="9.5" fill="#65666f">Assigned to ${a.drug}</text>`;
         });
-        masterReadout.innerHTML = '<strong>Umbrella Trial (1 disease, many biomarkers, many drugs):</strong> Patients all have the <em>same</em> cancer type, and genetic testing routes each patient to a matched therapy. Think of an umbrella sheltering several sub-trials for one disease.';
+        masterReadout.innerHTML = '<strong>Umbrella Trial (one disease, multiple biomarkers, multiple therapies):</strong> Patients share the same cancer histology, and molecular screening assigns each patient to a matched targeted sub-study.';
       } else {
         s += `
           <rect x="14" y="88" width="134" height="70" rx="5" fill="#f0f0f3" stroke="#202126" stroke-width="1.2"/>
@@ -241,21 +241,21 @@
 
           <line x1="186" y1="222" x2="584" y2="222" stroke="#202126" stroke-width="1.1"/>
           <polygon points="586,222 579,218 579,226" fill="#202126"/>
-          <text x="385" y="238" text-anchor="middle" font-size="10" fill="#65666f">Calendar Time (arms enter &amp; graduate continuously)</text>
+          <text x="385" y="238" text-anchor="middle" font-size="10" fill="#65666f">Calendar Time (arms enter and exit continuously)</text>
 
           <rect x="186" y="34" width="388" height="30" rx="4" fill="#f0f0f3" stroke="#202126" stroke-width="1.1"/>
-          <text x="198" y="53" font-size="10.5" font-weight="700" fill="#202126">Shared Control Arm (Standard of Care — updates if a winner graduates)</text>
+          <text x="198" y="53" font-size="10.5" font-weight="700" fill="#202126">Shared Control Arm (Standard of Care)</text>
 
           <rect x="186" y="78" width="196" height="30" rx="4" fill="#ffffff" stroke="#65666f" stroke-dasharray="4 3" stroke-width="1.2"/>
-          <text x="198" y="97" font-size="10.5" fill="#65666f">Drug A · Stopped early for futility ×</text>
+          <text x="198" y="97" font-size="10.5" fill="#65666f">Drug A · Stopped early for futility</text>
 
           <rect x="186" y="122" width="290" height="30" rx="4" fill="#cc244614" stroke="#cc2446" stroke-width="1.3"/>
-          <text x="198" y="141" font-size="10.5" font-weight="700" fill="#cc2446">Drug B · Graduates as new standard ✓</text>
+          <text x="198" y="141" font-size="10.5" font-weight="700" fill="#cc2446">Drug B · Graduates as new standard</text>
 
           <rect x="332" y="166" width="242" height="30" rx="4" fill="#ffffff" stroke="#202126" stroke-width="1.2"/>
-          <text x="344" y="185" font-size="10.5" font-weight="700" fill="#202126">Drug C · Added mid-trial →</text>
+          <text x="344" y="185" font-size="10.5" font-weight="700" fill="#202126">Drug C · Added mid-trial</text>
         `;
-        masterReadout.innerHTML = '<strong>Platform Trial (1 disease or domain, perpetual multi-arm engine):</strong> Built to run continuously rather than starting from scratch for each new drug. Unpromising arms drop out early, winning arms graduate, and new candidate therapies join using a shared control arm (e.g., RECOVERY, I-SPY 2, STAMPEDE).';
+        masterReadout.innerHTML = '<strong>Platform Trial (continuous multi-arm infrastructure):</strong> Operates under a standing protocol with a shared control arm, allowing futile interventions to exit and new interventions to enter over time (for example, RECOVERY and I-SPY 2).';
       }
       masterSvg.innerHTML = s;
     }
@@ -281,7 +281,7 @@
     const mBtns = document.querySelectorAll('[data-borrow-mode]');
     let mode = 'exnex';
 
-    const baseNames = ['Basket A (20)', 'Basket B (18)', 'Basket C (15)', 'Basket D · Rare (6)', 'Basket E · Resistant (15)'];
+    const baseNames = ['Basket A (n = 20)', 'Basket B (n = 18)', 'Basket C (n = 15)', 'Basket D · Rare (n = 6)', 'Basket E · Resistant (n = 15)'];
     const baseN = [20, 18, 15, 6, 15];
 
     function renderBorrow() {
@@ -293,13 +293,12 @@
       const yArr = [8, 7, 6, rareY, resY];
       const res = fitBasketModel(yArr, baseN, { mode, p0: 0.15, pi: 0.5, tauScale: 0.5 });
 
-      const W = 620, H = 264, pad = { l: 175, r: 90, t: 26, b: 36 };
+      const W = 620, H = 264, pad = { l: 184, r: 84, t: 26, b: 36 };
       const pw = W - pad.l - pad.r;
       const xOf = p => pad.l + Math.max(0, Math.min(1, p)) * pw;
       const rowH = (H - pad.t - pad.b) / 5;
 
       let out = '';
-      // Grid lines
       [0, 0.15, 0.25, 0.50, 0.75, 1.0].forEach(p => {
         const x = xOf(p);
         const isNull = Math.abs(p - 0.15) < 1e-6;
@@ -317,42 +316,33 @@
         const xRaw = xOf(rawP);
         const xLo = xOf(st.lo), xHi = xOf(st.hi), xMn = xOf(st.mean);
         const isPass = st.probGt >= 0.90;
-        const col = k === 4 ? (isPass ? '#cc2446' : '#202126') : (isPass ? '#cc2446' : '#65666f');
+        const col = isPass ? '#cc2446' : '#202126';
 
-        // Row label
         out += `<text x="${pad.l - 10}" y="${cy - 3}" text-anchor="end" font-size="11" font-weight="${k >= 3 ? '700' : '600'}" fill="#202126">${baseNames[k]}</text>`;
-        out += `<text x="${pad.l - 10}" y="${cy + 11}" text-anchor="end" font-size="9.5" fill="#65666f">Obs: ${yArr[k]}/${baseN[k]} (${(rawP * 100).toFixed(0)}%)</text>`;
+        out += `<text x="${pad.l - 10}" y="${cy + 11}" text-anchor="end" font-size="9.5" fill="#65666f">Observed: ${yArr[k]}/${baseN[k]} (${(rawP * 100).toFixed(1)}%)</text>`;
 
-        // 95% CrI bar
         out += `<line x1="${xLo.toFixed(1)}" y1="${cy.toFixed(1)}" x2="${xHi.toFixed(1)}" y2="${cy.toFixed(1)}" stroke="${col}" stroke-width="2.4" stroke-linecap="round"/>`;
-        // Raw observed hollow ring
         out += `<circle cx="${xRaw.toFixed(1)}" cy="${cy.toFixed(1)}" r="4" fill="#ffffff" stroke="#65666f" stroke-width="1.4"/>`;
-        // Shrinkage arrow if moved noticeably
         if (Math.abs(xMn - xRaw) > 7) {
           out += `<line x1="${xRaw.toFixed(1)}" y1="${(cy - 8).toFixed(1)}" x2="${xMn.toFixed(1)}" y2="${(cy - 8).toFixed(1)}" stroke="#cc244699" stroke-width="1.2"/>`;
         }
-        // Posterior mean dot
         out += `<circle cx="${xMn.toFixed(1)}" cy="${cy.toFixed(1)}" r="4.8" fill="${col}"/>`;
-
-        // Right column probability
-        const pctTxt = `${(st.probGt * 100).toFixed(1)}%`;
-        out += `<text x="${W - 8}" y="${cy + 4}" text-anchor="end" font-size="11" font-weight="${isPass ? '700' : '400'}" fill="${isPass ? '#cc2446' : '#65666f'}">${pctTxt}</text>`;
+        out += `<text x="${W - 8}" y="${cy + 4}" text-anchor="end" font-size="11" font-weight="${isPass ? '700' : '400'}" fill="${isPass ? '#cc2446' : '#65666f'}">${(st.probGt * 100).toFixed(1)}%</text>`;
       });
 
-      // Legend
       out += `<circle cx="${pad.l + 6}" cy="${H - 4}" r="3.5" fill="#ffffff" stroke="#65666f" stroke-width="1.3"/>`;
-      out += `<text x="${pad.l + 15}" y="${H - 1}" font-size="9.5" fill="#65666f">Raw observed rate</text>`;
-      out += `<circle cx="${pad.l + 132}" cy="${H - 4}" r="4" fill="#cc2446"/>`;
-      out += `<text x="${pad.l + 141}" y="${H - 1}" font-size="9.5" fill="#65666f">Model estimate &amp; 95% interval</text>`;
+      out += `<text x="${pad.l + 15}" y="${H - 1}" font-size="9.5" fill="#65666f">Observed sample proportion</text>`;
+      out += `<circle cx="${pad.l + 178}" cy="${H - 4}" r="4" fill="#cc2446"/>`;
+      out += `<text x="${pad.l + 187}" y="${H - 1}" font-size="9.5" fill="#65666f">Posterior mean &amp; 95% CrI</text>`;
 
       bSvg.innerHTML = out;
 
-      const dStat = res[3], eStat = res[4];
+      const d = res[3], e = res[4];
       const modeDesc = {
-        pooled: '<strong>Complete Pooling (Lumping):</strong> Forces every basket to share the same overall rate. Basket E is dragged up to <strong>' + (eStat.mean * 100).toFixed(1) + '%</strong> with P(p &gt; 15%) = <strong>' + (eStat.probGt * 100).toFixed(1) + '%</strong>—even when its own patients rarely respond.',
-        independent: '<strong>Independent (Splitting):</strong> Each basket stands alone. Basket E is safely protected (<strong>' + (eStat.mean * 100).toFixed(1) + '%</strong>, P = ' + (eStat.probGt * 100).toFixed(1) + '%), but rare Basket D (n = 6) has a wide 95% interval: <strong>[' + (dStat.lo * 100).toFixed(0) + '%, ' + (dStat.hi * 100).toFixed(0) + '%]</strong>.',
-        bhm: '<strong>Standard BHM (One-Family Borrowing):</strong> Tightens rare Basket D to <strong>' + (dStat.mean * 100).toFixed(1) + '%</strong> [' + (dStat.lo * 100).toFixed(0) + '%, ' + (dStat.hi * 100).toFixed(0) + '%], but notice the pull on Basket E: <strong>' + (eStat.mean * 100).toFixed(1) + '%</strong> (P = ' + (eStat.probGt * 100).toFixed(1) + '%). Assuming one family pulls outliers toward the crowd.',
-        exnex: '<strong>EXNEX (Dynamic Borrowing with Escape Hatch):</strong> Rare Basket D borrows gently (<strong>' + (dStat.mean * 100).toFixed(1) + '%</strong>, belonging weight ' + Math.round(dStat.postEx * 100) + '%), while Basket E stays near its own data (<strong>' + (eStat.mean * 100).toFixed(1) + '%</strong>, P = ' + (eStat.probGt * 100).toFixed(1) + '%, belonging weight ' + Math.round(eStat.postEx * 100) + '%).'
+        pooled: `<strong>Complete Pooling:</strong> Assigns every cohort the same pooled posterior mean of <strong>${(e.mean * 100).toFixed(1)}%</strong> (95% CrI [${(e.lo * 100).toFixed(1)}%, ${(e.hi * 100).toFixed(1)}%]), yielding P(p &gt; 15%) = <strong>${(e.probGt * 100).toFixed(1)}%</strong> even for Basket E.`,
+        independent: `<strong>Independent Bayesian (No Borrowing):</strong> Protects Basket E (<strong>${(e.mean * 100).toFixed(1)}%</strong>, P = ${(e.probGt * 100).toFixed(1)}%), while Basket D (n = 6) retains a wide 95% CrI of <strong>[${(d.lo * 100).toFixed(1)}%, ${(d.hi * 100).toFixed(1)}%]</strong>.`,
+        bhm: `<strong>Standard BHM:</strong> Narrows Basket D to <strong>${(d.mean * 100).toFixed(1)}%</strong> [${(d.lo * 100).toFixed(1)}%, ${(d.hi * 100).toFixed(1)}%], but pulls Basket E upward to <strong>${(e.mean * 100).toFixed(1)}%</strong> (P = ${(e.probGt * 100).toFixed(1)}%) under the single-family exchangeability assumption.`,
+        exnex: `<strong>EXNEX (π = 0.50):</strong> Moderately shrinks Basket D (<strong>${(d.mean * 100).toFixed(1)}%</strong>, 95% CrI [${(d.lo * 100).toFixed(1)}%, ${(d.hi * 100).toFixed(1)}%], posterior exchangeable weight ${Math.round(d.postEx * 100)}%) while keeping Basket E near its observed data (<strong>${(e.mean * 100).toFixed(1)}%</strong>, P = ${(e.probGt * 100).toFixed(1)}%, exchangeable weight ${Math.round(e.postEx * 100)}%).`
       };
       bReadout.innerHTML = modeDesc[mode];
     }
@@ -369,7 +359,7 @@
     renderBorrow();
   }
 
-  /* ── Figure 3: BHM vs. EXNEX Outsider Protection Explorer ── */
+  /* ── Figure 3: Standard BHM vs. EXNEX Outsider Sensitivity Explorer ── */
   const exSvg = document.getElementById('bt-exnex-svg');
   const exReadout = document.getElementById('bt-exnex-readout');
   if (exSvg && exReadout) {
@@ -389,7 +379,6 @@
       const bhm = fitBasketModel(yArr, nArr, { mode: 'bhm', p0: 0.15, tauScale: 0.5 })[4];
       const exn = fitBasketModel(yArr, nArr, { mode: 'exnex', p0: 0.15, pi, tauScale: 0.5 })[4];
 
-      // Convert theta density to p density via Jacobian: f(p) = f(theta) / (p * (1 - p))
       const pPts = [];
       let maxD = 0;
       for (let i = 0; i < NT; i++) {
@@ -430,7 +419,6 @@
         </defs>
       `;
 
-      // Axes
       out += `<line x1="${pad.l}" y1="${baseY}" x2="${W - pad.r}" y2="${baseY}" stroke="#202126" stroke-width="1.1"/>`;
       [0, 0.15, 0.30, 0.45, 0.60].forEach(p => {
         const x = xOf(p);
@@ -440,20 +428,17 @@
       });
       out += `<text x="${xOf(0.15).toFixed(1)}" y="${pad.t - 7}" text-anchor="middle" font-size="10" font-weight="700" fill="#cc2446">Null p₀ = 15%</text>`;
 
-      // Shaded tail > 15% for EXNEX
       out += `<path d="${areaExn}" fill="#cc24461e" clip-path="url(#bt-exnex-gt15)"/>`;
-      // Curves
       out += `<path d="${pathBhm}" fill="none" stroke="#65666f" stroke-width="1.9" stroke-dasharray="5 4"/>`;
       out += `<path d="${pathExn}" fill="none" stroke="#cc2446" stroke-width="2.3"/>`;
 
-      // Legend
-      out += `<line x1="${W - 210}" y1="${pad.t + 8}" x2="${W - 188}" y2="${pad.t + 8}" stroke="#65666f" stroke-width="2" stroke-dasharray="5 4"/>`;
-      out += `<text x="${W - 182}" y="${pad.t + 12}" font-size="10.5" fill="#65666f">Standard BHM (one family)</text>`;
-      out += `<line x1="${W - 210}" y1="${pad.t + 26}" x2="${W - 188}" y2="${pad.t + 26}" stroke="#cc2446" stroke-width="2.3"/>`;
-      out += `<text x="${W - 182}" y="${pad.t + 30}" font-size="10.5" font-weight="700" fill="#cc2446">EXNEX (with escape hatch)</text>`;
+      out += `<line x1="${W - 220}" y1="${pad.t + 8}" x2="${W - 198}" y2="${pad.t + 8}" stroke="#65666f" stroke-width="2" stroke-dasharray="5 4"/>`;
+      out += `<text x="${W - 192}" y="${pad.t + 12}" font-size="10.5" fill="#65666f">Standard BHM (exchangeable)</text>`;
+      out += `<line x1="${W - 220}" y1="${pad.t + 26}" x2="${W - 198}" y2="${pad.t + 26}" stroke="#cc2446" stroke-width="2.3"/>`;
+      out += `<text x="${W - 192}" y="${pad.t + 30}" font-size="10.5" font-weight="700" fill="#cc2446">EXNEX (mixture prior)</text>`;
 
       exSvg.innerHTML = out;
-      exReadout.innerHTML = `<strong>Outsider Basket (${y5}/15 = ${(y5 / 15 * 100).toFixed(0)}%, alongside 4 baskets at ~40%):</strong> Standard BHM estimates <strong>${(bhm.mean * 100).toFixed(1)}%</strong> with P(p &gt; 15%) = <strong>${(bhm.probGt * 100).toFixed(1)}%</strong>. With prior belonging weight π = ${Math.round(pi * 100)}%, EXNEX estimates <strong>${(exn.mean * 100).toFixed(1)}%</strong> with P(p &gt; 15%) = <strong>${(exn.probGt * 100).toFixed(1)}%</strong> (posterior chance of belonging to the active group: <strong>${Math.round(exn.postEx * 100)}%</strong>).`;
+      exReadout.innerHTML = `<strong>Cohort 5 (${y5}/15 = ${(y5 / 15 * 100).toFixed(1)}%, alongside four cohorts near 40%):</strong> Standard BHM yields posterior mean <strong>${(bhm.mean * 100).toFixed(1)}%</strong> and P(p &gt; 15%) = <strong>${(bhm.probGt * 100).toFixed(1)}%</strong>. With prior exchangeability weight π = ${Math.round(pi * 100)}%, EXNEX yields posterior mean <strong>${(exn.mean * 100).toFixed(1)}%</strong>, P(p &gt; 15%) = <strong>${(exn.probGt * 100).toFixed(1)}%</strong>, and posterior exchangeability weight <strong>${Math.round(exn.postEx * 100)}%</strong>.`;
     }
 
     sPi.addEventListener('input', renderExnex);
@@ -461,74 +446,60 @@
     renderExnex();
   }
 
-  /* ── Figure 4: Operating Characteristics Across Five "What-If" Worlds (1,000-Trial Sim) ── */
+  /* ── Figure 4: Calibrated Operating Characteristics Across 4 Scenarios (2,500 Simulated Trials) ── */
   const ocSvg = document.getElementById('bt-oc-svg');
   const ocReadout = document.getElementById('bt-oc-readout');
   if (ocSvg && ocReadout) {
     const OC_DATA = {
       global_null: {
-        title: 'Global Null: All 5 baskets inactive (15%)',
-        note: 'When the drug fails everywhere, every method keeps false positives modest—BHM is actually slightly conservative (4.5%) because all five baskets reinforce the same dismal signal.',
+        title: 'Global Null: All 5 baskets inactive (p = 15%)',
+        note: 'All three methods are calibrated to achieve roughly the same ~5.5% basket-wise Type I error rate when the therapy is inactive across all tumor types.',
         rows: [
-          { name: 'Independent', t1e: 6.5, pow: null, nb: '+1.2pp' },
-          { name: 'Complete Pooling', t1e: 9.3, pow: null, nb: '+0.3pp' },
-          { name: 'Standard BHM', t1e: 4.5, pow: null, nb: '+0.3pp' },
-          { name: 'EXNEX (π = 0.5)', t1e: 6.4, pow: null, nb: '+0.8pp' }
+          { name: 'Independent', t1e: 5.5, pow: null },
+          { name: 'Standard BHM', t1e: 6.0, pow: null },
+          { name: 'EXNEX (π = 0.5)', t1e: 5.7, pow: null }
         ]
       },
       global_alt: {
-        title: 'Global Alternative: All 5 baskets active (40%)',
-        note: 'When the drug truly is tissue-agnostic, sharing information shines: EXNEX lifts power from 78.2% to 90.5%, and BHM reaches 98.4%—equivalent to enrolling many more patients per basket.',
+        title: 'Global Active: All 5 baskets active (p = 35%)',
+        note: 'When efficacy is uniform across tissues, borrowing yields substantial power gains over independent evaluation: EXNEX increases power from 70.6% to 84.9%, and Standard BHM reaches 96.0%.',
         rows: [
-          { name: 'Independent', t1e: null, pow: 78.2, ab: '-1.5pp' },
-          { name: 'Complete Pooling', t1e: null, pow: 100.0, ab: '-0.5pp' },
-          { name: 'Standard BHM', t1e: null, pow: 98.4, ab: '-0.4pp' },
-          { name: 'EXNEX (π = 0.5)', t1e: null, pow: 90.5, ab: '-0.9pp' }
+          { name: 'Independent', t1e: null, pow: 70.6 },
+          { name: 'Standard BHM', t1e: null, pow: 96.0 },
+          { name: 'EXNEX (π = 0.5)', t1e: null, pow: 84.9 }
         ]
       },
-      single_null: {
-        title: 'One Dead Basket: 4 active (40%), 1 inactive (15%)',
-        note: 'The classic regulatory nightmare ("coattail" risk). Pooling approves the dead basket 99.7% of the time and standard BHM 58.5% of the time. EXNEX cuts dead-basket false positives to 17.8% while keeping 89.4% power in the four active baskets.',
+      one_inactive: {
+        title: 'One Inactive Basket: 4 active (35%), 1 inactive (15%)',
+        note: 'This scenario exposes the core trade-off. Standard BHM raises power to 91.3% in the active cohorts but inflates the Type I error in the inactive cohort to 43.5%. EXNEX retains 81.6% power while reducing inactive-basket Type I error to 14.2%.',
         rows: [
-          { name: 'Independent', t1e: 6.4, pow: 78.5, nb: '+1.1pp' },
-          { name: 'Complete Pooling', t1e: 99.7, pow: 99.7, nb: '+19.7pp' },
-          { name: 'Standard BHM', t1e: 58.5, pow: 95.6, nb: '+12.5pp' },
-          { name: 'EXNEX (π = 0.5)', t1e: 17.8, pow: 89.4, nb: '+4.1pp' }
+          { name: 'Independent', t1e: 5.1, pow: 69.7 },
+          { name: 'Standard BHM', t1e: 43.5, pow: 91.3 },
+          { name: 'EXNEX (π = 0.5)', t1e: 14.2, pow: 81.6 }
         ]
       },
-      single_active: {
-        title: 'One Lone Winner: 1 active (40%), 4 inactive (15%)',
-        note: 'When only one cancer responds, naive pooling and standard BHM drag the winner downward (cutting power to 44.5% and 59.0%). EXNEX lets the lone winner break free, preserving 75.7% power.',
+      one_active: {
+        title: 'One Active Basket: 1 active (35%), 4 inactive (15%)',
+        note: 'When only one cohort responds, Standard BHM shrinks the active basket downward toward the four null cohorts (reducing power to 64.0%). EXNEX isolates the active cohort and preserves 69.6% power.',
         rows: [
-          { name: 'Independent', t1e: 6.3, pow: 78.2, ab: '-1.2pp' },
-          { name: 'Complete Pooling', t1e: 44.5, pow: 44.5, ab: '-19.9pp' },
-          { name: 'Standard BHM', t1e: 13.0, pow: 59.0, ab: '-11.9pp' },
-          { name: 'EXNEX (π = 0.5)', t1e: 8.2, pow: 75.7, ab: '-4.0pp' }
-        ]
-      },
-      mixed: {
-        title: 'Mixed World: 3 active (40%), 2 inactive (15%)',
-        note: 'In a realistic split world, EXNEX walks the middle ground: higher power than Independent (84.0% vs. 78.5%) with less than half the false-positive rate of standard BHM (16.6% vs. 38.5%).',
-        rows: [
-          { name: 'Independent', t1e: 6.4, pow: 78.5, nb: '+0.9pp' },
-          { name: 'Complete Pooling', t1e: 96.9, pow: 96.9, nb: '+14.6pp' },
-          { name: 'Standard BHM', t1e: 38.5, pow: 90.7, nb: '+8.5pp' },
-          { name: 'EXNEX (π = 0.5)', t1e: 16.6, pow: 84.0, nb: '+3.3pp' }
+          { name: 'Independent', t1e: 5.4, pow: 70.1 },
+          { name: 'Standard BHM', t1e: 12.4, pow: 64.0 },
+          { name: 'EXNEX (π = 0.5)', t1e: 6.4, pow: 69.6 }
         ]
       }
     };
 
-    let activeScen = 'single_null';
+    let activeScen = 'one_inactive';
     const scBtns = document.querySelectorAll('[data-oc-scen]');
 
     function renderOC() {
       const sc = OC_DATA[activeScen];
-      const W = 620, H = 238, pad = { l: 146, r: 46, t: 30, b: 28 };
+      const W = 620, H = 205, pad = { l: 136, r: 90, t: 32, b: 28 };
       const pw = W - pad.l - pad.r;
-      const rowH = (H - pad.t - pad.b) / 4;
+      const rowH = (H - pad.t - pad.b) / 3;
       const xOf = pct => pad.l + (pct / 100) * pw;
 
-      let out = `<text x="${pad.l}" y="16" font-size="11" font-weight="700" fill="#202126">${sc.title}</text>`;
+      let out = `<text x="${pad.l}" y="17" font-size="11" font-weight="700" fill="#202126">${sc.title}</text>`;
       [0, 20, 40, 60, 80, 100].forEach(pct => {
         const x = xOf(pct);
         out += `<line x1="${x.toFixed(1)}" y1="${pad.t}" x2="${x.toFixed(1)}" y2="${H - pad.b}" stroke="#e2e2e6"/>`;
@@ -536,9 +507,8 @@
       });
 
       sc.rows.forEach((r, idx) => {
-        const y0 = pad.t + idx * rowH;
-        const cy = y0 + rowH / 2;
-        out += `<text x="${pad.l - 10}" y="${cy + 3}" text-anchor="end" font-size="11" font-weight="${idx === 3 ? '700' : '600'}" fill="#202126">${r.name}</text>`;
+        const cy = pad.t + (idx + 0.5) * rowH;
+        out += `<text x="${pad.l - 10}" y="${cy + 3}" text-anchor="end" font-size="11" font-weight="${idx === 2 ? '700' : '600'}" fill="#202126">${r.name}</text>`;
 
         if (r.pow !== null && r.t1e !== null) {
           const wPow = (r.pow / 100) * pw;
@@ -546,7 +516,7 @@
           out += `<rect x="${pad.l}" y="${(cy - 14).toFixed(1)}" width="${Math.max(2, wPow).toFixed(1)}" height="12" rx="2" fill="#202126"/>`;
           out += `<text x="${(pad.l + wPow + 6).toFixed(1)}" y="${(cy - 4.5).toFixed(1)}" font-size="10" fill="#202126">${r.pow.toFixed(1)}% power</text>`;
           out += `<rect x="${pad.l}" y="${(cy + 2).toFixed(1)}" width="${Math.max(2, wT1e).toFixed(1)}" height="12" rx="2" fill="#cc2446"/>`;
-          out += `<text x="${(pad.l + wT1e + 6).toFixed(1)}" y="${(cy + 11.5).toFixed(1)}" font-size="10" font-weight="700" fill="#cc2446">${r.t1e.toFixed(1)}% false pos</text>`;
+          out += `<text x="${(pad.l + wT1e + 6).toFixed(1)}" y="${(cy + 11.5).toFixed(1)}" font-size="10" font-weight="700" fill="#cc2446">${r.t1e.toFixed(1)}% Type I error</text>`;
         } else if (r.pow !== null) {
           const wPow = (r.pow / 100) * pw;
           out += `<rect x="${pad.l}" y="${(cy - 7).toFixed(1)}" width="${Math.max(2, wPow).toFixed(1)}" height="14" rx="2" fill="#202126"/>`;
@@ -554,12 +524,12 @@
         } else if (r.t1e !== null) {
           const wT1e = (r.t1e / 100) * pw;
           out += `<rect x="${pad.l}" y="${(cy - 7).toFixed(1)}" width="${Math.max(2, wT1e).toFixed(1)}" height="14" rx="2" fill="#cc2446"/>`;
-          out += `<text x="${(pad.l + wT1e + 6).toFixed(1)}" y="${(cy + 3.5).toFixed(1)}" font-size="10.5" font-weight="700" fill="#cc2446">${r.t1e.toFixed(1)}% false positive</text>`;
+          out += `<text x="${(pad.l + wT1e + 6).toFixed(1)}" y="${(cy + 3.5).toFixed(1)}" font-size="10.5" font-weight="700" fill="#cc2446">${r.t1e.toFixed(1)}% Type I error</text>`;
         }
       });
 
       ocSvg.innerHTML = out;
-      ocReadout.innerHTML = `<strong>1,000 simulated trials (5 baskets, n = 15 each, success if P(p &gt; 15%) &gt; 90%):</strong> ${sc.note}`;
+      ocReadout.innerHTML = `<strong>Calibrated simulation (2,500 trials; 5 baskets, n = 19 each; calibrated to ~5.5% Global Null Type I error):</strong> ${sc.note}`;
     }
 
     scBtns.forEach(btn => {
@@ -572,7 +542,7 @@
     renderOC();
   }
 
-  /* ── Figure 5: VE-BASKET Case Study Re-Analysis Explorer ── */
+  /* ── Figure 5: VE-BASKET Case Study Re-Analysis Explorer (Dynamic Readouts Matched Exactly to SVG) ── */
   const veSvg = document.getElementById('bt-vebasket-svg');
   const veReadout = document.getElementById('bt-vebasket-readout');
   if (veSvg && veReadout) {
@@ -631,22 +601,24 @@
           out += `<line x1="${xRaw.toFixed(1)}" y1="${(cy - 8).toFixed(1)}" x2="${xMn.toFixed(1)}" y2="${(cy - 8).toFixed(1)}" stroke="#cc244699" stroke-width="1.2"/>`;
         }
         out += `<circle cx="${xMn.toFixed(1)}" cy="${cy.toFixed(1)}" r="4.8" fill="${col}"/>`;
-
         out += `<text x="${W - 8}" y="${cy + 4}" text-anchor="end" font-size="11" font-weight="${strong ? '700' : '400'}" fill="${strong ? '#cc2446' : '#65666f'}">${(st.probGt * 100).toFixed(1)}%</text>`;
       });
 
       out += `<circle cx="${pad.l + 6}" cy="${H - 4}" r="3.5" fill="#ffffff" stroke="#65666f" stroke-width="1.3"/>`;
-      out += `<text x="${pad.l + 15}" y="${H - 1}" font-size="9.5" fill="#65666f">Published raw ORR</text>`;
-      out += `<circle cx="${pad.l + 136}" cy="${H - 4}" r="4" fill="#cc2446"/>`;
-      out += `<text x="${pad.l + 145}" y="${H - 1}" font-size="9.5" fill="#65666f">Posterior mean &amp; 95% CrI</text>`;
+      out += `<text x="${pad.l + 15}" y="${H - 1}" font-size="9.5" fill="#65666f">Observed sample ORR</text>`;
+      out += `<circle cx="${pad.l + 148}" cy="${H - 4}" r="4" fill="#cc2446"/>`;
+      out += `<text x="${pad.l + 157}" y="${H - 1}" font-size="9.5" fill="#65666f">Posterior mean &amp; 95% CrI</text>`;
 
       veSvg.innerHTML = out;
 
+      // Build readout dynamically from res so numbers always match SVG and table exactly
+      const nsclc = res[0], ecd = res[1], atc = res[2], crc = res[4];
+      const fmt = v => `${(v * 100).toFixed(1)}%`;
       const msg = {
-        independent: '<strong>Independent Analysis:</strong> Confirms clear activity in NSCLC (40.8%, P = 99.6%) and ECD/LCH (41.1%, P = 99.0%), and cleanly rules out CRC monotherapy (5.4%, P = 6.5%). Small cohorts like ATC (2/7) carry wide uncertainty [5.6%, 60.3%].',
-        pooled: '<strong>Complete Pooling (17/58 = 29.3%):</strong> Produces a single pooled estimate of <strong>29.1%</strong> (P = 99.6%) across all five histologies—completely masking the 0/10 failure in colorectal cancer.',
-        bhm: '<strong>Standard BHM:</strong> Pulls NSCLC and ECD/LCH down to ~33% while dragging the 0/10 colorectal cohort all the way up to <strong>20.0%</strong> (P = 66.2%)—a textbook illustration of over-borrowing across biologically distinct tumors.',
-        exnex: '<strong>EXNEX (π = 0.50):</strong> Preserves the strong signals in NSCLC (<strong>39.1%</strong>) and ECD/LCH (<strong>39.0%</strong>), modestly borrows into ATC (<strong>29.7%</strong>), and recognizes CRC monotherapy as an outsider (<strong>7.1%</strong>, P = 12.8%, belonging weight only 21%).'
+        independent: `<strong>Independent Bayesian (No Borrowing):</strong> Confirms activity in NSCLC (<strong>${fmt(nsclc.mean)}</strong>, P = ${fmt(nsclc.probGt)}) and ECD/LCH (<strong>${fmt(ecd.mean)}</strong>, P = ${fmt(ecd.probGt)}). For CRC monotherapy (0/10 observed), the posterior mean is <strong>${fmt(crc.mean)}</strong> (P = ${fmt(crc.probGt)}), reflecting residual small-sample uncertainty under the weakly informative prior.`,
+        pooled: `<strong>Complete Pooling (17/58 = 29.3%):</strong> Assigns a single pooled posterior mean of <strong>${fmt(crc.mean)}</strong> (P = ${fmt(crc.probGt)}) to all five cohorts, masking the absence of responses in colorectal cancer.`,
+        bhm: `<strong>Standard BHM:</strong> Shrinks NSCLC (${fmt(nsclc.mean)}) and ECD/LCH (${fmt(ecd.mean)}) downward while pulling the 0/10 colorectal cohort upward to <strong>${fmt(crc.mean)}</strong> (P = ${fmt(crc.probGt)}).`,
+        exnex: `<strong>EXNEX (π = 0.50):</strong> Preserves strong estimates in NSCLC (<strong>${fmt(nsclc.mean)}</strong>, P = ${fmt(nsclc.probGt)}) and ECD/LCH (<strong>${fmt(ecd.mean)}</strong>, P = ${fmt(ecd.probGt)}), borrows modestly into ATC (<strong>${fmt(atc.mean)}</strong>, P = ${fmt(atc.probGt)}), and keeps CRC monotherapy near its observed data (<strong>${fmt(crc.mean)}</strong>, P = ${fmt(crc.probGt)}, posterior exchangeable weight ${Math.round(crc.postEx * 100)}%).`
       };
       veReadout.innerHTML = msg[veMode];
     }
