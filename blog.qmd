@@ -1,6 +1,6 @@
 ---
 title: "Blog — Akif Mustafa"
-description: "All writing by Akif Mustafa, organized into Statistics Foundations and Biostatistics."
+description: "All writing by Akif Mustafa, organized into Statistics Foundations, Biostatistics, and Regulatory."
 title-block-style: none
 listing:
   - id: foundations-list
@@ -10,7 +10,16 @@ listing:
   - id: articles
     contents: posts/*/index.qmd
     exclude:
-      path: "posts/foundations/**"
+      path:
+        - "posts/foundations/**"
+        - "posts/regulatory/**"
+        - "posts/regulatory-communications-practical-guide/**"
+    template: _includes/posts.ejs
+    sort: "date desc"
+  - id: regulatory-list
+    contents:
+      - posts/regulatory/*/index.qmd
+      - posts/regulatory-communications-practical-guide/index.qmd
     template: _includes/posts.ejs
     sort: "date desc"
 ---
@@ -18,7 +27,7 @@ listing:
 ```{=html}
 <div class="site-main">
   <h1>Blog</h1>
-  <p class="page-deck">Two writing tracks: Statistics Foundations and Biostatistics.</p>
+  <p class="page-deck">Three writing tracks: Statistics Foundations, Biostatistics, and Regulatory.</p>
 
   <div class="blog-section-header">
     <h2>Statistics Foundations</h2>
@@ -31,5 +40,11 @@ listing:
     <a href="biostatistics.html">View section →</a>
   </div>
   <div id="articles"></div>
+
+  <div class="blog-section-header">
+    <h2>Regulatory</h2>
+    <a href="regulatory.html">View section →</a>
+  </div>
+  <div id="regulatory-list"></div>
 </div>
 ```

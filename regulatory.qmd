@@ -1,0 +1,31 @@
+---
+title: "Regulatory — Akif Mustafa"
+description: "Practical breakdowns of FDA, EMA, and ICH guidelines, regulatory communications, and clinical methodology white papers for biostatisticians."
+title-block-style: none
+listing:
+  id: articles
+  contents:
+    - posts/regulatory/*/index.qmd
+    - posts/regulatory-communications-practical-guide/index.qmd
+  template: _includes/posts.ejs
+  sort: "date desc"
+---
+
+```{=html}
+<div class="site-main">
+  <h1>Regulatory</h1>
+  <p class="page-deck">Practical breakdowns of FDA, EMA, and ICH guidelines, regulatory communications, and methodology white papers for biostatisticians.</p>
+  <div class="filters" role="group" aria-label="Filter regulatory articles by agency or topic">
+    <button class="filter" type="button" data-filter="all" aria-pressed="true">All</button>
+    <button class="filter" type="button" data-filter="FDA" aria-pressed="false">FDA</button>
+    <button class="filter" type="button" data-filter="EMA" aria-pressed="false">EMA</button>
+    <button class="filter" type="button" data-filter="ICH" aria-pressed="false">ICH</button>
+    <button class="filter" type="button" data-filter="Regulatory communication" aria-pressed="false">Regulatory communication</button>
+    <button class="filter" type="button" data-filter="Adaptive &amp; Complex Designs" aria-pressed="false">Adaptive &amp; Complex Designs</button>
+    <button class="filter" type="button" data-filter="Bayesian Methods" aria-pressed="false">Bayesian Methods</button>
+    <button class="filter" type="button" data-filter="Dose Optimization" aria-pressed="false">Dose Optimization</button>
+    <button class="filter" type="button" data-filter="Estimands" aria-pressed="false">Estimands</button>
+  </div>
+  <div id="articles"></div>
+</div>
+```

@@ -1,10 +1,9 @@
 ---
 title: "Regulatory Communications: A Practical Guide for Biostatisticians"
-subtitle: "Regulatory interactions across the clinical development lifecycle"
+subtitle: "FDA PDUFA meetings, lifecycle alignment, briefing packages, and regulatory traceability"
 author: "Akif Mustafa"
-date: 2026-09-19
-categories: [Clinical trials, Regulatory communication]
-description: "A practical guide to FDA meetings, statistical alignment, briefing packages, and regulatory commitments across the clinical development lifecycle."
+categories: [FDA, Regulatory communication]
+description: "A practical guide to FDA meetings, statistical alignment, briefing packages, active review interactions, and regulatory traceability across the clinical development lifecycle."
 format:
   html:
     toc: false
@@ -12,146 +11,152 @@ format:
     code-tools: false
 ---
 
-<!-- Adapted from the supplied HTML in posts/Regulatory_Communication/.
-     Keep its publication date, article text, tables, and references intact. -->
-
 ```{=html}
 <details class="article-toc"><summary>Table of contents</summary>
-<nav class="toc-active" id="TOC" role="doc-toc">
+<nav id="TOC" role="doc-toc">
 <h2 id="toc-title">Table of contents</h2>
-<ul class="collapse">
-<li><a class="nav-link active" data-scroll-target="#why-regulatory-communication-matters" href="#why-regulatory-communication-matters" id="toc-why-regulatory-communication-matters"><span class="header-section-number">1</span> Why Regulatory Communication Matters</a></li>
-<li><a class="nav-link" data-scroll-target="#key-fda-meeting-types-and-when-they-matter" href="#key-fda-meeting-types-and-when-they-matter" id="toc-key-fda-meeting-types-and-when-they-matter"><span class="header-section-number">2</span> Key FDA Meeting Types and When They Matter</a>
-<ul class="collapse">
-<li><a class="nav-link" data-scroll-target="#stage-specific-terms-and-related-processes" href="#stage-specific-terms-and-related-processes" id="toc-stage-specific-terms-and-related-processes"><span class="header-section-number">2.1</span> Stage-specific terms and related processes</a></li>
-<li><a class="nav-link" data-scroll-target="#meeting-types-and-formats" href="#meeting-types-and-formats" id="toc-meeting-types-and-formats"><span class="header-section-number">2.2</span> Meeting types and formats</a></li>
-<li><a class="nav-link" data-scroll-target="#procedural-goals" href="#procedural-goals" id="toc-procedural-goals"><span class="header-section-number">2.3</span> Procedural goals</a></li>
+<ul>
+<li><a href="#why-regulatory-communication-matters" id="toc-why-regulatory-communication-matters"><span class="header-section-number">1</span> Why Regulatory Communication Matters</a></li>
+<li><a href="#key-fda-meeting-types-and-procedural-timelines" id="toc-key-fda-meeting-types-and-procedural-timelines"><span class="header-section-number">2</span> Key FDA Meeting Types and Procedural Timelines</a>
+<ul>
+<li><a href="#meeting-types-and-formats" id="toc-meeting-types-and-formats"><span class="header-section-number">2.1</span> Meeting types and formats</a></li>
+<li><a href="#stage-specific-milestones-and-spa" id="toc-stage-specific-milestones-and-spa"><span class="header-section-number">2.2</span> Stage-specific milestones and Special Protocol Assessment (SPA)</a></li>
+<li><a href="#procedural-goals-and-bottlenecks" id="toc-procedural-goals-and-bottlenecks"><span class="header-section-number">2.3</span> Procedural goals and operational bottlenecks</a></li>
 </ul></li>
-<li><a class="nav-link" data-scroll-target="#regulatory-interactions-across-the-development-lifecycle" href="#regulatory-interactions-across-the-development-lifecycle" id="toc-regulatory-interactions-across-the-development-lifecycle"><span class="header-section-number">3</span> Regulatory Interactions Across the Development Lifecycle</a>
-<ul class="collapse">
-<li><a class="nav-link" data-scroll-target="#phase-1-early-development" href="#phase-1-early-development" id="toc-phase-1-early-development"><span class="header-section-number">3.1</span> Phase 1 / early development</a></li>
-<li><a class="nav-link" data-scroll-target="#phase-2-proof-of-concept-and-dose-selection" href="#phase-2-proof-of-concept-and-dose-selection" id="toc-phase-2-proof-of-concept-and-dose-selection"><span class="header-section-number">3.2</span> Phase 2 / proof of concept and dose selection</a></li>
-<li><a class="nav-link" data-scroll-target="#phase-3-confirmatory-development" href="#phase-3-confirmatory-development" id="toc-phase-3-confirmatory-development"><span class="header-section-number">3.3</span> Phase 3 / confirmatory development</a></li>
-<li><a class="nav-link" data-scroll-target="#pre-ndabla-and-submission" href="#pre-ndabla-and-submission" id="toc-pre-ndabla-and-submission"><span class="header-section-number">3.4</span> Pre-NDA/BLA and submission</a></li>
-<li><a class="nav-link" data-scroll-target="#post-submission-briefly" href="#post-submission-briefly" id="toc-post-submission-briefly"><span class="header-section-number">3.5</span> Post-submission (briefly)</a></li>
+<li><a href="#regulatory-interactions-across-the-development-lifecycle" id="toc-regulatory-interactions-across-the-development-lifecycle"><span class="header-section-number">3</span> Regulatory Interactions Across the Development Lifecycle</a>
+<ul>
+<li><a href="#phase-1-early-development" id="toc-phase-1-early-development"><span class="header-section-number">3.1</span> Phase 1 / early development</a></li>
+<li><a href="#phase-2-proof-of-concept-and-dose-selection" id="toc-phase-2-proof-of-concept-and-dose-selection"><span class="header-section-number">3.2</span> Phase 2 / proof of concept and dose selection</a></li>
+<li><a href="#phase-3-confirmatory-development" id="toc-phase-3-confirmatory-development"><span class="header-section-number">3.3</span> Phase 3 / confirmatory development</a></li>
+<li><a href="#pre-ndabla-and-submission" id="toc-pre-ndabla-and-submission"><span class="header-section-number">3.4</span> Pre-NDA/BLA and submission</a></li>
+<li><a href="#active-ndabla-review" id="toc-active-ndabla-review"><span class="header-section-number">3.5</span> Active NDA/BLA review ("The Program")</a></li>
+<li><a href="#post-action-and-postmarketing" id="toc-post-action-and-postmarketing"><span class="header-section-number">3.6</span> Post-action and postmarketing interactions</a></li>
 </ul></li>
-<li><a class="nav-link" data-scroll-target="#statistical-topics-that-commonly-require-regulatory-alignment" href="#statistical-topics-that-commonly-require-regulatory-alignment" id="toc-statistical-topics-that-commonly-require-regulatory-alignment"><span class="header-section-number">4</span> Statistical Topics That Commonly Require Regulatory Alignment</a></li>
-<li><a class="nav-link" data-scroll-target="#preparing-an-effective-regulatory-briefing-package" href="#preparing-an-effective-regulatory-briefing-package" id="toc-preparing-an-effective-regulatory-briefing-package"><span class="header-section-number">5</span> Preparing an Effective Regulatory Briefing Package</a></li>
-<li><a class="nav-link" data-scroll-target="#before-during-and-after-regulatory-meetings" href="#before-during-and-after-regulatory-meetings" id="toc-before-during-and-after-regulatory-meetings"><span class="header-section-number">6</span> Before, During, and After Regulatory Meetings</a>
-<ul class="collapse">
-<li><a class="nav-link" data-scroll-target="#before" href="#before" id="toc-before"><span class="header-section-number">6.1</span> Before</a></li>
-<li><a class="nav-link" data-scroll-target="#during" href="#during" id="toc-during"><span class="header-section-number">6.2</span> During</a></li>
-<li><a class="nav-link" data-scroll-target="#after" href="#after" id="toc-after"><span class="header-section-number">6.3</span> After</a></li>
+<li><a href="#statistical-topics-that-commonly-require-regulatory-alignment" id="toc-statistical-topics-that-commonly-require-regulatory-alignment"><span class="header-section-number">4</span> Statistical Topics That Commonly Require Regulatory Alignment</a></li>
+<li><a href="#preparing-an-effective-regulatory-briefing-package" id="toc-preparing-an-effective-regulatory-briefing-package"><span class="header-section-number">5</span> Preparing an Effective Regulatory Briefing Package</a></li>
+<li><a href="#executing-regulatory-meetings" id="toc-executing-regulatory-meetings"><span class="header-section-number">6</span> Executing Regulatory Meetings: Before, During, and After</a>
+<ul>
+<li><a href="#before" id="toc-before"><span class="header-section-number">6.1</span> Before (post-submission triage and rehearsal)</a></li>
+<li><a href="#during" id="toc-during"><span class="header-section-number">6.2</span> During</a></li>
+<li><a href="#after" id="toc-after"><span class="header-section-number">6.3</span> After</a></li>
 </ul></li>
-<li><a class="nav-link" data-scroll-target="#managing-regulatory-agreements-and-commitments" href="#managing-regulatory-agreements-and-commitments" id="toc-managing-regulatory-agreements-and-commitments"><span class="header-section-number">7</span> Managing Regulatory Agreements and Commitments</a></li>
-<li><a class="nav-link" data-scroll-target="#regulatory-communication-checklist" href="#regulatory-communication-checklist" id="toc-regulatory-communication-checklist"><span class="header-section-number">8</span> Regulatory Communication Checklist</a></li>
-<li><a class="nav-link" data-scroll-target="#key-references" href="#key-references" id="toc-key-references"><span class="header-section-number">9</span> Key References</a></li>
+<li><a href="#managing-regulatory-agreements-and-commitments" id="toc-managing-regulatory-agreements-and-commitments"><span class="header-section-number">7</span> Managing Regulatory Agreements and Commitments</a></li>
+<li><a href="#regulatory-communication-checklist" id="toc-regulatory-communication-checklist"><span class="header-section-number">8</span> Regulatory Communication Quick-Reference Checklist</a></li>
+<li><a href="#key-references" id="toc-key-references"><span class="header-section-number">9</span> Key References</a></li>
 </ul>
 </nav>
 </details>
+
 <div class="regulatory-article">
-<blockquote class="blockquote">
-<p><strong>Scope note.</strong> FDA guidance documents contain nonbinding recommendations and are revised over time. Confirm the current version and any associated Prescription Drug User Fee Act (PDUFA) procedural goals on <a href="https://www.fda.gov/regulatory-information/search-fda-guidance-documents">FDA.gov</a> before requesting a meeting. This article focuses on FDA interactions for PDUFA products. Practical recommendations for statisticians are distinguished from regulatory requirements; biosimilar, generic-drug, and device programs have separate meeting frameworks.</p>
+<blockquote>
+<p><strong>Scope note.</strong> FDA guidance documents represent current agency thinking and contain nonbinding recommendations that are revised over time. Confirm the active version and applicable Prescription Drug User Fee Act (PDUFA VII, covering FY 2023–2027 through September 30, 2027) procedural goals on <a href="https://www.fda.gov/regulatory-information/search-fda-guidance-documents">FDA.gov</a> before requesting a meeting [1, 2]. This guide focuses on FDA interactions for PDUFA drug and biologic programs; biosimilar, generic-drug, and medical device programs follow separate frameworks. For global Phase 3 programs, FDA feedback must be reconciled with European Medicines Agency (EMA) Scientific Advice and Pharmaceuticals and Medical Devices Agency (PMDA) consultations before locking a single global protocol and statistical analysis plan (SAP), as estimand, comparator, or multiplicity expectations may diverge across regions.</p>
 </blockquote>
-<section class="level2" data-number="1" id="why-regulatory-communication-matters">
-<h2 data-number="1"><span class="header-section-number">1</span> Why Regulatory Communication Matters</h2>
-<p>Regulatory interactions are decision points, not formalities. At a small number of defined moments — end of Phase 1, end of Phase 2, before confirmatory trials, before submission — the agency and the sponsor align on the design, endpoints, and analyses that will ultimately support the approval decision. Once an element (an endpoint, an estimand, a margin, an analysis) has been reviewed and accepted, changing it late is costly; changing it without notifying the agency risks a complete response letter (CRL) or a restricted label.</p>
-<p>For the statistician, these interactions are where the program’s statistical strategy is either validated or undermined. The core responsibilities are:</p>
+
+<section id="why-regulatory-communication-matters">
+<h2><span class="header-section-number">1</span> Why Regulatory Communication Matters</h2>
+<p>Regulatory interactions are structured decision gates rather than administrative formalities. At a small number of milestones across drug development—before first-in-human studies, at the end of Phase 2, before confirmatory trials, and prior to marketing submission—the sponsor and FDA align on the study design, endpoints, estimands, and analytical strategy that will anchor the eventual benefit–risk assessment. Once an element has been reviewed and accepted, modifying it late is costly; altering it without agency notification risks a complete response letter (CRL) or a restricted label.</p>
+<p>For the biostatistician, these interactions test whether the statistical strategy is coherent, reproducible, and aligned with regulatory expectations [4, 11]. Five core responsibilities recur throughout a program:</p>
 <ul>
-<li><strong>Translate</strong> regulatory questions into statistical implications — the endpoint, population, analysis, and data each question implicates — before drafting answers.</li>
-<li><strong>Maintain consistency</strong> across the protocol, estimand framework, endpoints, statistical analysis plan (SAP), analysis strategy, and all regulatory messaging.</li>
-<li><strong>Identify early</strong> which issues require agency alignment, and raise them at the right meeting, in the right form.</li>
-<li><strong>Prepare and own</strong> the statistical content of briefing packages.</li>
-<li><strong>Capture and track</strong> agreements, commitments, and open issues, and keep them traceable from meeting minutes into the protocol, SAP, and label.</li>
-</ul>
-<p>A well-managed interaction reduces rework. A missed alignment typically resurfaces, at greater cost, as a redesign, a CRL, or a labeling limitation.</p>
-</section>
-<section class="level2" data-number="2" id="key-fda-meeting-types-and-when-they-matter">
-<h2 data-number="2"><span class="header-section-number">2</span> Key FDA Meeting Types and When They Matter</h2>
-<p>FDA’s final guidance, <em>Formal Meetings Between the FDA and Sponsors or Applicants of PDUFA Products</em> (August 2026), defines six meeting types and four formats. The timelines below are PDUFA procedural goals (FY 2023–2027), not statutory deadlines.</p>
-<section class="level3" data-number="2.1" id="stage-specific-terms-and-related-processes">
-<h3 class="anchored" data-anchor-id="stage-specific-terms-and-related-processes" data-number="2.1"><span class="header-section-number">2.1</span> Stage-specific terms and related processes</h3>
-<ul>
-<li><strong>Pre-IND</strong> — a Type B meeting before an investigational new drug (IND) application, to align on the supporting studies and the clinical plan before first-in-human testing.</li>
-<li><strong>EOP1 / EOP2</strong> — end-of-Phase 1 (go/no-go, Phase 2 plan) and end-of-Phase 2 (confirmatory design). EOP2 is a named Type B(EOP) meeting; an EOP2 request is likely to be denied if summary Phase 2 efficacy and safety data will not be available in the briefing document.</li>
-<li><strong>Pre-NDA / pre-BLA</strong> — a Type B meeting before submission of a new drug application (NDA) or biologics license application (BLA), to align on its content. EOP2 and pre-submission meetings are the consultation meetings recognized in 21 CFR 312.47.</li>
-<li><strong>Special Protocol Assessment (SPA)</strong> — a written process (guidance, April 2018) in which FDA reviews a protocol — pivotal clinical trials that will form the primary basis of an efficacy claim, plus stability, carcinogenicity, animal-rule, and biosimilarity protocols — and issues a letter stating agreement or nonagreement. The goal is to complete 90 percent of reviews within 45 calendar days. For clinical trials, seek SPA before trial initiation. An agreement documents FDA concurrence on specified design and analysis elements; it does not guarantee approval. Discuss proposed changes to agreed elements with FDA and document any revised agreement.</li>
+<li><strong>Translate</strong> clinical and regulatory questions into concrete statistical implications—identifying the estimand, target population, estimator, and data structure implicated before drafting responses.</li>
+<li><strong>Maintain consistency</strong> across the protocol, estimand framework, endpoints, SAP, clinical study report (CSR), and regulatory briefing materials.</li>
+<li><strong>Surface alignment issues early</strong> and route each question to the appropriate meeting type and development milestone.</li>
+<li><strong>Author and verify</strong> the statistical sections of briefing packages so every numerical summary is decision-ready and reproducible.</li>
+<li><strong>Track agreements and unresolved risks</strong> bidirectionally from official FDA records into the protocol, SAP, and proposed labeling.</li>
 </ul>
 </section>
-<section class="level3" data-number="2.2" id="meeting-types-and-formats">
-<h3 class="anchored" data-anchor-id="meeting-types-and-formats" data-number="2.2"><span class="header-section-number">2.2</span> Meeting types and formats</h3>
-<div aria-label="2.2 Meeting types and formats table" class="article-table" role="region" tabindex="0"><table class="caption-top table">
+
+<section id="key-fda-meeting-types-and-procedural-timelines">
+<h2><span class="header-section-number">2</span> Key FDA Meeting Types and Procedural Timelines</h2>
+<p>FDA’s final guidance, <em>Formal Meetings Between the FDA and Sponsors or Applicants of PDUFA Products</em> (August 2026), establishes six formal meeting types and four formats [1]. The timelines below reflect PDUFA VII procedural performance goals (FY 2023–2027) rather than statutory deadlines [2].</p>
+
+<section id="meeting-types-and-formats">
+<h3><span class="header-section-number">2.1</span> Meeting types and formats</h3>
+<div aria-label="FDA PDUFA formal meeting types and scheduling goals" class="article-table" role="region" tabindex="0">
+<table>
 <colgroup>
-<col style="width: 25%"/>
-<col style="width: 25%"/>
-<col style="width: 25%"/>
-<col style="width: 25%"/>
+<col style="width: 13%"/>
+<col style="width: 39%"/>
+<col style="width: 30%"/>
+<col style="width: 18%"/>
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th scope="col">Meeting type</th>
-<th scope="col">Purpose, per FDA guidance</th>
+<th scope="col">Purpose per FDA guidance</th>
 <th scope="col">Typical statistical relevance</th>
-<th scope="col">FDA scheduling goal</th>
+<th scope="col">Scheduling goal</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td><strong>Type A</strong></td>
-<td>Necessary for an otherwise stalled program or to address an important safety issue: dispute resolution; clinical holds; after an SPA nonagreement letter; post-action meetings within 3 months (e.g., after a CRL); within 30 days of a refuse-to-file</td>
-<td>Data or analysis questions that must be resolved to unblock the program; safety analyses</td>
+<td>Necessary to help an otherwise stalled development program proceed or to address an important safety issue: dispute resolution; clinical holds; post-SPA nonagreement; post-action meetings requested within 3 months of an action (e.g., CRL); or within 30 days of FDA issuance of a refuse-to-file letter.</td>
+<td>Analysis or safety questions required to resolve a clinical hold, SPA impasse, or CRL deficiency.</td>
 <td>Within 30 days of request</td>
 </tr>
-<tr class="even">
+<tr>
 <td><strong>Type B</strong></td>
-<td>Milestone meetings: pre-IND; pre-emergency use authorization (pre-EUA); pre-NDA/pre-BLA; risk evaluation and mitigation strategy (REMS) or postmarketing requirement meetings outside an application review; overall program meetings for breakthrough therapy and regenerative medicine advanced therapy (RMAT) designations</td>
-<td>Program strategy, design, dose, submission strategy</td>
+<td>Milestone meetings: pre-IND; pre-emergency use authorization (pre-EUA); pre-NDA/pre-BLA; REMS or postmarketing requirement meetings outside an application review; and overall program meetings for breakthrough therapy or RMAT designations.</td>
+<td>Early development strategy, submission readiness, CDISC/ADaM conformance, and pooled summaries.</td>
 <td>Within 60 days</td>
 </tr>
-<tr class="odd">
+<tr>
 <td><strong>Type B (EOP)</strong></td>
-<td>End-of-Phase 2 (pre-Phase 3) meetings; certain EOP1 meetings for products covered by 21 CFR part 312, subpart E, or part 314, subpart H, or similar products</td>
-<td>The core statistical meeting: endpoint, estimand, dose, margin, analysis</td>
+<td>End-of-Phase 2 (pre-Phase 3) meetings, plus certain end-of-Phase 1 meetings for drugs and biologics treating serious or life-threatening illnesses or eligible for accelerated approval (21 CFR part 312, subpart E; part 314, subpart H; part 601, subpart E; or similar products).</td>
+<td>Primary confirmatory statistical gate: estimand, endpoint, dose, non-inferiority margin, multiplicity, and interim plans.</td>
 <td>Within 70 days</td>
 </tr>
-<tr class="even">
+<tr>
 <td><strong>Type C</strong></td>
-<td>Any other meeting on product development and review; early consultation on a novel surrogate endpoint; over-the-counter (OTC) labeling feedback</td>
-<td>Amendments, extensions of use, design questions</td>
+<td>Any meeting regarding product development and review outside Types A, B, D, and INTERACT, including early consultation on a novel surrogate endpoint or protocol modifications.</td>
+<td>Confirmatory amendments, extensions of use, adaptive design simulations, and novel surrogate discussions.</td>
 <td>Within 75 days</td>
 </tr>
-<tr class="odd">
+<tr>
 <td><strong>Type D</strong></td>
-<td>A narrow set of issues — two or fewer topics, typically five or fewer questions, three or fewer disciplines — at key decision points; for example, a new follow-up issue after a prior meeting or clarification of statistical comments</td>
-<td>Focused design or analysis questions; data presentation after a pre-BLA/pre-NDA</td>
+<td>Focused discussion on a narrow set of issues—no more than two topics, typically three to five questions, involving at most three FDA disciplines/divisions—at key decision points (e.g., clarifying prior statistical comments). Requests exceeding this narrow scope are converted by FDA to Type B or Type C.</td>
+<td>Targeted design or estimator questions and focused follow-up after an EOP2 or pre-NDA/BLA interaction.</td>
 <td>Within 50 days</td>
 </tr>
-<tr class="even">
+<tr>
 <td><strong>INTERACT</strong></td>
-<td>Before a pre-IND, for novel products with IND-enabling challenges (species selection and toxicology study design, complex manufacturing, new approach methodologies)</td>
-<td>Early study-design and evidence-generation questions, where relevant</td>
+<td>Early consultation prior to a pre-IND meeting for novel products or complex technologies with IND-enabling challenges (e.g., novel platforms, complex manufacturing, or nonclinical study design). Generally requires a selected product candidate and is not appropriate once a pre-IND meeting has occurred or an IND has been filed.</td>
+<td>Early evidence-generation and proof-of-concept design questions for novel modalities.</td>
 <td>Within 75 days</td>
 </tr>
 </tbody>
-</table></div>
-<p><strong>Formats.</strong> Hybrid in-person, virtual face-to-face, teleconference, and written response only (WRO). A WRO is a written response in lieu of a meeting: the requester may request a WRO for any meeting type, and for pre-IND, Type C, Type D, and INTERACT meetings FDA may elect a WRO even where another format was requested. In a WRO, the written response serves as the official record in place of minutes.</p>
-<p><strong>Request for Clarification.</strong> Within 20 calendar days of receiving minutes or a WRO, the requester may submit written clarifying questions (not new issues or proposals); FDA responds in writing within 20 calendar days.</p>
+</table>
+</div>
+<p><strong>Formats and Written Response Only (WRO).</strong> Formal meetings may be conducted as hybrid in-person, virtual face-to-face, teleconference, or WRO [1]. A sponsor may request a WRO for any meeting type. For <strong>pre-IND, Type C, Type D, and INTERACT</strong> meetings, FDA may elect to issue a WRO unilaterally even when a live format was requested. When a WRO is issued, the written response constitutes the official record in place of meeting minutes.</p>
+<p><strong>Question limits and clarifications.</strong> As a general operating rule, a meeting request should contain no more than <strong>10 questions in total</strong>, grouped by FDA discipline, with each question numbered individually (nested subparts such as 1a and 1b count toward the ceiling) [1]. Type D meetings are narrower still, typically restricted to <strong>3 to 5 questions</strong> across at most two topics and three disciplines. Within <strong>20 calendar days</strong> of receiving official minutes or a WRO, the sponsor may submit a written <em>Request for Clarification</em> limited strictly to ambiguities in FDA’s feedback (no new proposals or data); FDA responds in writing within 20 calendar days.</p>
 </section>
-<section class="level3" data-number="2.3" id="procedural-goals">
-<h3 class="anchored" data-anchor-id="procedural-goals" data-number="2.3"><span class="header-section-number">2.3</span> Procedural goals</h3>
-<div aria-label="2.3 Procedural goals table" class="article-table" role="region" tabindex="0"><table class="caption-top table">
+
+<section id="stage-specific-milestones-and-spa">
+<h3><span class="header-section-number">2.2</span> Stage-specific milestones and Special Protocol Assessment (SPA)</h3>
+<ul>
+<li><strong>Pre-IND</strong> — a Type B meeting (or WRO) held before filing an investigational new drug (IND) application to align on IND-enabling studies and the initial clinical plan.</li>
+<li><strong>EOP1 and EOP2</strong> — end-of-Phase 1 (go/no-go and Phase 2 design) and end-of-Phase 2 (confirmatory trial alignment). EOP2 is a Type B(EOP) milestone; FDA generally denies an EOP2 request if summary Phase 2 efficacy and safety data will not be included in the briefing package [1].</li>
+<li><strong>Pre-NDA / Pre-BLA</strong> — a Type B meeting before submitting a new drug application (NDA) or biologics license application (BLA) to confirm content, data standards, and statistical alignment. Both EOP2 and pre-submission meetings are formal consultation meetings recognized under 21 CFR 312.47.</li>
+<li><strong>Special Protocol Assessment (SPA)</strong> — a written agreement mechanism (guidance, April 2018) under which FDA reviews specified protocols—including pivotal clinical trials intended to form the primary basis of an efficacy claim, as well as carcinogenicity, stability, animal-rule, and biosimilarity protocols—with a goal of completing 90 percent of reviews within <strong>45 calendar days</strong> [3]. For clinical trials, SPA applies to pivotal confirmatory studies (not exploratory studies) and should be submitted well before patient enrollment begins. Under FD&amp;C Act § 505(b)(5)(C), an SPA agreement is <strong>binding on FDA</strong> regarding the agreed design and analysis elements and cannot be unilaterally rescinded unless a <em>substantial scientific issue essential to determining safety or effectiveness</em> is identified after testing has begun (documented via a formal SPA Rescind Agreement Letter). An SPA does not guarantee marketing approval, and any subsequent sponsor modification to an agreed element requires renewed discussion and written agreement.</li>
+</ul>
+</section>
+
+<section id="procedural-goals-and-bottlenecks">
+<h3><span class="header-section-number">2.3</span> Procedural goals and operational bottlenecks</h3>
+<div aria-label="PDUFA VII formal meeting procedural timeline goals" class="article-table" role="region" tabindex="0">
+<table>
 <colgroup>
-<col style="width: 14%"/>
-<col style="width: 14%"/>
-<col style="width: 14%"/>
-<col style="width: 14%"/>
-<col style="width: 14%"/>
-<col style="width: 14%"/>
-<col style="width: 14%"/>
+<col style="width: 22%"/>
+<col style="width: 13%"/>
+<col style="width: 13%"/>
+<col style="width: 13%"/>
+<col style="width: 13%"/>
+<col style="width: 13%"/>
+<col style="width: 13%"/>
 </colgroup>
 <thead>
-<tr class="header">
-<th scope="col">Step</th>
+<tr>
+<th scope="col">Procedural step</th>
 <th scope="col">Type A</th>
 <th scope="col">Type B</th>
 <th scope="col">Type B (EOP)</th>
@@ -161,390 +166,573 @@ format:
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
-<td>FDA response to request (calendar days)</td>
-<td>14</td>
-<td>21</td>
-<td>14</td>
-<td>21</td>
-<td>14</td>
-<td>21</td>
+<tr>
+<td>FDA response to request</td>
+<td>14d</td>
+<td>21d</td>
+<td>14d</td>
+<td>21d</td>
+<td>14d</td>
+<td>21d</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Meeting package due</td>
-<td>With the request</td>
-<td>At least 30 days before</td>
-<td>At least 50 days before</td>
-<td>At least 47 days before; novel-surrogate exception below</td>
-<td>With the request</td>
-<td>With the request</td>
+<td>With request</td>
+<td>≥30d before</td>
+<td>≥50d before</td>
+<td>≥47d before*</td>
+<td>With request</td>
+<td>With request</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>FDA preliminary responses</td>
-<td>At least 2 days before</td>
-<td>At least 2 days before</td>
-<td>At least 5 days before</td>
-<td>At least 5 days before</td>
-<td>At least 5 days before</td>
-<td>At least 5 days before</td>
+<td>≥2d before</td>
+<td>≥2d before</td>
+<td>≥5d before</td>
+<td>≥5d before</td>
+<td>≥5d before</td>
+<td>≥5d before</td>
 </tr>
-<tr class="even">
-<td>Scheduling (days from request)</td>
-<td>30</td>
-<td>60</td>
-<td>70</td>
-<td>75</td>
-<td>50</td>
-<td>75</td>
+<tr>
+<td>Sponsor response &amp; revised agenda</td>
+<td>Before meeting</td>
+<td>Before meeting</td>
+<td>Within 3d of prelim.</td>
+<td>Within 3d of prelim.</td>
+<td>Within 3d of prelim.</td>
+<td>Within 3d of prelim.</td>
 </tr>
-<tr class="odd">
-<td>Minutes</td>
-<td>30 days after meeting</td>
-<td>30 days after meeting</td>
-<td>30 days after meeting</td>
-<td>30 days after meeting</td>
-<td>30 days after meeting</td>
-<td>Annotated preliminary responses within 30 days if advice changes</td>
+<tr>
+<td>Scheduling / WRO target (from request)</td>
+<td>30d</td>
+<td>60d</td>
+<td>70d</td>
+<td>75d</td>
+<td>50d</td>
+<td>75d</td>
+</tr>
+<tr>
+<td>Official record after meeting</td>
+<td>30d (minutes)</td>
+<td>30d (minutes)</td>
+<td>30d (minutes)</td>
+<td>30d (minutes)</td>
+<td>30d (minutes)</td>
+<td>30d (annotated prelim. if advice changes)</td>
 </tr>
 </tbody>
-</table></div>
-<p>All intervals above are calendar days. Package deadlines also apply relative to the scheduled WRO response date; preliminary-response and minutes timelines apply to meetings, not WROs. For Type C consultations on a new surrogate endpoint proposed as the primary basis for approval in a new context of use, the package is due <strong>with the request</strong>. If a Type B(EOP) or Type C meeting is scheduled earlier than its standard goal, the package is due no sooner than 6 or 7 days, respectively, after FDA’s response time for granting the meeting. Confirm the specific due date in the granting correspondence.</p>
-<p>Two operating rules matter in practice. First, a meeting request should contain no more than 10 questions in total, including subquestions, each with its own number, grouped by FDA discipline. Second, except for breakthrough therapy and RMAT designations, FDA generally grants no more than one of each Type B meeting per potential application, with additional meetings possible for unrelated issues or complex programs — so the meeting calendar for a program should be planned, not improvised.</p>
+</table>
+</div>
+<p>All intervals are calendar days [1, 2]. Two scheduling mechanics frequently catch teams off guard. First, for <strong>Type B(EOP), Type C, Type D, and INTERACT</strong> meetings, once FDA sends preliminary responses (at least 5 calendar days before the meeting), the sponsor must notify FDA <strong>within 3 calendar days</strong> stating whether the meeting is still needed and submitting a revised agenda limited to unresolved questions; if the meeting is canceled because preliminary responses are sufficiently clear, those preliminary responses become the official record. Second, briefing package lead times are compressed: for a Day-70 Type B(EOP) meeting, a 50-day advance package deadline lands on Day 20—just 6 days after FDA’s Day-14 granting response. (*For Type C consultations on a novel surrogate endpoint proposed as the primary basis for approval in a new context of use, the package is due <strong>with the request</strong>; if a Type B(EOP) or standard Type C meeting is scheduled earlier than its goal date, the package is due no sooner than 6 or 7 days, respectively, after FDA’s response to the request.) Except for breakthrough therapy and RMAT programs, FDA generally grants no more than one of each Type B milestone meeting per potential application.</p>
+
+<div class="interactive-widget">
+<h4>Figure 1. PDUFA VII Formal Meeting Timeline Explorer</h4>
+<p class="widget-note">Select a meeting type to inspect its proportional calendar-day timeline from request submission through the post-meeting clarification window, highlighting package bottlenecks (crimson segments).</p>
+<div class="interactive-controls" id="pdufa-timeline-controls" role="group" aria-label="Select FDA meeting type">
+<button class="w-btn" type="button" data-meeting="type-a">Type A</button>
+<button class="w-btn" type="button" data-meeting="type-b">Type B</button>
+<button class="w-btn active" type="button" data-meeting="type-b-eop">Type B (EOP)</button>
+<button class="w-btn" type="button" data-meeting="type-c">Type C</button>
+<button class="w-btn" type="button" data-meeting="type-d">Type D</button>
+<button class="w-btn" type="button" data-meeting="interact">INTERACT</button>
+</div>
+<svg id="pdufa-timeline-svg" role="img" aria-label="Interactive PDUFA VII meeting timeline diagram" viewBox="0 0 760 228"></svg>
+<div class="widget-readout" id="pdufa-timeline-readout" aria-live="polite"></div>
+</div>
 </section>
 </section>
-<section class="level2" data-number="3" id="regulatory-interactions-across-the-development-lifecycle">
-<h2 data-number="3"><span class="header-section-number">3</span> Regulatory Interactions Across the Development Lifecycle</h2>
-<p>The meeting types and processes above serve different decisions across development. The table below maps them to the main statistical decision points; the stage-specific discussion then sets out the objectives, preparation, and risks.</p>
-<div aria-label="3 Regulatory Interactions Across the Development Lifecycle table" class="article-table" role="region" tabindex="0"><table class="caption-top table">
+
+<section id="regulatory-interactions-across-the-development-lifecycle">
+<h2><span class="header-section-number">3</span> Regulatory Interactions Across the Development Lifecycle</h2>
+<p>Each meeting type serves distinct statistical lock-in decisions as a candidate moves from first-in-human studies to confirmatory evidence and review. Figure 2 maps FDA interactions above the development timeline and the corresponding statistical deliverables that lock in below.</p>
+
+<div class="interactive-widget">
+<h4>Figure 2. Clinical Development Lifecycle and FDA Interaction Map</h4>
+<p class="widget-note">Regulatory touchpoints (top) paired with the statistical decisions and artifacts that must be aligned and locked at each stage (bottom).</p>
+<svg viewBox="0 0 760 250" role="img" aria-label="Clinical development lifecycle mapping FDA interactions to statistical lock-in milestones">
+<rect x="0" y="0" width="760" height="250" fill="#ffffff"/>
+<!-- Top band label -->
+<text x="16" y="20" fill="#cc2446" font-size="11" font-weight="700">FDA INTERACTIONS</text>
+<!-- Bottom band label -->
+<text x="16" y="236" fill="#202126" font-size="11" font-weight="700">STATISTICAL LOCK-IN GATES</text>
+<!-- Central spine -->
+<line x1="28" y1="125" x2="732" y2="125" stroke="#202126" stroke-width="2"/>
+<polygon points="732,120 744,125 732,130" fill="#202126"/>
+
+<!-- Stage 1: Pre-IND / Ph1 -->
+<rect x="18" y="32" width="112" height="54" rx="4" fill="#cc24460a" stroke="#e2a8b3"/>
+<text x="74" y="49" text-anchor="middle" fill="#cc2446" font-size="10.5" font-weight="700">INTERACT / Pre-IND</text>
+<text x="74" y="64" text-anchor="middle" fill="#65666f" font-size="9.5">Type B / WRO</text>
+<text x="74" y="78" text-anchor="middle" fill="#65666f" font-size="9.5">EOP1 (Type B-EOP/C)</text>
+<line x1="74" y1="86" x2="74" y2="112" stroke="#cc2446" stroke-width="1.3"/>
+<rect x="30" y="112" width="88" height="26" rx="13" fill="#202126"/>
+<text x="74" y="129" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="700">Phase 1</text>
+<line x1="74" y1="138" x2="74" y2="162" stroke="#65666f" stroke-width="1.3"/>
+<rect x="18" y="162" width="112" height="54" rx="4" fill="#fafafa" stroke="#e2e2e6"/>
+<text x="74" y="179" text-anchor="middle" fill="#202126" font-size="10" font-weight="700">Dose &amp; Safety</text>
+<text x="74" y="194" text-anchor="middle" fill="#65666f" font-size="9.5">PK/PD exposure</text>
+<text x="74" y="207" text-anchor="middle" fill="#65666f" font-size="9.5">Go/no-go criteria</text>
+
+<!-- Stage 2: Phase 2 / EOP2 -->
+<rect x="142" y="32" width="116" height="54" rx="4" fill="#cc244612" stroke="#cc2446" stroke-width="1.4"/>
+<text x="200" y="49" text-anchor="middle" fill="#cc2446" font-size="10.5" font-weight="700">EOP2 (Type B-EOP)</text>
+<text x="200" y="64" text-anchor="middle" fill="#65666f" font-size="9.5">SPA (pre-enrollment)</text>
+<text x="200" y="78" text-anchor="middle" fill="#65666f" font-size="9.5">Type D follow-up</text>
+<line x1="200" y1="86" x2="200" y2="112" stroke="#cc2446" stroke-width="1.5"/>
+<rect x="156" y="112" width="88" height="26" rx="13" fill="#cc2446"/>
+<text x="200" y="129" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="700">Phase 2</text>
+<line x1="200" y1="138" x2="200" y2="162" stroke="#cc2446" stroke-width="1.5"/>
+<rect x="142" y="162" width="116" height="54" rx="4" fill="#fafafa" stroke="#cc2446" stroke-width="1.2"/>
+<text x="200" y="179" text-anchor="middle" fill="#202126" font-size="10" font-weight="700">Core Confirmatory</text>
+<text x="200" y="194" text-anchor="middle" fill="#65666f" font-size="9.5">Estimand, dose, NI</text>
+<text x="200" y="207" text-anchor="middle" fill="#65666f" font-size="9.5">Alpha &amp; interims</text>
+
+<!-- Stage 3: Phase 3 -->
+<rect x="270" y="32" width="112" height="54" rx="4" fill="#cc24460a" stroke="#e2a8b3"/>
+<text x="326" y="49" text-anchor="middle" fill="#cc2446" font-size="10.5" font-weight="700">Type C / Type D</text>
+<text x="326" y="64" text-anchor="middle" fill="#65666f" font-size="9.5">Amendments &amp; SPA</text>
+<text x="326" y="78" text-anchor="middle" fill="#65666f" font-size="9.5">DMC governance</text>
+<line x1="326" y1="86" x2="326" y2="112" stroke="#cc2446" stroke-width="1.3"/>
+<rect x="282" y="112" width="88" height="26" rx="13" fill="#202126"/>
+<text x="326" y="129" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="700">Phase 3</text>
+<line x1="326" y1="138" x2="326" y2="162" stroke="#65666f" stroke-width="1.3"/>
+<rect x="270" y="162" width="112" height="54" rx="4" fill="#fafafa" stroke="#e2e2e6"/>
+<text x="326" y="179" text-anchor="middle" fill="#202126" font-size="10" font-weight="700">SAP Lock</text>
+<text x="326" y="194" text-anchor="middle" fill="#65666f" font-size="9.5">Pre-unblinding audit</text>
+<text x="326" y="207" text-anchor="middle" fill="#65666f" font-size="9.5">Amendment impact</text>
+
+<!-- Stage 4: Pre-NDA/BLA -->
+<rect x="394" y="32" width="112" height="54" rx="4" fill="#cc24460a" stroke="#e2a8b3"/>
+<text x="450" y="49" text-anchor="middle" fill="#cc2446" font-size="10.5" font-weight="700">Pre-NDA / BLA</text>
+<text x="450" y="64" text-anchor="middle" fill="#65666f" font-size="9.5">Type B (WRO if req.)</text>
+<text x="450" y="78" text-anchor="middle" fill="#65666f" font-size="9.5">Complete-app scope</text>
+<line x1="450" y1="86" x2="450" y2="112" stroke="#cc2446" stroke-width="1.3"/>
+<rect x="401" y="112" width="98" height="26" rx="13" fill="#202126"/>
+<text x="450" y="129" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="700">Submission</text>
+<line x1="450" y1="138" x2="450" y2="162" stroke="#65666f" stroke-width="1.3"/>
+<rect x="394" y="162" width="112" height="54" rx="4" fill="#fafafa" stroke="#e2e2e6"/>
+<text x="450" y="179" text-anchor="middle" fill="#202126" font-size="10" font-weight="700">Data &amp; Claims</text>
+<text x="450" y="194" text-anchor="middle" fill="#65666f" font-size="9.5">CDISC / ADaM / ADRG</text>
+<text x="450" y="207" text-anchor="middle" fill="#65666f" font-size="9.5">CTD Mod 2 &amp; label</text>
+
+<!-- Stage 5: Active Review -->
+<rect x="518" y="32" width="112" height="54" rx="4" fill="#cc24460a" stroke="#e2a8b3"/>
+<text x="574" y="49" text-anchor="middle" fill="#cc2446" font-size="10.5" font-weight="700">Active Review</text>
+<text x="574" y="64" text-anchor="middle" fill="#65666f" font-size="9.5">Day 74 · IRs · MCC</text>
+<text x="574" y="78" text-anchor="middle" fill="#65666f" font-size="9.5">Late-Cycle · AC</text>
+<line x1="574" y1="86" x2="574" y2="112" stroke="#cc2446" stroke-width="1.3"/>
+<rect x="525" y="112" width="98" height="26" rx="13" fill="#202126"/>
+<text x="574" y="129" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="700">FDA Review</text>
+<line x1="574" y1="138" x2="574" y2="162" stroke="#65666f" stroke-width="1.3"/>
+<rect x="518" y="162" width="112" height="54" rx="4" fill="#fafafa" stroke="#e2e2e6"/>
+<text x="574" y="179" text-anchor="middle" fill="#202126" font-size="10" font-weight="700">Rapid Defense</text>
+<text x="574" y="194" text-anchor="middle" fill="#65666f" font-size="9.5">2–5d IR re-analyses</text>
+<text x="574" y="207" text-anchor="middle" fill="#65666f" font-size="9.5">AC briefing parity</text>
+
+<!-- Stage 6: Post-Action -->
+<rect x="642" y="32" width="106" height="54" rx="4" fill="#cc24460a" stroke="#e2a8b3"/>
+<text x="695" y="49" text-anchor="middle" fill="#cc2446" font-size="10.5" font-weight="700">Post-Action</text>
+<text x="695" y="64" text-anchor="middle" fill="#65666f" font-size="9.5">CRL: Type A (≤3m)</text>
+<text x="695" y="78" text-anchor="middle" fill="#65666f" font-size="9.5">PMR / PMC / REMS</text>
+<line x1="695" y1="86" x2="695" y2="112" stroke="#cc2446" stroke-width="1.3"/>
+<rect x="647" y="112" width="96" height="26" rx="13" fill="#65666f"/>
+<text x="695" y="129" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="700">Post-Action</text>
+<line x1="695" y1="138" x2="695" y2="162" stroke="#65666f" stroke-width="1.3"/>
+<rect x="642" y="162" width="106" height="54" rx="4" fill="#fafafa" stroke="#e2e2e6"/>
+<text x="695" y="179" text-anchor="middle" fill="#202126" font-size="10" font-weight="700">Lifecycle Plans</text>
+<text x="695" y="194" text-anchor="middle" fill="#65666f" font-size="9.5">Confirmatory PMRs</text>
+<text x="695" y="207" text-anchor="middle" fill="#65666f" font-size="9.5">Label consistency</text>
+</svg>
+</div>
+
+<section id="phase-1-early-development">
+<h3><span class="header-section-number">3.1</span> Phase 1 / early development</h3>
+<ul>
+<li><strong>Objectives and interactions.</strong> Establish safety, pharmacokinetics/pharmacodynamics (PK/PD), and early activity signals. A pre-IND meeting (Type B, or WRO) resolves key questions before first-in-human testing for novel or complex programs, though it is not a universal prerequisite for an IND; INTERACT serves earlier IND-enabling questions before a pre-IND meeting. Type B(EOP) eligibility for EOP1 applies to products covered by 21 CFR part 312, subpart E (life-threatening/severely debilitating illnesses), part 314, subpart H (NDA accelerated approval), part 601, subpart E (BLA accelerated approval), or similar products; other EOP1 discussions use Type C meetings or WROs [1].</li>
+<li><strong>Statistical input and risks.</strong> Quantify exposure, tolerability, escalation thresholds, and written Phase 2 go/no-go criteria. Requesting a milestone meeting before data can support concrete questions risks denial, and weak dose rationale at Phase 1 typically resurfaces as a major obstacle at EOP2.</li>
+</ul>
+</section>
+
+<section id="phase-2-proof-of-concept-and-dose-selection">
+<h3><span class="header-section-number">3.2</span> Phase 2 / proof of concept and dose selection</h3>
+<ul>
+<li><strong>Objectives and interactions.</strong> Demonstrate proof of concept, justify the confirmatory dose, and align on the Phase 3 design. EOP2 (Type B(EOP)) is the single highest-leverage statistical meeting in a program; SPA is pursued for eligible pivotal trials prior to enrollment, and Type D handles narrow follow-up questions [1, 3].</li>
+<li><strong>Expected EOP2 statistical content.</strong> Dose–response and exposure–response summaries (increasingly supported by randomized dose-comparison studies—for example, under FDA’s oncology dose-optimization initiatives—rather than single-dose maximum tolerated dose selection); summary Phase 2 efficacy and safety data; planned Phase 3 population, eligibility criteria, control arm (with statistical and clinical justification for any non-inferiority margin), primary and key secondary endpoints, estimand definitions, sample size, multiplicity hierarchy, interim analyses, and adaptive features [1, 5, 7, 8, 9].</li>
+<li><strong>Risks.</strong> Omitting Phase 2 summary efficacy and safety data from the briefing package makes meeting denial likely. Presenting open-ended options without a single justified recommendation invites fragmented feedback that is difficult to operationalize in the SAP.</li>
+</ul>
+
+<div class="vignette-box">
+<span class="vignette-label">Worked Example — EOP2 Estimand and Intercurrent-Event Alignment</span>
+<p>In a chronic inflammatory disease program, a sponsor plans a Phase 3 trial with a Week 24 continuous primary endpoint and proposes a <em>hypothetical</em> estimand strategy under ICH E9(R1) [7]—censoring observations after rescue medication and modeling outcomes as if rescue had not occurred. During EOP2 review, FDA requests a <em>treatment-policy</em> strategy instead, asking the sponsor to continue collecting Week 24 assessments regardless of rescue use and to apply reference-based multiple imputation for missing values. Resolving this at EOP2 allows the sponsor to revise visit-retention procedures and inflate the sample size by roughly 15% to account for treatment-effect attenuation before Phase 3 enrollment begins, rather than facing an unresolvable estimand disagreement at NDA review.</p>
+</div>
+</section>
+
+<section id="phase-3-confirmatory-development">
+<h3><span class="header-section-number">3.3</span> Phase 3 / confirmatory development</h3>
+<ul>
+<li><strong>Objectives and interactions.</strong> Execute the confirmatory design cleanly while preserving trial integrity. Type C meetings address substantive protocol amendments or extensions of use, Type D resolves focused statistical clarifications, and advisory committee (AC) planning begins early for complex or novel applications.</li>
+<li><strong>Statistical execution and risks.</strong> For blinded trials, finalize and lock the SAP prior to unblinding, consistent with EOP2 and SPA agreements; prespecify interim analyses and Data Monitoring Committee (DMC) charters before unblinded data are reviewed [11]. Assess the statistical impact of every protocol amendment prior to submission. Both FDA’s Formal Meetings guidance and ICH E9 emphasize explicitly disclosing any changes to endpoints, estimands, or analyses made during trial conduct [1, 11].</li>
+</ul>
+
+<div class="vignette-box">
+<span class="vignette-label">Worked Example — Preventing SAP-vs.-EOP2 Drift</span>
+<p>Suppose an oncology Phase 3 trial obtains EOP2 alignment on progression-free survival (PFS) using standard FDA censoring rules (censoring at the last adequate tumor assessment prior to new anticancer therapy) and a log-rank test stratified by region and prior therapy lines. During Phase 3 conduct, the SAP is updated to treat initiation of subsequent therapy as a PFS event and to drop region as a stratification factor due to small cell counts, without notifying FDA. At NDA submission, FDA’s independent statistical review reproduces the EOP2-aligned analysis rather than the unflagged SAP revision, yielding a shifted hazard ratio and wider confidence interval that trigger review-cycle Information Requests and labeling delays.</p>
+</div>
+</section>
+
+<section id="pre-ndabla-and-submission">
+<h3><span class="header-section-number">3.4</span> Pre-NDA/BLA and submission</h3>
+<ul>
+<li><strong>Objectives and interactions.</strong> Confirm that the marketing application honors prior agreements, documents all deviations, and supports proposed labeling claims. The pre-NDA/pre-BLA meeting is a Type B milestone (conducted as a WRO only if requested by the sponsor) [1]. For new molecular entity (NME) NDAs and original BLAs reviewed under PDUFA’s enhanced-review program ("The Program"), the pre-submission meeting also establishes agreements on the content of a complete application [2].</li>
+<li><strong>Statistical and data-package alignment.</strong> Execute prespecified primary and sensitivity analyses after database lock using the finalized SAP; ensure point estimates and confidence intervals align across the CSR, Common Technical Document (CTD) Module 2 summaries, and draft labeling. Equally critical at Pre-NDA/BLA is <strong>CDISC and Study Data Technical Conformance</strong> alignment—confirming SDTM/ADaM dataset structures, Define.xml metadata, the Analysis Data Reviewer’s Guide (ADRG), and reproducible analysis programs so FDA reviewers can replicate primary and key secondary outputs directly.</li>
+</ul>
+</section>
+
+<section id="active-ndabla-review">
+<h3><span class="header-section-number">3.5</span> Active NDA/BLA review ("The Program")</h3>
+<p>Regulatory communication intensifies rather than ends once the application is submitted. Under PDUFA’s enhanced review model for NME NDAs and original BLAs [2], biostatisticians manage four high-stakes review touchpoints:</p>
+<ul>
+<li><strong>Day 74 Filing Communication.</strong> Identifies potential filing or review issues—such as missing ADaM derivation documentation, incomplete simulation code, or unaddressed sensitivity analyses—that must be resolved early in the cycle.</li>
+<li><strong>Information Requests (IRs).</strong> Statistical reviewers routinely issue targeted IRs requesting alternate censoring rules, tipping-point sensitivity analyses, subgroup forest plots, or program clarifications, frequently with <strong>2 to 5 business day</strong> turnarounds. Maintaining clean, modular, version-controlled analysis scripts before submission is what makes rapid, error-free IR responses feasible.</li>
+<li><strong>Mid-Cycle Communication (MCC) and Late-Cycle Meeting (LCM).</strong> Formal checkpoints where FDA communicates substantive statistical review findings, emerging benefit–risk concerns, and remaining deficiencies prior to action.</li>
+<li><strong>Advisory Committee (AC) Preparation.</strong> When an AC is convened, the sponsor’s AC briefing package becomes a public document and must maintain strict numerical and methodological parity with the locked SAP and CSR.</li>
+</ul>
+</section>
+
+<section id="post-action-and-postmarketing">
+<h3><span class="header-section-number">3.6</span> Post-action and postmarketing interactions</h3>
+<ul>
+<li><strong>Complete Response Letters (CRLs).</strong> A post-action meeting requested within 3 months of a nonapproval action qualifies as Type A; requests submitted more than 3 months later are classified as Type B [1].</li>
+<li><strong>PMRs versus PMCs.</strong> Distinguish <strong>postmarketing requirements (PMRs)</strong>, which are mandated by statute or regulation (including confirmatory trials required for accelerated approval), from <strong>postmarketing commitments (PMCs)</strong>, which are agreed studies not required under those authorities [10].</li>
+<li><strong>Accelerated approval confirmatory trials.</strong> Design, sample size, and timeline should be aligned prior to approval. Under statutory authority (FD&amp;C Act § 506(c)), FDA may require a confirmatory trial to be underway before granting accelerated approval or within a specified period afterward; FDA’s January 2025 guidance interpreting "underway" is draft [12], but the underlying statutory requirement is already in force.</li>
+</ul>
+</section>
+</section>
+
+<section id="statistical-topics-that-commonly-require-regulatory-alignment">
+<h2><span class="header-section-number">4</span> Statistical Topics That Commonly Require Regulatory Alignment</h2>
+<p>The table below summarizes recurring statistical design elements that merit explicit written alignment before confirmatory enrollment or SAP lock [5, 7, 8, 9, 11].</p>
+<div aria-label="Statistical topics requiring regulatory alignment" class="article-table" role="region" tabindex="0">
+<table class="compact-table">
 <colgroup>
-<col style="width: 25%"/>
-<col style="width: 25%"/>
-<col style="width: 25%"/>
-<col style="width: 25%"/>
+<col style="width: 34%"/>
+<col style="width: 66%"/>
 </colgroup>
 <thead>
-<tr class="header">
-<th scope="col">Development stage</th>
-<th scope="col">Typical FDA interaction</th>
-<th scope="col">Key statistical issues</th>
-<th scope="col">Statistician responsibilities</th>
+<tr>
+<th scope="col">Statistical topic</th>
+<th scope="col">Why explicit alignment matters</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
-<td><strong>Phase 1 / early development</strong></td>
-<td>Pre-IND meeting (Type B); INTERACT before pre-IND for novel products; certain end-of-Phase 1 (EOP1) meetings (Type B(EOP)) under the eligibility criteria above; otherwise EOP1 discussions by Type C meeting or WRO</td>
-<td>Dose range for later phases; activity signals; safety thresholds; go/no-go criteria for Phase 2</td>
-<td>Provide exposure and safety data with quantification; align the Phase 2 concept, dose, and design; define go/no-go criteria in writing</td>
+<tr>
+<td><strong>Estimand and intercurrent events</strong></td>
+<td>Defines the clinical treatment effect being claimed under ICH E9(R1) [7]; changes alter visit follow-up, imputation assumptions, SAP estimators, and label wording.</td>
 </tr>
-<tr class="even">
-<td><strong>Phase 2 / proof of concept and dose selection</strong></td>
-<td>End-of-Phase 2 (EOP2, pre-Phase 3) meeting (Type B(EOP)); Special Protocol Assessment (SPA) where eligible; Type D or C for narrow follow-up</td>
-<td>Primary endpoint and estimand; dose selection; non-inferiority margin; sample size; multiplicity; interim analyses and stopping rules</td>
-<td>Present dose–response and summary efficacy/safety data; state the confirmatory design and one clear recommendation; secure agreement on critical design elements; begin SAP updates</td>
+<tr>
+<td><strong>Primary endpoint and measurement</strong></td>
+<td>Must be clinically meaningful and reliably measured in the target approval context; post-hoc or mid-trial replacements are rarely accepted.</td>
 </tr>
-<tr class="odd">
-<td><strong>Phase 3 / confirmatory development</strong></td>
-<td>Type C meetings for protocol amendments and extensions of use; SPA for eligible trials before initiation; Type D for narrow questions; advisory committee (AC) planning where applicable</td>
-<td>SAP finalization and lock; interim analyses; amendment impact; data cut-off and enrollment sufficiency</td>
-<td>Keep the SAP consistent with agreed elements; assess and document the statistical impact of any amendment; flag changes to the agency; prepare AC briefing material</td>
+<tr>
+<td><strong>Dose selection and dose–response</strong></td>
+<td>Anchors confirmatory dosing and labeling; FDA increasingly expects randomized dose comparisons and exposure–response modeling rather than reliance on a single maximum tolerated dose.</td>
 </tr>
-<tr class="even">
-<td><strong>Pre-NDA/BLA and submission</strong></td>
-<td>Pre-NDA/pre-BLA meeting (Type B; may be granted as WRO); AC meeting and public briefing package where an AC is convened</td>
-<td>Final analysis and sensitivity analyses; effect size for the label; pooled and long-term data; Common Technical Document (CTD) Module 2 summary consistency</td>
-<td>Complete planned analyses using the finalized SAP; prepare statistical briefing content; trace proposed claims to supporting evidence</td>
+<tr>
+<td><strong>Non-inferiority (NI) margin and control arm</strong></td>
+<td>Requires assay sensitivity, the constancy assumption, statistical preservation of the historical active-control effect (M₁, commonly via the 95%–95% method), and clinical justification of the NI margin (M₂) [9].</td>
 </tr>
-<tr class="odd">
-<td><strong>Post-submission</strong></td>
-<td>Post-action Type A (requested within 3 months of a nonapproval action, e.g., a CRL) or Type B (more than 3 months); REMS and postmarketing requirement or commitment discussions</td>
-<td>CRL response analyses; postapproval study design; safety updates; label changes</td>
-<td>Track required studies, agreed studies, and analyses; support the CRL response strategy; keep postapproval work consistent with approved claims</td>
+<tr>
+<td><strong>Multiplicity and endpoint hierarchy</strong></td>
+<td>Controls familywise Type I error across multiple endpoints, doses, or populations; testing strategies (e.g., fixed-sequence, graphical, or fallback procedures) must be prespecified [5].</td>
+</tr>
+<tr>
+<td><strong>Interim analyses and stopping rules</strong></td>
+<td>Alpha-spending functions, futility boundaries, unblinding firewalls, and DMC charters must be agreed before interim data are examined [8, 11].</td>
+</tr>
+<tr>
+<td><strong>Adaptive and Bayesian designs</strong></td>
+<td>Adaptation rules, prior justification, operating characteristics (Type I error and power under null/alternative scenarios), and simulation protocols require early review [8].</td>
+</tr>
+<tr>
+<td><strong>Sample size and power</strong></td>
+<td>Balances trial feasibility with adequate precision for efficacy and key safety/subgroup evaluations; assumptions should be documented transparently.</td>
+</tr>
+<tr>
+<td><strong>Subgroup analyses</strong></td>
+<td>Prespecification alone does not support a confirmatory subgroup claim; dedicated power, biomarker-assay validation, and multiplicity control are required. Exploratory subgroups serve supportive interpretation only [5].</td>
+</tr>
+<tr>
+<td><strong>Novel surrogate endpoints</strong></td>
+<td>When an unvalidated surrogate is proposed as the primary basis for approval in a new context of use, early Type C consultation (package due with request) is expected [1].</td>
+</tr>
+<tr>
+<td><strong>Real-world data / external controls</strong></td>
+<td>Exchangeability, selection bias, measurement comparability, and confounding-adjustment methods must be vetted before trial design lock.</td>
 </tr>
 </tbody>
-</table></div>
-<section class="level3" data-number="3.1" id="phase-1-early-development">
-<h3 class="anchored" data-anchor-id="phase-1-early-development" data-number="3.1"><span class="header-section-number">3.1</span> Phase 1 / early development</h3>
+</table>
+</div>
+</section>
+
+<section id="preparing-an-effective-regulatory-briefing-package">
+<h2><span class="header-section-number">5</span> Preparing an Effective Regulatory Briefing Package</h2>
+<p>FDA’s Formal Meetings guidance specifies that briefing packages should be summary-level, sequentially paginated, organized to mirror the proposed agenda, and equipped with a table of contents and clear cross-references [1]. Full clinical study reports, raw listings, and complete protocols should not replace concise quantitative summaries.</p>
+<p>Core standards for statistical briefing content:</p>
 <ul>
-<li><strong>Objectives.</strong> Establish safety, exposure, and early activity; set the development plan.</li>
-<li><strong>Interactions.</strong> A pre-IND meeting (Type B) — or a written response only (WRO) — can help resolve questions before first-in-human testing, particularly for novel or complex programs; it is not a universal prerequisite for an IND. INTERACT meetings serve earlier IND-enabling questions for novel products. Type B(EOP) eligibility includes certain products under 21 CFR part 312, subpart E, or part 314, subpart H, or similar products. Other EOP1 discussions may use Type C meetings, WROs, or routine correspondence, depending on the issue and applicable program.</li>
-<li><strong>Statistical input.</strong> Dose selection for Phase 2 (often driven by pharmacokinetic/pharmacodynamic [PK/PD] data), escalation and safety thresholds, and go/no-go criteria.</li>
-<li><strong>Preparation.</strong> A compact package: exposure and safety summaries with quantification, activity signals, and a Phase 2 concept with rationale.</li>
-<li><strong>Risks.</strong> Requesting a milestone meeting before the data can support it — a meeting may be denied where the package does not provide an adequate basis for discussion. Dose logic that is unclear at Phase 1 resurfaces as a contested issue at EOP2.</li>
+<li><strong>Reproducible, version-controlled sources:</strong> Every table and figure must trace directly to retained analysis datasets and validated code, with any deviation from the prespecified SAP clearly documented.</li>
+<li><strong>Quantified evidence over p-values alone:</strong> Report treatment-effect estimates alongside confidence intervals, sample sizes, and missingness patterns rather than relying on standalone p-values or the word "significant."</li>
+<li><strong>Complete alignment between plan and ask:</strong> Ensure the proposed confirmatory endpoint, estimand, analysis population, primary model, and multiplicity hierarchy match the exact wording of the concurrence question posed to FDA.</li>
+<li><strong>Focused sensitivity analyses and explicit guidance deviations:</strong> Justify key sensitivity analyses targeted to core assumptions (such as missing-data departures) and identify any departure from FDA or ICH guidance [6, 7] with a technical rationale.</li>
+<li><strong>One clear recommendation per question:</strong> Alternative options may be summarized briefly, but each question should state a single sponsor-recommended position backed by concise context and grouped cleanly by discipline.</li>
+</ul>
+
+<div class="question-compare" role="region" aria-label="Comparison of weak versus decision-ready statistical regulatory questions">
+<div class="question-card is-weak">
+<h4>Weak (Unfocused) Question</h4>
+<p><em>"Does FDA agree with our proposed Phase 3 statistical analysis plan and handling of missing data?"</em></p>
+<p><strong>Why it fails:</strong> Forces the reviewer to hunt through appendices, leaves the estimand and estimator ambiguous, and invites a generic response ("Submit the full SAP for review") that yields no actionable alignment.</p>
+</div>
+<div class="question-card is-strong">
+<h4>Decision-Ready Question</h4>
+<p><em>"For the primary endpoint of change from baseline in Score X at Week 24, the sponsor proposes a treatment-policy estimand for rescue medication, analyzed via ANCOVA adjusted for baseline score and region, with reference-based multiple imputation (jump-to-reference) for missing Week 24 values (Section 4.2). Does FDA concur with this estimand and primary estimator?"</em></p>
+<p><strong>Why it works:</strong> States the endpoint, intercurrent-event strategy, estimator, missing-data method, section reference, and exact binary ask in two sentences.</p>
+</div>
+</div>
+
+<p>A practical litmus test applies to every statistical section: an FDA statistical reviewer should be able to evaluate the methodological position—and answer each question—without opening underlying study reports.</p>
+</section>
+
+<section id="executing-regulatory-meetings">
+<h2><span class="header-section-number">6</span> Executing Regulatory Meetings: Before, During, and After</h2>
+<p>Once the briefing package is submitted, disciplined execution carries the statistical position through FDA preliminary responses, live discussion, and final documentation.</p>
+
+<section id="before">
+<h3><span class="header-section-number">6.1</span> Before (post-submission triage and rehearsal)</h3>
+<ul>
+<li><strong>Execute the 3-day preliminary-response triage:</strong> Immediately upon receiving FDA’s preliminary responses (at least 5 calendar days before Type B(EOP), C, D, and INTERACT meetings; at least 2 days before Type A and B) [1], dissect each comment into its statistical implications—distinguishing full agreement, minor wording clarifications, and substantive design disagreements. Within <strong>3 calendar days</strong> (for B(EOP)/C/D/INTERACT), confirm whether the meeting should proceed and send a narrowed revised agenda covering only unresolved items.</li>
+<li><strong>Prepare fallback positions:</strong> Where FDA expresses reservations (for example, on an interim futility rule or missing-data assumption), align internally on a pre-vetted fallback option backed by quick sensitivity calculations rather than improvising live.</li>
+<li><strong>Rehearse and assign speakers:</strong> Verify that every backup slide or summary figure reproduces from retained code and matches either the SAP or a labeled exploratory analysis. Assign one primary speaker per statistical topic so messaging remains unified.</li>
 </ul>
 </section>
-<section class="level3" data-number="3.2" id="phase-2-proof-of-concept-and-dose-selection">
-<h3 class="anchored" data-anchor-id="phase-2-proof-of-concept-and-dose-selection" data-number="3.2"><span class="header-section-number">3.2</span> Phase 2 / proof of concept and dose selection</h3>
+
+<section id="during">
+<h3><span class="header-section-number">6.2</span> During</h3>
 <ul>
-<li><strong>Objectives.</strong> Demonstrate efficacy, select the dose, and fix the confirmatory design.</li>
-<li><strong>Interaction.</strong> The EOP2 (pre-Phase 3) meeting (Type B(EOP)) is a central statistical decision point; SPA applies to eligible protocols across therapeutic areas and should be sought before clinical trial initiation; Type D suits narrow follow-up questions.</li>
-<li><strong>Expected content.</strong> Per FDA guidance, an EOP2 package should include: results of dose–response studies; summary efficacy and safety data from the Phase 2 trial(s); a description of planned Phase 3 trials, including population, critical eligibility criteria, design (with the basis for any non-inferiority margin), dose selection, and primary and secondary endpoints; major safety concerns and the monitoring plan; and major analyses, including planned interim analyses and adaptive features.</li>
-<li><strong>Decisions.</strong> Primary endpoint and estimand (including intercurrent event handling), dose, control arm and margin, sample size, multiplicity, and stopping rules.</li>
-<li><strong>Risks.</strong> An EOP2 request that does not provide summary efficacy and safety data in the briefing document is likely to be denied. Presenting data without a recommendation, or endpoints and analyses that later conflict with the SAP, erodes the credibility of everything submitted afterward.</li>
+<li><strong>Lead with the unresolved agenda:</strong> The briefing package already carries the background; slide decks are discouraged and, if used, should remain brief and strictly tied to unresolved questions [1].</li>
+<li><strong>Separate facts, assumptions, and proposals:</strong> Frame responses within the agreed estimand and primary analysis framework rather than offering ad hoc adjustments on the spot.</li>
+<li><strong>Respect governance boundaries:</strong> Do not commit the program to unvetted design or sample-size modifications beyond pre-agreed internal authority. When FDA pushes back, capture the agency’s exact position, technical reservations, and conditions verbatim.</li>
+<li><strong>Confirm the closing summary:</strong> Participate actively in the brief closing recap of agreements, clarifications, and follow-up action items, which the sponsor is typically asked to present.</li>
 </ul>
 </section>
-<section class="level3" data-number="3.3" id="phase-3-confirmatory-development">
-<h3 class="anchored" data-anchor-id="phase-3-confirmatory-development" data-number="3.3"><span class="header-section-number">3.3</span> Phase 3 / confirmatory development</h3>
+
+<section id="after">
+<h3><span class="header-section-number">6.3</span> After</h3>
 <ul>
-<li><strong>Objectives.</strong> Confirm efficacy and safety in the intended population; assemble the marketing application.</li>
-<li><strong>Interactions.</strong> Type C meetings for protocol amendments and extensions of use; SPA for eligible trials before initiation; Type D for narrow questions (for example, clarification of statistical comments from a prior meeting); AC planning where a committee is likely to be convened.</li>
-<li><strong>Statistical work.</strong> For blinded trials, finalize the SAP before unblinding, consistent with EOP2 agreements; prespecify interim analyses before the corresponding data are examined; interim monitoring proceeds per the agreed plan; the statistical impact of any protocol amendment is assessed before it is submitted and flagged to the agency.</li>
-<li><strong>Risks.</strong> Unflagged changes to endpoints, estimand handling, or multiplicity — the guidance recommends stating whether endpoints were altered or analyses changed during the trial. Exploratory subgroup analyses may support interpretation but should not be presented as independently establishing confirmatory efficacy.</li>
-</ul>
-</section>
-<section class="level3" data-number="3.4" id="pre-ndabla-and-submission">
-<h3 class="anchored" data-anchor-id="pre-ndabla-and-submission" data-number="3.4"><span class="header-section-number">3.4</span> Pre-NDA/BLA and submission</h3>
-<ul>
-<li><strong>Objectives.</strong> Confirm that the application reflects prior agreements, explains deviations, and supports the proposed claims and labeling.</li>
-<li><strong>Interactions.</strong> The pre-NDA/pre-BLA meeting (Type B; FDA may grant a WRO). For new molecular entity (NME) NDAs and original BLAs under the PDUFA enhanced-review program, the pre-NDA/BLA meeting also serves to summarize agreements on the content of the complete application. Where an AC is convened, the AC briefing package is public and must reflect the SAP.</li>
-<li><strong>Statistical work.</strong> Execute final primary and sensitivity analyses after the planned data cut-off and database lock, using the SAP finalized before unblinding; effect sizes and confidence intervals for the label; consistency of the CTD Module 2 summary, which presents the application’s quality, nonclinical, and clinical overviews and summaries.</li>
-<li><strong>Risks.</strong> Late analysis changes; label claims not supported by the prespecified analysis; an AC briefing that presents data differently from the SAP.</li>
-</ul>
-</section>
-<section class="level3" data-number="3.5" id="post-submission-briefly">
-<h3 class="anchored" data-anchor-id="post-submission-briefly" data-number="3.5"><span class="header-section-number">3.5</span> Post-submission (briefly)</h3>
-<ul>
-<li>A CRL supports a Type A meeting if requested within 3 months of the action; otherwise the meeting is Type B.</li>
-<li>Distinguish <strong>postmarketing requirements (PMRs)</strong>, which are required under statute or regulation, from <strong>postmarketing commitments (PMCs)</strong>, which are agreed studies not required under those authorities. Required accelerated-approval confirmatory studies are PMRs.</li>
-<li>Plan confirmatory studies early and discuss design, analysis, and timing before approval. FDA may require a trial to be underway before accelerated approval or within a specified period afterward. Its January 2025 guidance on interpreting “underway” is draft; the statutory authority already exists.</li>
-<li>Safety updates and label amendments require a re-check of statistical consistency against the approved label.</li>
+<li><strong>Reconcile official minutes promptly:</strong> Compare FDA’s final minutes (issued within 30 calendar days) against internal meeting notes within days of receipt. Where a material discrepancy exists, contact the FDA regulatory project manager first and follow with a concise written summary of specific disagreements [1].</li>
+<li><strong>Use the 20-day clarification window:</strong> If any statistical comment in the minutes or WRO is ambiguous, submit a targeted Request for Clarification within 20 calendar days rather than leaving interpretation unresolved until SAP lock.</li>
+<li><strong>Propagate and document decisions:</strong> Translate every agreement and modification into the protocol, SAP, and internal decision memos—explicitly recording both what changed and what deliberately remained unchanged—and brief the cross-functional team.</li>
 </ul>
 </section>
 </section>
-<section class="level2" data-number="4" id="statistical-topics-that-commonly-require-regulatory-alignment">
-<h2 data-number="4"><span class="header-section-number">4</span> Statistical Topics That Commonly Require Regulatory Alignment</h2>
-<p>Across these stages, the following topics commonly require explicit regulatory alignment. They should guide the statistical questions and recommendations in the briefing package.</p>
-<div aria-label="4 Statistical Topics That Commonly Require Regulatory Alignment table" class="article-table" role="region" tabindex="0"><table class="caption-top table">
+
+<section id="managing-regulatory-agreements-and-commitments">
+<h2><span class="header-section-number">7</span> Managing Regulatory Agreements and Commitments</h2>
+<p><strong>The official record governs.</strong> FDA’s final minutes, a WRO, or an SPA letter—not internal meeting notes or unfinalized preliminary responses (unless a meeting is canceled and preliminary responses stand as the final record)—constitute the official regulatory record [1, 3]. Verbal alignments reached during discussion must be verified in the final minutes.</p>
+
+<div class="interactive-widget">
+<h4>Figure 3. Bidirectional Regulatory Traceability Loop</h4>
+<p class="widget-note">Every regulatory agreement flows from official records into trial documents and labeling, with closed-loop feedback for ambiguities (20-day clarification) and unresolved nonagreements.</p>
+<svg viewBox="0 0 760 198" role="img" aria-label="Bidirectional regulatory traceability loop from briefing package through minutes, commitment log, protocol, SAP, CSR, and label">
+<rect x="0" y="0" width="760" height="198" fill="#ffffff"/>
+<defs>
+<marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M 0 1 L 10 5 L 0 9 z" fill="#202126"/>
+</marker>
+<marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M 0 1 L 10 5 L 0 9 z" fill="#cc2446"/>
+</marker>
+</defs>
+
+<!-- Top row: Package -> Prelim -> Official Record -> Commitment Log -->
+<rect x="18" y="24" width="142" height="48" rx="4" fill="#fafafa" stroke="#e2e2e6"/>
+<text x="89" y="45" text-anchor="middle" fill="#202126" font-size="11" font-weight="700">Briefing Package</text>
+<text x="89" y="61" text-anchor="middle" fill="#65666f" font-size="9.5">Quantified ask &amp; rationale</text>
+
+<line x1="160" y1="48" x2="196" y2="48" stroke="#202126" stroke-width="1.5" marker-end="url(#arr-dark)"/>
+
+<rect x="200" y="24" width="148" height="48" rx="4" fill="#fafafa" stroke="#e2e2e6"/>
+<text x="274" y="45" text-anchor="middle" fill="#202126" font-size="11" font-weight="700">Prelim. Responses</text>
+<text x="274" y="61" text-anchor="middle" fill="#65666f" font-size="9.5">3-day triage &amp; agenda</text>
+
+<line x1="348" y1="48" x2="384" y2="48" stroke="#202126" stroke-width="1.5" marker-end="url(#arr-dark)"/>
+
+<rect x="388" y="24" width="154" height="48" rx="4" fill="#cc244610" stroke="#cc2446" stroke-width="1.4"/>
+<text x="465" y="45" text-anchor="middle" fill="#cc2446" font-size="11" font-weight="700">Official Record</text>
+<text x="465" y="61" text-anchor="middle" fill="#65666f" font-size="9.5">Minutes / WRO / SPA</text>
+
+<line x1="542" y1="48" x2="578" y2="48" stroke="#cc2446" stroke-width="1.5" marker-end="url(#arr-red)"/>
+
+<rect x="582" y="24" width="160" height="48" rx="4" fill="#202126"/>
+<text x="662" y="45" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">Agreement Log</text>
+<text x="662" y="61" text-anchor="middle" fill="#e2e2e6" font-size="9.5">Single source of truth</text>
+
+<!-- Feedback arrow: Official Record -> 20-day clarification -->
+<path d="M 465 24 C 465 6, 274 6, 274 20" fill="none" stroke="#cc2446" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#arr-red)"/>
+<text x="370" y="13" text-anchor="middle" fill="#cc2446" font-size="9.5">20-day Request for Clarification (if ambiguous)</text>
+
+<!-- Down arrow from Agreement Log to Bottom row -->
+<line x1="662" y1="72" x2="662" y2="112" stroke="#202126" stroke-width="1.5" marker-end="url(#arr-dark)"/>
+
+<!-- Bottom row (bidirectional traceability): Protocol <-> SAP Audit <-> CSR/CTD <-> Label -->
+<rect x="582" y="116" width="160" height="48" rx="4" fill="#fafafa" stroke="#202126" stroke-width="1.2"/>
+<text x="662" y="137" text-anchor="middle" fill="#202126" font-size="11" font-weight="700">Protocol</text>
+<text x="662" y="153" text-anchor="middle" fill="#65666f" font-size="9.5">Design, endpoints, alpha</text>
+
+<line x1="578" y1="140" x2="546" y2="140" stroke="#202126" stroke-width="1.5" marker-start="url(#arr-dark)" marker-end="url(#arr-dark)"/>
+
+<rect x="388" y="116" width="154" height="48" rx="4" fill="#cc24460a" stroke="#cc2446" stroke-width="1.3"/>
+<text x="465" y="137" text-anchor="middle" fill="#cc2446" font-size="11" font-weight="700">SAP (Pre-Unblinding)</text>
+<text x="465" y="153" text-anchor="middle" fill="#65666f" font-size="9.5">Mandatory audit vs. log</text>
+
+<line x1="384" y1="140" x2="352" y2="140" stroke="#202126" stroke-width="1.5" marker-start="url(#arr-dark)" marker-end="url(#arr-dark)"/>
+
+<rect x="200" y="116" width="148" height="48" rx="4" fill="#fafafa" stroke="#202126" stroke-width="1.2"/>
+<text x="274" y="137" text-anchor="middle" fill="#202126" font-size="11" font-weight="700">CSR &amp; CTD Mod. 2</text>
+<text x="274" y="153" text-anchor="middle" fill="#65666f" font-size="9.5">ADaM, ADRG, summaries</text>
+
+<line x1="196" y1="140" x2="164" y2="140" stroke="#202126" stroke-width="1.5" marker-start="url(#arr-dark)" marker-end="url(#arr-dark)"/>
+
+<rect x="18" y="116" width="142" height="48" rx="4" fill="#fafafa" stroke="#202126" stroke-width="1.2"/>
+<text x="89" y="137" text-anchor="middle" fill="#202126" font-size="11" font-weight="700">Proposed Label</text>
+<text x="89" y="153" text-anchor="middle" fill="#65666f" font-size="9.5">Claims traced to evidence</text>
+
+<!-- Nonagreement escalation loop -->
+<path d="M 662 164 C 662 190, 89 190, 89 76" fill="none" stroke="#65666f" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#arr-dark)"/>
+<text x="376" y="186" text-anchor="middle" fill="#65666f" font-size="9.5">Nonagreements &amp; open risks escalate into next Type C / Type D / Pre-NDA briefing package</text>
+</svg>
+</div>
+
+<p>Maintain a <strong>single agreement and commitment log</strong> per program, treating nonagreements as active risks rather than letting them sit buried in meeting transcripts. Before the SAP is locked, conduct and document a formal audit confirming that every agreed item is implemented verbatim in both the protocol and SAP. The excerpt below illustrates how a live program log captures both an agreement and an unresolved risk:</p>
+
+<div aria-label="Populated example regulatory agreement and commitment log" class="article-table" role="region" tabindex="0">
+<table>
 <colgroup>
-<col style="width: 50%"/>
-<col style="width: 50%"/>
+<col style="width: 14%"/>
+<col style="width: 18%"/>
+<col style="width: 24%"/>
+<col style="width: 16%"/>
+<col style="width: 14%"/>
+<col style="width: 14%"/>
 </colgroup>
 <thead>
-<tr class="header">
-<th scope="col">Topic</th>
-<th scope="col">Why alignment matters</th>
+<tr>
+<th scope="col">Meeting &amp; date</th>
+<th scope="col">Topic &amp; ask</th>
+<th scope="col">FDA official position</th>
+<th scope="col">Status &amp; action</th>
+<th scope="col">Owner &amp; due</th>
+<th scope="col">Document trace &amp; audit</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
-<td>Estimand and intercurrent event handling</td>
-<td>Defines the treatment effect being claimed; changes ripple through the protocol, SAP, and label.</td>
+<tr>
+<td>EOP2 Minutes (2026-04-10)</td>
+<td>Q3: Fixed-sequence multiplicity hierarchy (Primary → Key Sec. 1 → Key Sec. 2) at two-sided α = 0.05.</td>
+<td>Concurred with fixed-sequence gatekeeping; requested explicit confirmation that Key Sec. 2 is tested only if Key Sec. 1 meets α = 0.05.</td>
+<td><strong>Agreed.</strong> Added explicit gatekeeping wording to protocol and SAP.</td>
+<td>Lead Biostatistician (2026-05-01)</td>
+<td>Protocol §9.4; SAP §6.2. Verified in pre-unblinding SAP audit.</td>
 </tr>
-<tr class="even">
-<td>Primary endpoint and measurement</td>
-<td>Must be meaningful in the approval context and measurable in practice; late changes are rarely accepted.</td>
-</tr>
-<tr class="odd">
-<td>Dose selection and dose–response</td>
-<td>Anchors the confirmatory design and the dosing in the label.</td>
-</tr>
-<tr class="even">
-<td>Non-inferiority margin and control arm</td>
-<td>A central review question; the basis must be prespecified and defensible.</td>
-</tr>
-<tr class="odd">
-<td>Multiplicity and endpoint hierarchy</td>
-<td>Protects the primary claim; after-the-fact adjustments undermine credibility.</td>
-</tr>
-<tr class="even">
-<td>Interim analysis and stopping rules</td>
-<td>Operating characteristics, governance, and reporting must be agreed up front.</td>
-</tr>
-<tr class="odd">
-<td>Adaptive designs</td>
-<td>Rules, governance, and data management require early, explicit agreement.</td>
-</tr>
-<tr class="even">
-<td>Sample size and power</td>
-<td>Balances feasibility with regulatory adequacy; the basis should be documented.</td>
-</tr>
-<tr class="odd">
-<td>Subgroup analyses</td>
-<td>Prespecification alone is insufficient for a confirmatory claim; design, power, and multiplicity control also matter. Exploratory analyses may provide supportive evidence.</td>
-</tr>
-<tr class="even">
-<td>Surrogate endpoints</td>
-<td>If a novel surrogate would be the primary basis for approval, early consultation (Type C) is expected.</td>
-</tr>
-<tr class="odd">
-<td>Real-world data / external controls</td>
-<td>Comparability and bias arguments must be made before the design is fixed.</td>
+<tr>
+<td>EOP2 Minutes (2026-04-10)</td>
+<td>Q6: Standalone confirmatory labeling claim in Biomarker-High subgroup (~35% prevalence).</td>
+<td><strong>Nonagreement.</strong> FDA noted subgroup is underpowered for standalone α control unless elevated into the primary hierarchy or studied separately.</td>
+<td><strong>Active risk.</strong> Evaluate graphical alpha-splitting vs. exploratory positioning; request Type D follow-up.</td>
+<td>Biostat &amp; Clinical Leads (2026-06-15)</td>
+<td>Decision memo #14; pending Type D briefing package &amp; Protocol v2.</td>
 </tr>
 </tbody>
-</table></div>
+</table>
+</div>
 </section>
-<section class="level2" data-number="5" id="preparing-an-effective-regulatory-briefing-package">
-<h2 data-number="5"><span class="header-section-number">5</span> Preparing an Effective Regulatory Briefing Package</h2>
-<p>Per the FDA guidance, the package should be summary-level, sequentially paginated, with a table of contents and cross-references, organized according to the proposed agenda. Protocols, full study reports, and detailed data are generally not appropriate — the material should describe results with quantification and conclusions.</p>
-<p>Checklist for statistical content:</p>
-<ul>
-<li>Consistent, version-controlled data sources and documented analysis methods; every table and figure reproducible from the retained data and code, with deviations from the SAP explained.</li>
-<li>Analysis population and endpoints stated; endpoint or analysis changes during the trial flagged explicitly.</li>
-<li>Quantify: estimates with confidence intervals, not p-values alone or the word “significant.”</li>
-<li>Dose–response and exposure–response summaries supporting dose selection.</li>
-<li>The planned confirmatory analysis — endpoint, population, method, multiplicity — matching exactly what you ask FDA to agree to.</li>
-<li>Sensitivity analyses identified and justified, not catalogued exhaustively.</li>
-<li>A clear recommendation with rationale for each statistical ask.</li>
-<li>Any deviation from FDA or International Council for Harmonisation (ICH) guidance identified and explained.</li>
-<li>Questions grouped by discipline, 10 or fewer in total, each with brief context.</li>
-</ul>
-<p>The test: an FDA reviewer should be able to understand the statistical position — and the ask — without needing the underlying study reports.</p>
-</section>
-<section class="level2" data-number="6" id="before-during-and-after-regulatory-meetings">
-<h2 data-number="6"><span class="header-section-number">6</span> Before, During, and After Regulatory Meetings</h2>
-<p>The following steps carry the statistical position from preparation through discussion and follow-up.</p>
-<section class="level3" data-number="6.1" id="before">
-<h3 class="anchored" data-anchor-id="before" data-number="6.1"><span class="header-section-number">6.1</span> Before</h3>
-<ul>
-<li>Translate each regulatory question into its statistical implication in writing — the endpoint, estimand, analysis, and data it implicates — before drafting the answer.</li>
-<li>Own the statistical sections of the package: summary-level, quantified, with trial endpoints stated and any changes to endpoints or analyses during the trial explicitly flagged.</li>
-<li>Agree internally on <strong>one recommended position</strong> per question. Options may be presented, but with a clear recommendation and rationale.</li>
-<li>State the ask explicitly: what exactly are you asking FDA to agree to?</li>
-<li>Rehearse with cross-functional colleagues; verify that every figure reproduces from the retained data and code and that its method is consistent with the SAP or identified as additional analysis; assign in advance who answers what.</li>
-</ul>
-</section>
-<section class="level3" data-number="6.2" id="during">
-<h3 class="anchored" data-anchor-id="during" data-number="6.2"><span class="header-section-number">6.2</span> During</h3>
-<ul>
-<li>The package carries the content; presentations are discouraged and, if used, should be brief. Lead with the recommendation.</li>
-<li>Distinguish facts (data), assumptions, and proposals. Answer design questions within the agreed framework — estimand, primary analysis — rather than ad hoc.</li>
-<li>Do not commit on behalf of the program beyond your authority. Where FDA pushes back, record the position, reservations, and conditions verbatim.</li>
-<li>Contribute to the closing summary of agreements, clarifications, and action items — the requester is typically asked to present it.</li>
-</ul>
-</section>
-<section class="level3" data-number="6.3" id="after">
-<h3 class="anchored" data-anchor-id="after" data-number="6.3"><span class="header-section-number">6.3</span> After</h3>
-<ul>
-<li>Reconcile the FDA minutes against the internal record within days. If there is a material difference in understanding, escalate: first the FDA project manager, then a written description of the specific disagreements.</li>
-<li>Log every agreement, commitment, nonagreement, and open issue, with an owner and a due date.</li>
-<li>Propagate changes into the protocol, SAP, and decision memos — and document what deliberately did <strong>not</strong> change.</li>
-<li>If the minutes are ambiguous, use the 20-day clarification window; do not wait until the SAP is locked.</li>
-<li>Brief the cross-functional team and close follow-up actions before the next milestone.</li>
-</ul>
-</section>
-</section>
-<section class="level2" data-number="7" id="managing-regulatory-agreements-and-commitments">
-<h2 data-number="7"><span class="header-section-number">7</span> Managing Regulatory Agreements and Commitments</h2>
-<ul>
-<li><strong>The official record is the minutes</strong> (or the WRO, or an SPA letter). Ensure verbal agreements are captured in the official record; preliminary responses are not final unless both sides agree otherwise.</li>
-<li>Maintain a <strong>single agreement/commitment log</strong> per program:</li>
-</ul>
-<div aria-label="7 Managing Regulatory Agreements and Commitments table" class="article-table" role="region" tabindex="0"><table class="caption-top table">
-<thead>
-<tr class="header">
-<th scope="col">Field</th>
-<th scope="col">Purpose</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Date and meeting (or SPA/WRO)</td>
-<td>Provenance</td>
-</tr>
-<tr class="even">
-<td>Question and context</td>
-<td>What was asked</td>
-</tr>
-<tr class="odd">
-<td>FDA response and agreement</td>
-<td>The official position</td>
-</tr>
-<tr class="even">
-<td>Commitments and action items</td>
-<td>What each party must do</td>
-</tr>
-<tr class="odd">
-<td>Owner and due date</td>
-<td>Accountability</td>
-</tr>
-<tr class="even">
-<td>Document impact (protocol, SAP, label)</td>
-<td>Traceability</td>
-</tr>
-<tr class="odd">
-<td>Verification method</td>
-<td>Proof the item is implemented</td>
-</tr>
-</tbody>
-</table></div>
-<ul>
-<li>Treat <strong>nonagreement items as risks</strong>: mitigate them, or raise them again at the next interaction. Do not let them sit in a meeting transcript.</li>
-<li><strong>Before the SAP is locked</strong>, audit that every agreed element appears in the SAP and protocol, and document the check.</li>
-<li>Maintain <strong>traceability in both directions</strong> across the meeting record, protocol, SAP, briefing packages, and label. If an element cannot be traced, assume it was lost and restore it.</li>
-</ul>
-</section>
-<section class="level2" data-number="8" id="regulatory-communication-checklist">
-<h2 data-number="8"><span class="header-section-number">8</span> Regulatory Communication Checklist</h2>
-<div aria-label="8 Regulatory Communication Checklist table" class="article-table" role="region" tabindex="0"><table class="caption-top table">
+
+<section id="regulatory-communication-checklist">
+<h2><span class="header-section-number">8</span> Regulatory Communication Quick-Reference Checklist</h2>
+<div aria-label="Chronological regulatory communication quick-reference checklist" class="article-table" role="region" tabindex="0">
+<table class="compact-table">
 <colgroup>
-<col style="width: 50%"/>
-<col style="width: 50%"/>
+<col style="width: 30%"/>
+<col style="width: 70%"/>
 </colgroup>
 <thead>
-<tr class="header">
-<th scope="col">When</th>
-<th scope="col">Do</th>
+<tr>
+<th scope="col">Stage / trigger</th>
+<th scope="col">Core biostatistical action</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
-<td>Program planning</td>
-<td>List the expected interactions (pre-IND, EOP1/EOP2, SPA, pre-NDA/BLA) and the data each will need; start the agreement log.</td>
+<tr>
+<td><strong>Program planning</strong></td>
+<td>Map planned milestones (pre-IND, EOP1/EOP2, SPA, pre-NDA/BLA), required data cut-offs, and global FDA/EMA/PMDA alignment points; initialize the agreement log.</td>
 </tr>
-<tr class="even">
-<td>Before any meeting request</td>
-<td>Confirm the meeting type and format; verify the package due date; 10 or fewer numbered questions, grouped by discipline.</td>
+<tr>
+<td><strong>Meeting request</strong></td>
+<td>Confirm meeting type, WRO rules, and package deadline; cap at ≤10 numbered questions grouped by discipline (3–5 for Type D).</td>
 </tr>
-<tr class="odd">
-<td>Package drafting</td>
-<td>Statistical content from version-controlled data sources and documented methods; endpoint and analysis changes flagged; a recommendation with rationale for each ask.</td>
+<tr>
+<td><strong>Briefing package</strong></td>
+<td>Verify reproducible code/data sources, report estimates with CIs, flag all endpoint/analysis changes, and state one explicit recommendation per question.</td>
 </tr>
-<tr class="even">
-<td>EOP2</td>
-<td>Confirm that dose–response and summary efficacy/safety data will be available in the briefing package by its due date.</td>
+<tr>
+<td><strong>EOP2 milestone</strong></td>
+<td>Confirm dose–response and summary Phase 2 efficacy/safety data are ready by the 50-day advance package deadline (Day 20 for a Day-70 target).</td>
 </tr>
-<tr class="odd">
-<td>During the meeting</td>
-<td>Record positions, reservations, and open issues; participate in the closing summary.</td>
+<tr>
+<td><strong>Preliminary responses</strong></td>
+<td>Triage FDA comments within 3 calendar days (B(EOP)/C/D/INTERACT); cancel if clear or submit a narrowed revised agenda; prepare vetted fallback positions.</td>
 </tr>
-<tr class="even">
-<td>Promptly after receipt of FDA minutes</td>
-<td>Reconcile the minutes; log agreements and commitments; update protocol and SAP; brief the team.</td>
+<tr>
+<td><strong>During the meeting</strong></td>
+<td>Focus strictly on unresolved items, record FDA reservations verbatim, avoid unauthorized commitments, and deliver the closing agreement recap.</td>
 </tr>
-<tr class="odd">
-<td>Within 20 calendar days of receiving minutes or a WRO</td>
-<td>Submit clarifying questions where the record is ambiguous.</td>
+<tr>
+<td><strong>Post-meeting minutes</strong></td>
+<td>Reconcile official minutes promptly; submit any Request for Clarification within 20 calendar days; update the log, protocol, and SAP.</td>
 </tr>
-<tr class="even">
-<td>Before unblinding</td>
-<td>Finalize the SAP; audit consistency with the protocol and applicable agreements; document the check.</td>
+<tr>
+<td><strong>Pre-unblinding lock</strong></td>
+<td>Audit the final SAP against the protocol and every item in the agreement log; document verification prior to database lock and unblinding.</td>
 </tr>
-<tr class="odd">
-<td>After data cut-off and database lock</td>
-<td>Execute the planned final analysis; identify and justify additional analyses in the briefing package.</td>
+<tr>
+<td><strong>Pre-NDA/BLA &amp; active review</strong></td>
+<td>Align on CDISC/ADaM/ADRG conformance pre-submission; maintain modular validated code for rapid 2–5 day IR turnarounds and AC parity.</td>
 </tr>
-<tr class="even">
-<td>After a CRL</td>
-<td>Classify the meeting (Type A within 3 months of the action, otherwise Type B); integrate the statistical response plan early.</td>
+<tr>
+<td><strong>Post-action (CRL / PMR)</strong></td>
+<td>Classify post-CRL meeting (Type A ≤3 months, Type B &gt;3 months); align early on confirmatory PMR designs and accelerated-approval timelines.</td>
 </tr>
 </tbody>
-</table></div>
+</table>
+</div>
 </section>
-<section class="level2" data-number="9" id="key-references">
-<h2 data-number="9"><span class="header-section-number">9</span> Key References</h2>
-<ol type="1">
-<li>FDA. <em>Formal Meetings Between the FDA and Sponsors or Applicants of PDUFA Products.</em> Final guidance, August 2026. <a href="https://www.fda.gov/regulatory-information/search-fda-guidance-documents/formal-meetings-between-fda-and-sponsors-or-applicants-pdufa-products">Guidance page</a>; <a href="https://www.fda.gov/media/172311/download">document</a>.</li>
-<li>FDA. <em>PDUFA Reauthorization Performance Goals and Procedures, FY 2023–2027.</em> <a class="uri" href="https://www.fda.gov/media/151712/download">https://www.fda.gov/media/151712/download</a></li>
-<li>FDA. <em>Special Protocol Assessment.</em> Guidance for Industry, April 2018. <a class="uri" href="https://www.fda.gov/media/97618/download">https://www.fda.gov/media/97618/download</a></li>
-<li>FDA. <em>Best Practices for Communication Between IND Sponsors and FDA During Drug Development.</em> December 2017. <a href="https://www.fda.gov/regulatory-information/search-fda-guidance-documents/best-practices-communication-between-ind-sponsors-and-fda-during-drug-development">Guidance page</a>.</li>
-<li>FDA. <em>Multiple Endpoints in Clinical Trials.</em> Final guidance, October 2022. <a href="https://www.fda.gov/regulatory-information/search-fda-guidance-documents/multiple-endpoints-clinical-trials">Guidance page</a>.</li>
-<li>ICH. <em>E8(R1) General Considerations for Clinical Studies.</em> Step 4, October 2021. <a class="uri" href="https://www.ich.org/page/ich-guideline-e8-r1">https://www.ich.org/page/ich-guideline-e8-r1</a>; FDA version: <a class="uri" href="https://www.fda.gov/media/157560/download">https://www.fda.gov/media/157560/download</a>.</li>
-<li>ICH. <em>E9(R1) Statistical Principles for Clinical Trials: Addendum — Estimands and Sensitivity Analysis in Clinical Trials.</em> Step 4, November 2019. <a class="uri" href="https://database.ich.org/sites/default/files/E9-R1_Step4_Guideline_2019_1203.pdf">https://database.ich.org/sites/default/files/E9-R1_Step4_Guideline_2019_1203.pdf</a>.</li>
-<li>FDA. <em>Clinical Trial Endpoints for the Approval of Cancer Drugs and Biologics.</em> December 2018. <a class="uri" href="https://www.fda.gov/media/71195/download">https://www.fda.gov/media/71195/download</a>.</li>
-<li>FDA. <em>Postmarketing Requirements and Commitments: Introduction.</em> <a href="https://www.fda.gov/drugs/guidance-compliance-regulatory-information/postmarketing-requirements-and-commitments-introduction">FDA definitions</a>.</li>
-<li>FDA. <em>Accelerated Approval and Considerations for Determining Whether a Confirmatory Trial is Underway.</em> Draft guidance, January 2025. <a href="https://www.fda.gov/regulatory-information/search-fda-guidance-documents/accelerated-approval-and-considerations-determining-whether-confirmatory-trial-underway">Guidance page</a>.</li>
-<li>ICH. <em>E9 Statistical Principles for Clinical Trials.</em> September 1998. <a href="https://www.fda.gov/media/71336/download">FDA document</a>.</li>
+
+<section id="key-references">
+<h2><span class="header-section-number">9</span> Key References</h2>
+<ol>
+<li>FDA. <em>Formal Meetings Between the FDA and Sponsors or Applicants of PDUFA Products.</em> Final guidance, August 2026. <a href="https://www.fda.gov/regulatory-information/search-fda-guidance-documents/formal-meetings-between-fda-and-sponsors-or-applicants-pdufa-products">FDA guidance page</a>.</li>
+<li>FDA. <em>PDUFA Reauthorization Performance Goals and Procedures, Fiscal Years 2023 Through 2027.</em> <a href="https://www.fda.gov/media/151712/download">Commitment letter (PDF)</a>.</li>
+<li>FDA. <em>Special Protocol Assessment.</em> Guidance for Industry, April 2018. <a href="https://www.fda.gov/media/97618/download">FDA guidance (PDF)</a>.</li>
+<li>FDA. <em>Best Practices for Communication Between IND Sponsors and FDA During Drug Development.</em> Final guidance, December 2017. <a href="https://www.fda.gov/regulatory-information/search-fda-guidance-documents/best-practices-communication-between-ind-sponsors-and-fda-during-drug-development">FDA guidance page</a>.</li>
+<li>FDA. <em>Multiple Endpoints in Clinical Trials.</em> Final guidance, October 2022. <a href="https://www.fda.gov/regulatory-information/search-fda-guidance-documents/multiple-endpoints-clinical-trials">FDA guidance page</a>.</li>
+<li>ICH. <em>E8(R1) General Considerations for Clinical Studies.</em> ICH Step 4, October 2021 (FDA final guidance, April 2022). <a href="https://www.ich.org/page/ich-guideline-e8-r1">ICH page</a>; <a href="https://www.fda.gov/media/157560/download">FDA PDF</a>.</li>
+<li>ICH. <em>E9(R1) Statistical Principles for Clinical Trials: Addendum — Estimands and Sensitivity Analysis in Clinical Trials.</em> ICH Step 4, November 2019 (FDA final guidance, May 2021). <a href="https://database.ich.org/sites/default/files/E9-R1_Step4_Guideline_2019_1203.pdf">ICH Step 4 guideline (PDF)</a>.</li>
+<li>FDA. <em>Adaptive Designs for Clinical Trials of Drugs and Biologics.</em> Final guidance, November 2019. <a href="https://www.fda.gov/regulatory-information/search-fda-guidance-documents/adaptive-design-clinical-trials-drugs-and-biologics-guidance-industry">FDA guidance page</a>.</li>
+<li>FDA. <em>Non-Inferiority Clinical Trials to Establish Effectiveness.</em> Final guidance, November 2016. <a href="https://www.fda.gov/regulatory-information/search-fda-guidance-documents/non-inferiority-clinical-trials-to-establish-effectiveness">FDA guidance page</a>.</li>
+<li>FDA. <em>Postmarketing Requirements and Commitments: Introduction.</em> <a href="https://www.fda.gov/drugs/guidance-compliance-regulatory-information/postmarketing-requirements-and-commitments-introduction">FDA definitions page</a>.</li>
+<li>ICH. <em>E9 Statistical Principles for Clinical Trials.</em> Final guidance, September 1998. <a href="https://www.fda.gov/media/71336/download">FDA document (PDF)</a>.</li>
+<li>FDA. <em>Accelerated Approval and Considerations for Determining Whether a Confirmatory Trial is Underway.</em> Draft guidance, January 2025. <a href="https://www.fda.gov/regulatory-information/search-fda-guidance-documents/accelerated-approval-and-considerations-determining-whether-confirmatory-trial-underway">FDA guidance page</a>.</li>
 </ol>
 </section>
 </div>
+<script src="../../assets/regulatory-communications-widgets.js"></script>
 ```
