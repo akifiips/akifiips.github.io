@@ -11,10 +11,14 @@
     const target = a.dataset.siteLink;
     const targetPath = new URL(a.href).pathname;
     const isFoundationPost = here.includes('/posts/foundations/');
-    const isBiostatPost = here.includes('/posts/') && !isFoundationPost;
+    const isRegulatoryPost =
+      here.includes('/posts/regulatory/') ||
+      here.includes('/posts/regulatory-communications-practical-guide/');
+    const isBiostatPost = here.includes('/posts/') && !isFoundationPost && !isRegulatoryPost;
     const active =
       targetPath === here ||
       (target === 'foundations.html' && isFoundationPost) ||
+      (target === 'regulatory.html' && isRegulatoryPost) ||
       (target === 'biostatistics.html' && isBiostatPost);
     if (active) a.setAttribute('aria-current', 'page');
   });

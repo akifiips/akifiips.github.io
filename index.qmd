@@ -1,6 +1,6 @@
 ---
 title: "Akif Mustafa — Biostatistician"
-description: "Personal website of Akif Mustafa — biostatistician writing on statistics foundations (with interactive illustrations) and applied biostatistics."
+description: "Personal website of Akif Mustafa — biostatistician writing on statistics foundations, applied biostatistics, and regulatory guidance."
 title-block-style: none
 listing:
   id: featured
@@ -14,7 +14,7 @@ listing:
   <section class="hero">
     <div class="intro">
       <h1>Hi, welcome to my corner of the web.</h1>
-      <p>I’m Akif Mustafa, a biostatistician with a PhD in Biostatistics and Demography. My interests include adaptive designs in clinical trials and Bayesian methods. Here, I share ideas, explanations, and explorations in statistics and biostatistics — often with interactive illustrations and examples in R.</p>
+      <p>I’m Akif Mustafa, a biostatistician with a PhD in Biostatistics and Demography. My interests include adaptive designs in clinical trials and Bayesian methods. Here, I share ideas, explanations, and explorations in statistics, biostatistics, and regulatory science — often with interactive illustrations and examples in R.</p>
       <p>When I’m not working, I’m on my beautiful bike. If I’m not at my desk, chances are I’m lost somewhere in the Western Ghats — chasing winding roads in search of quiet corners and open air.</p>
       <div class="social-links">
         <a href="https://www.linkedin.com/in/akif-mustafa-665b0712a/">LinkedIn</a>
@@ -32,19 +32,27 @@ listing:
     <div class="track-grid">
       <a class="track-card" href="foundations.html">
         <div>
-          <span class="track-kicker">10 Articles · New</span>
+          <span class="track-kicker">10 Articles</span>
           <h3>Statistics Foundations</h3>
-          <p>Core concepts like the Central Limit Theorem, likelihood, and probability distributions explained in plain language with interactive HTML illustrations.</p>
+          <p>Core probability and statistics concepts explained in plain language with interactive HTML illustrations.</p>
         </div>
         <span class="track-link">Explore foundations →</span>
       </a>
       <a class="track-card" href="biostatistics.html">
         <div>
-          <span class="track-kicker">5 Articles</span>
+          <span class="track-kicker">4 Articles</span>
           <h3>Biostatistics</h3>
-          <p>Applied notes on clinical trials, Bayesian methods, survival analysis, dynamic borrowing, basket trials, and regulatory communication.</p>
+          <p>Applied notes on clinical trials, Bayesian methods, adaptive designs, basket trials, and survival analysis.</p>
         </div>
         <span class="track-link">Browse biostatistics →</span>
+      </a>
+      <a class="track-card" href="regulatory.html">
+        <div>
+          <span class="track-kicker">1 Article · New</span>
+          <h3>Regulatory</h3>
+          <p>Practical guides to FDA, EMA, and ICH guidelines, regulatory communications, and clinical methodology white papers.</p>
+        </div>
+        <span class="track-link">Explore regulatory →</span>
       </a>
     </div>
   </section>
@@ -52,7 +60,7 @@ listing:
   <section class="section" aria-labelledby="featured-heading">
     <h2 class="section-heading accent" id="featured-heading">Featured article</h2>
     <div id="featured"></div>
-    <a class="all-posts" href="biostatistics.html">Browse all biostatistics articles →</a>
+    <a class="all-posts" href="blog.html">Browse all articles →</a>
   </section>
 </div>
 ```
