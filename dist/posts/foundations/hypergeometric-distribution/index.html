@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Hypergeometric Distribution — Akif Mustafa</title>
+<meta name="description" content="An introduction to the Hypergeometric distribution: sampling without replacement, derivation of the PMF, finite population correction, convergence to Binomial, capture-recapture estimation, and Fisher's exact test in clinical trials.">
+<link rel="canonical" href="https://akifiips.github.io/posts/foundations/hypergeometric-distribution/index.html">
+<link rel="icon" type="image/svg+xml" href="../../../assets/favicon.svg">
+<link rel="alternate" type="application/rss+xml" title="Akif Mustafa RSS" href="../../../index.xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The Hypergeometric Distribution">
+<meta property="og:description" content="An introduction to the Hypergeometric distribution: sampling without replacement, derivation of the PMF, finite population correction, convergence to Binomial, capture-recapture estimation, and Fisher's exact test in clinical trials.">
+<meta property="og:url" content="https://akifiips.github.io/posts/foundations/hypergeometric-distribution/index.html">
+<meta property="og:image" content="https://akifiips.github.io/assets/profile.jpg">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="The Hypergeometric Distribution">
+<meta name="twitter:description" content="An introduction to the Hypergeometric distribution: sampling without replacement, derivation of the PMF, finite population correction, convergence to Binomial, capture-recapture estimation, and Fisher's exact test in clinical trials.">
+<meta name="twitter:image" content="https://akifiips.github.io/assets/profile.jpg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']] }
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-chtml.min.js" async></script>
+</head>
+<body>
+<a class="skip-link" href="#quarto-document-content">Skip to content</a>
+<header class="site-header">
+  <div class="header-left">
+    <a class="identity" href="../../../index.html" data-site-link="index.html">
+      <span class="site-name">Akif Mustafa</span>
+      <span class="site-role">Biostatistician.</span>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="../../../index.html" data-site-link="index.html">Home</a>
+      <a href="../../../foundations.html" data-site-link="foundations.html">Foundations</a>
+      <a href="../../../biostatistics.html" data-site-link="biostatistics.html">Biostatistics</a>
+      <a href="../../../gallery.html" data-site-link="gallery.html">Gallery</a>
+    </nav>
+  </div>
+  <button class="search-button" type="button" aria-label="Search articles" aria-haspopup="dialog">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 6 6"/></svg>
+    <span class="search-label">Search</span>
+  </button>
+</header>
+
+<div id="quarto-content">
+<main class="content" id="quarto-document-content">
+<header id="title-block-header" class="quarto-title-block default">
+  <div class="quarto-title">
+    <h1 class="title">The Hypergeometric Distribution</h1>
+    <p class="subtitle lead">Sampling without replacement, finite population correction, negative correlation, and Fisher's exact test</p>
+  </div>
+  <div class="quarto-title-meta">
+    <div><div class="quarto-title-meta-contents"><p>Akif Mustafa · Statistics Foundations</p></div></div>
+  </div>
+</header>
+
+<details class="article-toc"><summary>Table of contents</summary>
+<nav id="TOC" role="doc-toc" class="toc-active">
+  <h2 id="toc-title">Table of contents</h2>
+  <ul>
+    <li><a href="#without-replacement"><span class="header-section-number">1</span> Sampling Without Replacement: When Trials Have Memory</a></li>
+    <li><a href="#pmf-mean-variance"><span class="header-section-number">2</span> Derivation of the PMF, Support, Mean, and Variance</a></li>
+    <li><a href="#properties-and-relationships"><span class="header-section-number">3</span> Important Properties and Relationships</a></li>
+    <li><a href="#applications"><span class="header-section-number">4</span> Applications Across Fields</a></li>
+    <li><a href="#clinical-case-study"><span class="header-section-number">5</span> Clinical Trials Case Study: Fisher's Exact Test in a Rare-Disease Trial</a></li>
+    <li><a href="#summary-reference"><span class="header-section-number">6</span> Summary Reference</a></li>
+  </ul>
+</nav>
+</details>
+
+<p>In a <a href="../bernoulli-binomial/index.html">Binomial</a> experiment, every trial has the same success probability $p$ because items are sampled <em>with</em> replacement (or from an effectively infinite population). Real inspections, audits, gene lists, and randomized trials rarely sample with replacement: a sample of size $n$ is drawn <strong>without replacement</strong> from a <strong>finite population</strong> of size $N$. Removing each item permanently changes the composition of what remains. The exact probability model for this setting is the <strong>Hypergeometric distribution</strong>.</p>
+
+<section id="without-replacement" class="level2">
+<h2>1. Sampling Without Replacement: When Trials Have Memory</h2>
+<p>Consider a finite population of $N \ge 1$ distinct items divided into two mutually exclusive groups: <strong>$K$ successes</strong> ($0 \le K \le N$, such as defective vials, responders, or pathway genes) and <strong>$N - K$ failures</strong>. A sample of $n$ items ($0 \le n \le N$) is selected uniformly at random <strong>without replacement</strong>, and $X$ denotes the number of successes in the sample. We write $X \sim \text{Hypergeometric}(N, K, n)$.</p>
+
+<h3>Intuitive Consequence of Finite Sampling</h3>
+<p>When items are drawn without replacement, successive trials are <strong>dependent</strong>. If the first item drawn is a success, fewer successes remain in the population, lowering the probability that the second draw is also a success. Conversely, if the first item is a failure, the concentration of remaining successes increases. This self-correcting negative correlation pulls sample counts closer to their average than they would be under independent Binomial sampling.</p>
+
+<div class="interactive-widget">
+  <h4>Figure 1 · Why Sampling Without Replacement Introduces Dependence</h4>
+  <div class="rel-grid">
+    <figure class="rel-card">
+      <svg viewBox="0 0 265 148" role="img" aria-label="Sampling with replacement keeps probability constant at 4 out of 10">
+        <text x="132" y="16" text-anchor="middle" font-size="10.5" font-weight="700" fill="#202126">With Replacement (Binomial)</text>
+        <rect x="18" y="28" width="90" height="72" rx="6" fill="#fafafa" stroke="#202126" stroke-width="1.1"/>
+        <text x="63" y="42" text-anchor="middle" font-size="9" fill="#65666f">Draw 1 (4/10)</text>
+        <circle cx="38" cy="58" r="6" fill="#cc2446"/><circle cx="55" cy="58" r="6" fill="#cc2446"/><circle cx="72" cy="58" r="6" fill="#cc2446"/><circle cx="89" cy="58" r="6" fill="#cc2446" stroke="#202126" stroke-width="1.5"/>
+        <circle cx="32" cy="78" r="5.5" fill="#d5d6dc" stroke="#65666f" stroke-width="0.8"/><circle cx="46" cy="78" r="5.5" fill="#d5d6dc" stroke="#65666f" stroke-width="0.8"/><circle cx="60" cy="78" r="5.5" fill="#d5d6dc" stroke="#65666f" stroke-width="0.8"/><circle cx="74" cy="78" r="5.5" fill="#d5d6dc" stroke="#65666f" stroke-width="0.8"/><circle cx="88" cy="78" r="5.5" fill="#d5d6dc" stroke="#65666f" stroke-width="0.8"/><circle cx="60" cy="91" r="5.5" fill="#d5d6dc" stroke="#65666f" stroke-width="0.8"/>
+        <line x1="114" y1="64" x2="148" y2="64" stroke="#65666f" stroke-width="1.3"/>
+        <polygon points="150,64 144,60 144,68" fill="#65666f"/>
+        <text x="131" y="56" text-anchor="middle" font-size="8.5" fill="#65666f">return</text>
+        <rect x="156" y="28" width="90" height="72" rx="6" fill="#fafafa" stroke="#202126" stroke-width="1.1"/>
+        <text x="201" y="42" text-anchor="middle" font-size="9" fill="#65666f">Draw 2 (4/10)</text>
+        <circle cx="176" cy="58" r="6" fill="#cc2446"/><circle cx="193" cy="58" r="6" fill="#cc2446"/><circle cx="210" cy="58" r="6" fill="#cc2446"/><circle cx="227" cy="58" r="6" fill="#cc2446"/>
+        <circle cx="170" cy="78" r="5.5" fill="#d5d6dc" stroke="#65666f" stroke-width="0.8"/><circle cx="184" cy="78" r="5.5" fill="#d5d6dc" stroke="#65666f" stroke-width="0.8"/><circle cx="198" cy="78" r="5.5" fill="#d5d6dc" stroke="#65666f" stroke-width="0.8"/><circle cx="212" cy="78" r="5.5" fill="#d5d6dc" stroke="#65666f" stroke-width="0.8"/><circle cx="226" cy="78" r="5.5" fill="#d5d6dc" stroke="#65666f" stroke-width="0.8"/><circle cx="198" cy="91" r="5.5" fill="#d5d6dc" stroke="#65666f" stroke-width="0.8"/>
+        <text x="132" y="122" text-anchor="middle" font-size="9.5" fill="#202126">P(2nd = Red | 1st = Red) = 4/10 = 40.0%</text>
+        <text x="132" y="138" text-anchor="middle" font-size="9" fill="#65666f">Independent draws; unchanged urn</text>
+      </svg>
+      <figcaption>Composition stays fixed across draws.</figcaption>
+    </figure>
+    <figure class="rel-card">
+      <svg viewBox="0 0 265 148" role="img" aria-label="Sampling without replacement drops probability from 4 out of 10 to 3 out of 9">
+        <text x="132" y="16" text-anchor="middle" font-size="10.5" font-weight="700" fill="#cc2446">Without Replacement (Hypergeometric)</text>
+        <rect x="18" y="28" width="90" height="72" rx="6" fill="#fafafa" stroke="#202126" stroke-width="1.1"/>
+        <text x="63" y="42" text-anchor="middle" font-size="9" fill="#65666f">Draw 1 (4/10)</text>
+        <circle cx="38" cy="58" r="6" fill="#cc2446"/><circle cx="55" cy="58" r="6" fill="#cc2446"/><circle cx="72" cy="58" r="6" fill="#cc2446"/><circle cx="89" cy="58" r="6" fill="#cc2446" stroke="#202126" stroke-width="1.5"/>
+        <circle cx="32" cy="78" r="5.5" fill="#d5d6dc" stroke="#65666f" stroke-width="0.8"/><circle cx="46" cy="78" r="5.5" fill="#d5d6dc" stroke="#65666f" stroke-width="0.8"/><circle cx="60" cy="78" r="5.5" fill="#d5d6dc" stroke="#65666f" stroke-width="0.8"/><circle cx="74" cy="78" r="5.5" fill="#d5d6dc" stroke="#65666f" stroke-width="0.8"/><circle cx="88" cy="78" r="5.5" fill="#d5d6dc" stroke="#65666f" stroke-width="0.8"/><circle cx="60" cy="91" r="5.5" fill="#d5d6dc" stroke="#65666f" stroke-width="0.8"/>
+        <line x1="114" y1="64" x2="148" y2="64" stroke="#cc2446" stroke-width="1.3"/>
+        <polygon points="150,64 144,60 144,68" fill="#cc2446"/>
+        <text x="131" y="56" text-anchor="middle" font-size="8.5" fill="#cc2446">keep out</text>
+        <rect x="156" y="28" width="90" height="72" rx="6" fill="#fafafa" stroke="#cc2446" stroke-width="1.2"/>
+        <text x="201" y="42" text-anchor="middle" font-size="9" font-weight="700" fill="#cc2446">Draw 2 (3/9)</text>
+        <circle cx="176" cy="58" r="6" fill="#cc2446"/><circle cx="193" cy="58" r="6" fill="#cc2446"/><circle cx="210" cy="58" r="6" fill="#cc2446"/><circle cx="227" cy="58" r="6" fill="none" stroke="#cc2446" stroke-width="1" stroke-dasharray="2 2"/>
+        <circle cx="170" cy="78" r="5.5" fill="#d5d6dc" stroke="#65666f" stroke-width="0.8"/><circle cx="184" cy="78" r="5.5" fill="#d5d6dc" stroke="#65666f" stroke-width="0.8"/><circle cx="198" cy="78" r="5.5" fill="#d5d6dc" stroke="#65666f" stroke-width="0.8"/><circle cx="212" cy="78" r="5.5" fill="#d5d6dc" stroke="#65666f" stroke-width="0.8"/><circle cx="226" cy="78" r="5.5" fill="#d5d6dc" stroke="#65666f" stroke-width="0.8"/><circle cx="198" cy="91" r="5.5" fill="#d5d6dc" stroke="#65666f" stroke-width="0.8"/>
+        <text x="132" y="122" text-anchor="middle" font-size="9.5" font-weight="700" fill="#cc2446">P(2nd = Red | 1st = Red) = 3/9 ≈ 33.3%</text>
+        <text x="132" y="138" text-anchor="middle" font-size="9" fill="#65666f">Negatively correlated; tighter variance</text>
+      </svg>
+      <figcaption>Removing a red item lowers the next red chance.</figcaption>
+    </figure>
+  </div>
+</div>
+
+<h3>Conditions and Counterexamples</h3>
+<p>A random variable follows $\text{Hypergeometric}(N, K, n)$ when four conditions hold:</p>
+<ol>
+  <li><strong>Finite population:</strong> Total population size $N \ge 1$ is fixed and finite.</li>
+  <li><strong>Binary classification:</strong> Every item belongs to one of two categories ($K$ successes and $N - K$ failures, with $0 \le K \le N$).</li>
+  <li><strong>Fixed sample size ($0 \le n \le N$):</strong> Exactly $n$ items are selected.</li>
+  <li><strong>Uniform sampling without replacement:</strong> Every subset of size $n$ is equally likely to be drawn, and no item can be selected twice.</li>
+</ol>
+<p><strong>When these assumptions fail:</strong></p>
+<ul>
+  <li><em>Sampling with replacement:</em> Returning each drawn item restores independence (Binomial distribution).</li>
+  <li><em>Unequal selection weights:</em> If defective items are physically larger and easier to spot during inspection, subsets are no longer equally likely (<em>Noncentral Hypergeometric</em> distribution).</li>
+  <li><em>More than two categories:</em> Classifying sampled units into mild, moderate, and severe requires the <em>Multivariate Hypergeometric</em> distribution.</li>
+</ul>
+</section>
+
+<section id="pmf-mean-variance" class="level2">
+<h2>2. Derivation of the PMF, Support, Mean, and Variance</h2>
+<h3>Derivation of the PMF</h3>
+<p>Because every subset of size $n$ from the $N$ items is equally likely, the classical definition of probability applies directly:</p>
+$$P(X = k) = \frac{\binom{K}{k}\binom{N - K}{n - k}}{\binom{N}{n}}$$
+<ul>
+  <li><strong>$\binom{N}{n}$</strong> is the total number of distinct samples of size $n$ that can be drawn from $N$ items.</li>
+  <li><strong>$\binom{K}{k}$</strong> is the number of ways to choose $k$ successes from the $K$ successes in the population.</li>
+  <li><strong>$\binom{N - K}{n - k}$</strong> is the number of ways to choose the remaining $n - k$ failures from the $N - K$ failures.</li>
+</ul>
+
+<h3>Exact Support</h3>
+<p>Unlike the Binomial distribution (whose support is always $\{0, 1, \dots, n\}$), a finite population constrains both ends of the Hypergeometric support:</p>
+$$\max\big(0,\; n - (N - K)\big) \le k \le \min(n, K)$$
+<p>The upper bound $\min(n, K)$ reflects that a sample cannot contain more successes than the sample size $n$ or the total number of successes $K$ available. The lower bound $\max(0,\; n - (N - K))$ reflects that when the sample size $n$ exceeds the total number of failures $N - K$, at least $n - (N - K)$ successes must be drawn.</p>
+
+<h3>Mean, Variance, and the Finite Population Correction</h3>
+<p>Let $p = \frac{K}{N}$ denote the population proportion of successes. Writing $X = I_1 + I_2 + \dots + I_n$, where $I_j \in \{0, 1\}$ indicates whether the $j$-th drawn item is a success, each draw individually has marginal probability $P(I_j = 1) = p$. By <a href="../expectation/index.html">linearity of expectation</a>—which holds <strong>even when variables are dependent</strong>—the mean is identical to the Binomial mean:</p>
+$$E[X] = n\frac{K}{N} = np$$
+<p>For $N \ge 2$, any two distinct draws $I_i$ and $I_j$ ($i \ne j$) share negative <a href="../joint-distributions/index.html">covariance</a>:</p>
+$$\text{Cov}(I_i, I_j) = P(I_i = 1, I_j = 1) - p^2 = \frac{K}{N}\frac{K - 1}{N - 1} - \left(\frac{K}{N}\right)^2 = -\frac{p(1 - p)}{N - 1}$$
+<p>Summing the $n$ variances and $n(n - 1)$ negative covariance terms reduces the Binomial variance by the <strong>Finite Population Correction (FPC)</strong> factor (for $N \ge 2$; when $N = 1$, $\text{Var}(X) = 0$ identically):</p>
+$$\text{Var}(X) = n\frac{K}{N}\left(1 - \frac{K}{N}\right)\underbrace{\left(\frac{N - n}{N - 1}\right)}_{\text{FPC}} = np(1 - p)\left(\frac{N - n}{N - 1}\right)$$
+<p>Examining the two boundaries of the FPC (for $n \ge 1$) clarifies its behavior:</p>
+<ul>
+  <li>When $n = 1$ (a single draw), $\text{FPC} = \frac{N - 1}{N - 1} = 1$: no depletion has occurred yet, so the draw is identical to $\text{Bernoulli}(p)$.</li>
+  <li>When $n = N$ (a complete census), $\text{FPC} = \frac{0}{N - 1} = 0$: all $K$ successes are observed with certainty, so sampling variance vanishes completely.</li>
+</ul>
+
+<h3>Worked Examples</h3>
+<ul>
+  <li><strong>Example 1 (Quality Inspection of a Vaccine Lot):</strong> A clinic receives a finite lot of $N = 20$ vaccine vials, of which $K = 4$ have compromised potency ($p = 4/20 = 0.20$). An inspector selects $n = 5$ vials at random without replacement. Let $X \sim \text{Hypergeometric}(20, 4, 5)$ be the number of compromised vials detected.
+    <ul>
+      <li><strong>Total possible samples:</strong> $\binom{20}{5} = 15{,}504$.</li>
+      <li><strong>Missing all compromised vials ($k = 0$):</strong> $$P(X = 0) = \frac{\binom{4}{0}\binom{16}{5}}{\binom{20}{5}} = \frac{1 \times 4{,}368}{15{,}504} \approx 0.2817 \text{ (28.2\%)}$$</li>
+      <li><strong>Finding exactly one compromised vial ($k = 1$):</strong> $$P(X = 1) = \frac{\binom{4}{1}\binom{16}{4}}{\binom{20}{5}} = \frac{4 \times 1{,}820}{15{,}504} = \frac{7{,}280}{15{,}504} \approx 0.4696 \text{ (47.0\%)}$$</li>
+      <li><strong>Detecting a compromised lot ($X \ge 1$):</strong> $P(X \ge 1) = 1 - \frac{4{,}368}{15{,}504} = \frac{11{,}136}{15{,}504} \approx 0.7183$ ($71.8\%$).</li>
+      <li><strong>Mean and Variance vs. Binomial:</strong> Both models share $E[X] = 5(0.20) = 1.0$. However, $\text{FPC} = \frac{20 - 5}{20 - 1} = \frac{15}{19} \approx 0.7895$, so $\text{Var}_{\text{HG}}(X) = 0.80 \times \frac{15}{19} \approx 0.6316$ ($\text{SD} \approx 0.79$), compared to $\text{Var}_{\text{Bin}}(X) = 0.80$ ($\text{SD} \approx 0.89$).</li>
+    </ul>
+  </li>
+  <li><strong>Example 2 (Five-Card Hand from a Standard Deck):</strong> Drawing $n = 5$ cards without replacement from $N = 52$ cards containing $K = 4$ Aces ($p = 4/52 \approx 0.0769$):
+    $$P(X = 2) = \frac{\binom{4}{2}\binom{48}{3}}{\binom{52}{5}} = \frac{6 \times 17{,}296}{2{,}598{,}960} = \frac{103{,}776}{2{,}598{,}960} \approx 0.0399 \text{ (4.0\%)}$$
+    By contrast, treating the draws as independent Binomial($5, 4/52$) yields $P(X = 2) \approx 0.0465$ ($4.7\%$)—overestimating the chance of two Aces because it ignores that drawing the first Ace leaves only $3$ Aces in $51$ cards.
+  </li>
+</ul>
+
+<div class="interactive-widget" id="widget-hg">
+  <h4>Figure 2 · Interactive Hypergeometric PMF &amp; Support Explorer</h4>
+  <p class="widget-note">Adjust population size $N$, population successes $K$, and sample size $n$. Watch how the valid support $[\max(0, n-(N-K)),\; \min(n, K)]$ and Finite Population Correction respond—and how variance collapses to $0$ as $n \to N$.</p>
+  <div class="interactive-controls">
+    <label>Pop N: <input type="range" id="hg-N" min="10" max="60" step="2" value="20"> <strong id="hg-N-val">20</strong></label>
+    <label>Successes K: <input type="range" id="hg-K" min="1" max="19" step="1" value="4"> <strong id="hg-K-val">4</strong></label>
+    <label>Sample n: <input type="range" id="hg-n" min="1" max="20" step="1" value="5"> <strong id="hg-n-val">5</strong></label>
+  </div>
+  <svg id="hg-svg" viewBox="0 0 600 228" role="img" aria-label="Interactive Hypergeometric probability mass function bar chart"></svg>
+  <div class="widget-readout" id="hg-readout" aria-live="polite"></div>
+</div>
+</section>
+
+<section id="properties-and-relationships" class="level2">
+<h2>3. Important Properties and Relationships</h2>
+<ol>
+  <li><strong>Convergence to the Binomial Distribution ($N \to \infty$):</strong> If population size $N$ grows large while $p = K / N$ and sample size $n$ remain fixed, removing $n$ items barely alters the population. Algebraically, $\text{FPC} = \frac{N - n}{N - 1} \to 1$ and $\text{Hypergeometric}(N, K, n) \to \text{Binomial}(n, p)$. As a practical rule of thumb, whenever the sampling fraction is small ($n / N \le 0.05$), the Binomial model approximates the Hypergeometric distribution very closely.</li>
+  <li><strong>Underdispersion Relative to Binomial:</strong> Whenever $n > 1$ and $0 < K < N$, $\text{Var}_{\text{HG}}(X) < \text{Var}_{\text{Bin}}(X)$ because negative correlation between draws reduces variability. Contrast this with the <a href="../geometric-negative-binomial/index.html">Negative Binomial distribution</a>, which is strictly <em>overdispersed</em> relative to Poisson.</li>
+  <li><strong>Symmetry Between $K$ and $n$:</strong> Swapping the number of successes $K$ and the sample size $n$ leaves the distribution completely identical: $$\frac{\binom{K}{k}\binom{N - K}{n - k}}{\binom{N}{n}} = \frac{\binom{n}{k}\binom{N - n}{K - k}}{\binom{N}{K}}$$ Intuitively, choosing $n$ sampled items and counting their overlap with $K$ tagged items is combinatorially identical to choosing $K$ tagged items and counting their overlap with $n$ sampled items. In a $2 \times 2$ contingency table with fixed row and column totals, this symmetry guarantees that conditioning on rows yields the exact same probabilities as conditioning on columns.</li>
+  <li><strong>Capture–Recapture Estimation (Unknown $N$):</strong> When population size $N$ is unknown (wildlife counts or incomplete disease registries), researchers tag $K$ individuals, release them, and later draw an independent sample of size $n$ containing $k$ tagged individuals. Setting observed $k$ equal to the Hypergeometric expectation $E[X] = nK / N$ yields the <strong>Lincoln–Petersen estimator</strong> (for $k > 0$): $$\hat{N} = \frac{K n}{k}$$ <em>Example:</em> If $K = 80$ cases appear in Registry A, and a separate sample of $n = 50$ cases from Registry B includes $k = 10$ overlaps, the estimated total population is $\hat{N} = \frac{80 \times 50}{10} = 400$ cases. <em>(In practice, to avoid division by zero when $k = 0$ and reduce small-sample bias, statisticians often use the <strong>Chapman modification</strong>, $\hat{N}_C = \frac{(K + 1)(n + 1)}{k + 1} - 1$.)</em></li>
+</ol>
+
+<div class="interactive-widget" id="widget-hgbin">
+  <h4>Figure 3 · Hypergeometric vs. Binomial Convergence Explorer</h4>
+  <p class="widget-note">Hold proportion $p = K/N$ and sample size $n$ fixed while increasing population size $N$. Observe the Hypergeometric bars spread outward to match the crimson Binomial markers as the Finite Population Correction approaches $1.00$.</p>
+  <div class="interactive-controls">
+    <label>Pop N: <input type="range" id="hgb-N" min="20" max="400" step="10" value="20"> <strong id="hgb-N-val">20</strong></label>
+    <label>Sample n: <input type="range" id="hgb-n" min="5" max="20" step="1" value="10"> <strong id="hgb-n-val">10</strong></label>
+    <label>Rate p: <input type="range" id="hgb-p" min="0.20" max="0.50" step="0.10" value="0.40"> <strong id="hgb-p-val">0.40</strong></label>
+  </div>
+  <svg id="hgb-svg" viewBox="0 0 600 220" role="img" aria-label="Comparison of Hypergeometric bars and Binomial markers as population size N grows"></svg>
+  <div class="widget-readout" id="hgb-readout" aria-live="polite"></div>
+</div>
+</section>
+
+<section id="applications" class="level2">
+<h2>4. Applications Across Fields</h2>
+<ul>
+  <li><strong>Biostatistics and Clinical Trials:</strong> Exact inference for small $2 \times 2$ contingency tables via <strong>Fisher's Exact Test</strong> when asymptotic chi-square approximations are inaccurate.</li>
+  <li><strong>Bioinformatics and Genomics:</strong> <strong>Gene Set Enrichment / Over-Representation Analysis (ORA)</strong>—testing whether a list of $n$ differentially expressed genes contains significantly more genes from a known biological pathway ($K$ genes) than expected by random sampling without replacement from all $N$ genes in the genome.</li>
+  <li><strong>Quality Control and Acceptance Sampling:</strong> Testing finite production batches (vials, tablets, circuit boards) without sampling the same unit twice.</li>
+  <li><strong>Epidemiology and Ecology:</strong> Estimating unobserved population sizes (disease surveillance completeness, wildlife abundance) via capture–recapture designs.</li>
+  <li><strong>Auditing and Compliance:</strong> Auditing a fixed set of clinical trial case-report forms or financial invoices without replacement to evaluate error rates.</li>
+</ul>
+</section>
+
+<section id="clinical-case-study" class="level2">
+<h2>5. Clinical Trials Case Study: Fisher's Exact Test in a Rare-Disease Trial</h2>
+<h3>Clinical Context</h3>
+<p>A small randomized Phase Ib/II proof-of-concept trial enrolls <strong>$N = 16$ patients</strong> with a rare refractory sarcoma: <strong>$n = 8$</strong> are randomized to an experimental therapy and <strong>$8$</strong> to standard control. At study completion, <strong>$K = 7$ patients</strong> achieve an objective tumor response—<strong>$6$ of $8$ ($75.0\%$)</strong> in the Drug arm versus <strong>$1$ of $8$ ($12.5\%$)</strong> in Control.</p>
+
+<h3>Why the Hypergeometric Model Applies</h3>
+<p>With only $16$ patients total (and expected cell counts below $5$), large-sample normal or Pearson chi-square approximations are unreliable. Under the <strong>null hypothesis</strong> that the experimental drug has zero effect, the $7$ responders would have responded regardless of arm assignment; randomization simply selects $n = 8$ patients without replacement out of $N = 16$ to receive the Drug label. Consequently, conditional on the fixed margins ($N = 16$, $K = 7$, $n = 8$), the number of responders landing in the Drug arm follows:</p>
+$$X \sim \text{Hypergeometric}(N = 16,\; K = 7,\; n = 8)$$
+
+<h3>Exact Tail Calculation (Fisher's Exact Test)</h3>
+<p>There are $\binom{16}{8} = 12{,}870$ equally likely ways to allocate $8$ patients to the Drug arm. The exact probabilities of observing $6$ or $7$ Drug responders by pure randomization chance are:</p>
+$$P(X = 6) = \frac{\binom{7}{6}\binom{9}{2}}{\binom{16}{8}} = \frac{7 \times 36}{12{,}870} = \frac{252}{12{,}870} \approx 0.0196$$
+$$P(X = 7) = \frac{\binom{7}{7}\binom{9}{1}}{\binom{16}{8}} = \frac{1 \times 9}{12{,}870} = \frac{9}{12{,}870} \approx 0.0007$$
+<ul>
+  <li><strong>One-sided $p$-value ($X \ge 6$):</strong> $P(X \ge 6) = \frac{252 + 9}{12{,}870} = \frac{261}{12{,}870} \approx 0.0203$ (<strong>$2.0\%$</strong>).</li>
+  <li><strong>Two-sided Fisher's exact $p$-value:</strong> Summing all outcomes with probability less than or equal to $P(X = 6)$—namely $k \in \{0, 1, 6, 7\}$ (this distribution is symmetric around $3.5$ specifically because the two arms are equal in size, $n = N/2 = 8$, so $P(X = 1) = P(X = 6)$ and $P(X = 0) = P(X = 7)$)—gives: $$p_{\text{two-sided}} = \frac{9 + 252 + 252 + 9}{12{,}870} = \frac{522}{12{,}870} \approx 0.0406 \text{ (4.1\%)}$$</li>
+</ul>
+
+<h3>Biostatistical Takeaway</h3>
+<p>Because $p \approx 0.0406 < 0.05$, the trial yields statistically significant evidence of antitumor activity even with $16$ patients. By relying on the exact Hypergeometric randomization distribution rather than an asymptotic normal curve, <strong>Fisher's Exact Test</strong> preserves strict Type I error control in rare-disease and early-phase trials.</p>
+
+<div class="interactive-widget" id="widget-fisher">
+  <h4>Figure 4 · Interactive Fisher's Exact Test Explorer ($N = 16, K = 7, n = 8$)</h4>
+  <p class="widget-note">Slide the observed number of Drug responders $k$ (holding margins fixed at $8$ per arm and $7$ total responders) to update the $2 \times 2$ table and exact Hypergeometric $p$-values.</p>
+  <div class="interactive-controls">
+    <label>Drug responders k: <input type="range" id="fish-k" min="0" max="7" step="1" value="6"> <strong id="fish-k-val">6</strong></label>
+  </div>
+  <div class="article-table" style="margin: 10px 0 14px;" role="region" aria-label="2 by 2 clinical trial contingency table" tabindex="0">
+    <table class="cond-table" id="fisher-table">
+      <thead>
+        <tr><th>Arm</th><th>Responder</th><th>Non-Responder</th><th>Total</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Drug</strong></td><td id="ft-dr" class="is-hi">6</td><td id="ft-dn">2</td><td><strong>8</strong></td></tr>
+        <tr><td><strong>Control</strong></td><td id="ft-cr">1</td><td id="ft-cn">7</td><td><strong>8</strong></td></tr>
+        <tr><td><strong>Total</strong></td><td><strong>7</strong></td><td><strong>9</strong></td><td><strong>16</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <svg id="fisher-svg" viewBox="0 0 600 220" role="img" aria-label="Exact Hypergeometric randomization distribution for Fisher's exact test"></svg>
+  <div class="widget-readout" id="fisher-readout" aria-live="polite"></div>
+</div>
+</section>
+
+<section id="summary-reference" class="level2">
+<h2>6. Summary Reference</h2>
+<div class="article-table" role="region" aria-label="Hypergeometric vs Binomial summary reference table" tabindex="0">
+  <table class="summary-table">
+    <thead>
+      <tr><th>Property</th><th>Hypergeometric($N, K, n$)</th><th>Binomial($n, p$) <em>(with $p = K/N$)</em></th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Sampling mechanism</td><td>Without replacement from finite population $N$</td><td>With replacement (or infinite population)</td></tr>
+      <tr><td>Trial dependence</td><td>Negatively correlated ($\text{Cov}(I_i, I_j) = -\frac{p(1-p)}{N-1}$, $\text{Corr}(I_i, I_j) = -\frac{1}{N-1}$ for $i \ne j, N \ge 2$)</td><td>Independent</td></tr>
+      <tr><td>Support</td><td>$\max(0,\; n - (N - K)) \le k \le \min(n, K)$</td><td>$0 \le k \le n$</td></tr>
+      <tr><td>PMF</td><td>$\dfrac{\binom{K}{k}\binom{N - K}{n - k}}{\binom{N}{n}}$</td><td>$\binom{n}{k} p^k (1 - p)^{n - k}$</td></tr>
+      <tr><td>Mean ($E[X]$)</td><td>$np = n\frac{K}{N}$</td><td>$np$</td></tr>
+      <tr><td>Variance ($\text{Var}(X)$)</td><td>$np(1 - p)\left(\frac{N - n}{N - 1}\right)$ <em>(for $N \ge 2$; $0$ if $N = 1$)</em></td><td>$np(1 - p)$</td></tr>
+      <tr><td>Dispersion trait</td><td>Underdispersed vs. Binomial; $\text{Var} = 0$ at $n = N$</td><td>Baseline independent-trial variance</td></tr>
+      <tr><td>Limit relationship</td><td>Approaches $\text{Binomial}(n, p)$ as $N \to \infty$ (rule: $n/N \le 0.05$)</td><td>Exact when draws do not deplete population</td></tr>
+    </tbody>
+  </table>
+</div>
+</section>
+
+</main>
+</div>
+
+<footer class="site-footer">
+  <span>© Akif Mustafa</span>
+  <span><a href="https://www.linkedin.com/in/akif-mustafa-665b0712a/">LinkedIn</a> · <a href="https://medium.com/@akif.iips">Medium</a> · <a href="https://www.researchgate.net/profile/Akif-Mustafa">ResearchGate</a></span>
+</footer>
+<dialog class="search-dialog" aria-labelledby="search-title">
+  <div class="search-top">
+    <h2 id="search-title">Search articles</h2>
+    <button class="search-close" type="button" aria-label="Close search">×</button>
+  </div>
+  <label class="visually-hidden" for="article-search">Search articles</label>
+  <input class="search-input" id="article-search" type="search" placeholder="Try RMST, Bayesian, crossover, or FDA…" autocomplete="off">
+  <p class="search-status" role="status">Search articles by topic, method, or keyword.</p>
+  <ul class="search-results"></ul>
+</dialog>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/hypergeom-widgets.js"></script>
+</body>
+</html>
