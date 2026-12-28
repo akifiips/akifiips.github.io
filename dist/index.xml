@@ -4,20 +4,110 @@
     <title>Akif Mustafa</title>
     <link>https://akifiips.github.io</link>
     <description>Statistics foundations and biostatistics writing by Akif Mustafa.</description>
-    <item><title>The Hypergeometric Distribution</title><link>https://akifiips.github.io/posts/foundations/hypergeometric-distribution/index.html</link><guid>https://akifiips.github.io/posts/foundations/hypergeometric-distribution/index.html</guid><description>An introduction to the Hypergeometric distribution: sampling without replacement, derivation of the PMF, finite population correction, convergence to Binomial, capture-recapture estimation, and Fisher's exact test in clinical trials.</description></item>
-    <item><title>Geometric and Negative Binomial Distributions</title><link>https://akifiips.github.io/posts/foundations/geometric-negative-binomial/index.html</link><guid>https://akifiips.github.io/posts/foundations/geometric-negative-binomial/index.html</guid><description>An introduction to the Geometric and Negative Binomial distributions: waiting-time intuition, memorylessness, overdispersion, the Gamma-Poisson mixture, cross-field applications, and a COPD clinical trials case study.</description></item>
-    <item><title>Basket Trials in Clinical Development</title><link>https://akifiips.github.io/posts/basket-trials/index.html</link><guid>https://akifiips.github.io/posts/basket-trials/index.html</guid><description>An introduction to basket design clinical trials: master protocol structures, the trade-off between pooling and stratification, Bayesian information borrowing, operating characteristics, regulatory considerations, and the VE-BASKET case study.</description><pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate></item>
-    <item><title>The Poisson Distribution</title><link>https://akifiips.github.io/posts/foundations/poisson-distribution/index.html</link><guid>https://akifiips.github.io/posts/foundations/poisson-distribution/index.html</guid><description>An introduction to the Poisson distribution: conditions, PMF, equidispersion, the law of rare events, additivity, exposure scaling, overdispersion, cross-field applications, and a clinical trials safety monitoring case study.</description></item>
-    <item><title>Discrete and Continuous Uniform Distributions</title><link>https://akifiips.github.io/posts/foundations/uniform-distribution/index.html</link><guid>https://akifiips.github.io/posts/foundations/uniform-distribution/index.html</guid><description>An introduction to the Discrete and Continuous Uniform distributions: definitions, PMF, PDF, CDF, key properties, Standard Uniform, cross-field applications, and a clinical trial accrual and randomization case study.</description></item>
-    <item><title>Bernoulli and Binomial Distributions</title><link>https://akifiips.github.io/posts/foundations/bernoulli-binomial/index.html</link><guid>https://akifiips.github.io/posts/foundations/bernoulli-binomial/index.html</guid><description>An introduction to the Bernoulli and Binomial distributions: definitions, conditions, PMF, mean and variance, cross-field applications, and a Phase II oncology clinical trial case study.</description></item>
-    <item><title>Law of Large Numbers and the Central Limit Theorem</title><link>https://akifiips.github.io/posts/foundations/lln-and-clt/index.html</link><guid>https://akifiips.github.io/posts/foundations/lln-and-clt/index.html</guid><description>An introduction to the sample mean, standard error, the Law of Large Numbers, and the Central Limit Theorem — with worked examples and interactive simulations.</description></item>
-    <item><title>Joint Distributions, Covariance, and Correlation</title><link>https://akifiips.github.io/posts/foundations/joint-distributions/index.html</link><guid>https://akifiips.github.io/posts/foundations/joint-distributions/index.html</guid><description>An introduction to joint probability distributions, marginal and conditional distributions, independence, covariance, variance of a sum, and Pearson correlation.</description></item>
-    <item><title>Expectation</title><link>https://akifiips.github.io/posts/foundations/expectation/index.html</link><guid>https://akifiips.github.io/posts/foundations/expectation/index.html</guid><description>An introduction to mathematical expectation: definition, intuition, LOTUS, linearity, moments, Chebyshev&apos;s inequality, and Jensen&apos;s inequality.</description></item>
-    <item><title>Random Variables and Probability Distributions</title><link>https://akifiips.github.io/posts/foundations/random-variables/index.html</link><guid>https://akifiips.github.io/posts/foundations/random-variables/index.html</guid><description>A concise, visual introduction to random variables and probability distributions: discrete and continuous random variables, PMF, PDF, CDF, expected value, variance, and standard deviation.</description><pubDate>Fri, 25 Dec 2026 00:00:00 +0000</pubDate></item>
-    <item><title>Introduction to Probability</title><link>https://akifiips.github.io/posts/foundations/probability/index.html</link><guid>https://akifiips.github.io/posts/foundations/probability/index.html</guid><description>A concise, visual introduction to probability: experiments, sample spaces, types of events, probability approaches, axioms, addition and multiplication rules, conditional probability, the law of total probability, and Bayes&apos; theorem.</description><pubDate>Fri, 25 Dec 2026 00:00:00 +0000</pubDate></item>
-    <item><title>Reverse Bayes, Robust Bayes, and Robust Reverse Bayes</title><link>https://akifiips.github.io/posts/reverse-robust-bayes/index.html</link><guid>https://akifiips.github.io/posts/reverse-robust-bayes/index.html</guid><description>Reverse Bayes, robust Bayes, and robust reverse Bayes explained with a worked normal-model example: how to make prior sensitivity visible before a clinical trial decision rests on it.</description><pubDate>Fri, 02 Oct 2026 00:00:00 +0000</pubDate></item>
-    <item><title>Regulatory Communications: A Practical Guide for Biostatisticians</title><link>https://akifiips.github.io/posts/regulatory-communications-practical-guide/index.html</link><guid>https://akifiips.github.io/posts/regulatory-communications-practical-guide/index.html</guid><description>A practical guide to FDA meetings, statistical alignment, briefing packages, active review interactions, and regulatory traceability across the clinical development lifecycle.</description><pubDate>Sat, 19 Sep 2026 00:00:00 +0000</pubDate></item>
-    <item><title>Multi-Crossover Designs in RCTs</title><link>https://akifiips.github.io/posts/multicross-design/index.html</link><guid>https://akifiips.github.io/posts/multicross-design/index.html</guid><description>A practical guide to multi-crossover randomized trials: design, analysis, advantages, and limitations.</description><pubDate>Fri, 11 Sep 2026 00:00:00 +0000</pubDate></item>
-    <item><title>An Introduction to Restricted Mean Survival Time (RMST)</title><link>https://akifiips.github.io/posts/rmst/index.html</link><guid>https://akifiips.github.io/posts/rmst/index.html</guid><description>An introduction to RMST, why it matters when proportional hazards fail, and how to estimate it in R.</description><pubDate>Mon, 01 Jun 2026 00:00:00 +0000</pubDate></item>
+      <item>
+    <title>Enrichment Strategies for Clinical Trials</title>
+    <link>https://akifiips.github.io/posts/regulatory/enrichment-strategies/index.html</link>
+    <guid>https://akifiips.github.io/posts/regulatory/enrichment-strategies/index.html</guid>
+    <description>A concise statistical guide to FDA's 2019 Enrichment Strategies guidance: noise reduction, prognostic and predictive enrichment, sample-size efficiency, trial designs, assay validity, Type I error control, and labeling.</description>
+  </item>
+<item><title>The Hypergeometric Distribution</title><link>https://akifiips.github.io/posts/foundations/hypergeometric-distribution/index.html</link><guid>https://akifiips.github.io/posts/foundations/hypergeometric-distribution/index.html</guid><description>An introduction to the Hypergeometric distribution: sampling without replacement, derivation of the PMF, finite population correction, convergence to Binomial, capture-recapture estimation, and Fisher's exact test in clinical trials.</description></item>
+      <item>
+    <title>Enrichment Strategies for Clinical Trials</title>
+    <link>https://akifiips.github.io/posts/regulatory/enrichment-strategies/index.html</link>
+    <guid>https://akifiips.github.io/posts/regulatory/enrichment-strategies/index.html</guid>
+    <description>A concise statistical guide to FDA's 2019 Enrichment Strategies guidance: noise reduction, prognostic and predictive enrichment, sample-size efficiency, trial designs, assay validity, Type I error control, and labeling.</description>
+  </item>
+<item><title>Geometric and Negative Binomial Distributions</title><link>https://akifiips.github.io/posts/foundations/geometric-negative-binomial/index.html</link><guid>https://akifiips.github.io/posts/foundations/geometric-negative-binomial/index.html</guid><description>An introduction to the Geometric and Negative Binomial distributions: waiting-time intuition, memorylessness, overdispersion, the Gamma-Poisson mixture, cross-field applications, and a COPD clinical trials case study.</description></item>
+      <item>
+    <title>Enrichment Strategies for Clinical Trials</title>
+    <link>https://akifiips.github.io/posts/regulatory/enrichment-strategies/index.html</link>
+    <guid>https://akifiips.github.io/posts/regulatory/enrichment-strategies/index.html</guid>
+    <description>A concise statistical guide to FDA's 2019 Enrichment Strategies guidance: noise reduction, prognostic and predictive enrichment, sample-size efficiency, trial designs, assay validity, Type I error control, and labeling.</description>
+  </item>
+<item><title>Basket Trials in Clinical Development</title><link>https://akifiips.github.io/posts/basket-trials/index.html</link><guid>https://akifiips.github.io/posts/basket-trials/index.html</guid><description>An introduction to basket design clinical trials: master protocol structures, the trade-off between pooling and stratification, Bayesian information borrowing, operating characteristics, regulatory considerations, and the VE-BASKET case study.</description><pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate></item>
+      <item>
+    <title>Enrichment Strategies for Clinical Trials</title>
+    <link>https://akifiips.github.io/posts/regulatory/enrichment-strategies/index.html</link>
+    <guid>https://akifiips.github.io/posts/regulatory/enrichment-strategies/index.html</guid>
+    <description>A concise statistical guide to FDA's 2019 Enrichment Strategies guidance: noise reduction, prognostic and predictive enrichment, sample-size efficiency, trial designs, assay validity, Type I error control, and labeling.</description>
+  </item>
+<item><title>The Poisson Distribution</title><link>https://akifiips.github.io/posts/foundations/poisson-distribution/index.html</link><guid>https://akifiips.github.io/posts/foundations/poisson-distribution/index.html</guid><description>An introduction to the Poisson distribution: conditions, PMF, equidispersion, the law of rare events, additivity, exposure scaling, overdispersion, cross-field applications, and a clinical trials safety monitoring case study.</description></item>
+      <item>
+    <title>Enrichment Strategies for Clinical Trials</title>
+    <link>https://akifiips.github.io/posts/regulatory/enrichment-strategies/index.html</link>
+    <guid>https://akifiips.github.io/posts/regulatory/enrichment-strategies/index.html</guid>
+    <description>A concise statistical guide to FDA's 2019 Enrichment Strategies guidance: noise reduction, prognostic and predictive enrichment, sample-size efficiency, trial designs, assay validity, Type I error control, and labeling.</description>
+  </item>
+<item><title>Discrete and Continuous Uniform Distributions</title><link>https://akifiips.github.io/posts/foundations/uniform-distribution/index.html</link><guid>https://akifiips.github.io/posts/foundations/uniform-distribution/index.html</guid><description>An introduction to the Discrete and Continuous Uniform distributions: definitions, PMF, PDF, CDF, key properties, Standard Uniform, cross-field applications, and a clinical trial accrual and randomization case study.</description></item>
+      <item>
+    <title>Enrichment Strategies for Clinical Trials</title>
+    <link>https://akifiips.github.io/posts/regulatory/enrichment-strategies/index.html</link>
+    <guid>https://akifiips.github.io/posts/regulatory/enrichment-strategies/index.html</guid>
+    <description>A concise statistical guide to FDA's 2019 Enrichment Strategies guidance: noise reduction, prognostic and predictive enrichment, sample-size efficiency, trial designs, assay validity, Type I error control, and labeling.</description>
+  </item>
+<item><title>Bernoulli and Binomial Distributions</title><link>https://akifiips.github.io/posts/foundations/bernoulli-binomial/index.html</link><guid>https://akifiips.github.io/posts/foundations/bernoulli-binomial/index.html</guid><description>An introduction to the Bernoulli and Binomial distributions: definitions, conditions, PMF, mean and variance, cross-field applications, and a Phase II oncology clinical trial case study.</description></item>
+      <item>
+    <title>Enrichment Strategies for Clinical Trials</title>
+    <link>https://akifiips.github.io/posts/regulatory/enrichment-strategies/index.html</link>
+    <guid>https://akifiips.github.io/posts/regulatory/enrichment-strategies/index.html</guid>
+    <description>A concise statistical guide to FDA's 2019 Enrichment Strategies guidance: noise reduction, prognostic and predictive enrichment, sample-size efficiency, trial designs, assay validity, Type I error control, and labeling.</description>
+  </item>
+<item><title>Law of Large Numbers and the Central Limit Theorem</title><link>https://akifiips.github.io/posts/foundations/lln-and-clt/index.html</link><guid>https://akifiips.github.io/posts/foundations/lln-and-clt/index.html</guid><description>An introduction to the sample mean, standard error, the Law of Large Numbers, and the Central Limit Theorem — with worked examples and interactive simulations.</description></item>
+      <item>
+    <title>Enrichment Strategies for Clinical Trials</title>
+    <link>https://akifiips.github.io/posts/regulatory/enrichment-strategies/index.html</link>
+    <guid>https://akifiips.github.io/posts/regulatory/enrichment-strategies/index.html</guid>
+    <description>A concise statistical guide to FDA's 2019 Enrichment Strategies guidance: noise reduction, prognostic and predictive enrichment, sample-size efficiency, trial designs, assay validity, Type I error control, and labeling.</description>
+  </item>
+<item><title>Joint Distributions, Covariance, and Correlation</title><link>https://akifiips.github.io/posts/foundations/joint-distributions/index.html</link><guid>https://akifiips.github.io/posts/foundations/joint-distributions/index.html</guid><description>An introduction to joint probability distributions, marginal and conditional distributions, independence, covariance, variance of a sum, and Pearson correlation.</description></item>
+      <item>
+    <title>Enrichment Strategies for Clinical Trials</title>
+    <link>https://akifiips.github.io/posts/regulatory/enrichment-strategies/index.html</link>
+    <guid>https://akifiips.github.io/posts/regulatory/enrichment-strategies/index.html</guid>
+    <description>A concise statistical guide to FDA's 2019 Enrichment Strategies guidance: noise reduction, prognostic and predictive enrichment, sample-size efficiency, trial designs, assay validity, Type I error control, and labeling.</description>
+  </item>
+<item><title>Expectation</title><link>https://akifiips.github.io/posts/foundations/expectation/index.html</link><guid>https://akifiips.github.io/posts/foundations/expectation/index.html</guid><description>An introduction to mathematical expectation: definition, intuition, LOTUS, linearity, moments, Chebyshev&apos;s inequality, and Jensen&apos;s inequality.</description></item>
+      <item>
+    <title>Enrichment Strategies for Clinical Trials</title>
+    <link>https://akifiips.github.io/posts/regulatory/enrichment-strategies/index.html</link>
+    <guid>https://akifiips.github.io/posts/regulatory/enrichment-strategies/index.html</guid>
+    <description>A concise statistical guide to FDA's 2019 Enrichment Strategies guidance: noise reduction, prognostic and predictive enrichment, sample-size efficiency, trial designs, assay validity, Type I error control, and labeling.</description>
+  </item>
+<item><title>Random Variables and Probability Distributions</title><link>https://akifiips.github.io/posts/foundations/random-variables/index.html</link><guid>https://akifiips.github.io/posts/foundations/random-variables/index.html</guid><description>A concise, visual introduction to random variables and probability distributions: discrete and continuous random variables, PMF, PDF, CDF, expected value, variance, and standard deviation.</description><pubDate>Fri, 25 Dec 2026 00:00:00 +0000</pubDate></item>
+      <item>
+    <title>Enrichment Strategies for Clinical Trials</title>
+    <link>https://akifiips.github.io/posts/regulatory/enrichment-strategies/index.html</link>
+    <guid>https://akifiips.github.io/posts/regulatory/enrichment-strategies/index.html</guid>
+    <description>A concise statistical guide to FDA's 2019 Enrichment Strategies guidance: noise reduction, prognostic and predictive enrichment, sample-size efficiency, trial designs, assay validity, Type I error control, and labeling.</description>
+  </item>
+<item><title>Introduction to Probability</title><link>https://akifiips.github.io/posts/foundations/probability/index.html</link><guid>https://akifiips.github.io/posts/foundations/probability/index.html</guid><description>A concise, visual introduction to probability: experiments, sample spaces, types of events, probability approaches, axioms, addition and multiplication rules, conditional probability, the law of total probability, and Bayes&apos; theorem.</description><pubDate>Fri, 25 Dec 2026 00:00:00 +0000</pubDate></item>
+      <item>
+    <title>Enrichment Strategies for Clinical Trials</title>
+    <link>https://akifiips.github.io/posts/regulatory/enrichment-strategies/index.html</link>
+    <guid>https://akifiips.github.io/posts/regulatory/enrichment-strategies/index.html</guid>
+    <description>A concise statistical guide to FDA's 2019 Enrichment Strategies guidance: noise reduction, prognostic and predictive enrichment, sample-size efficiency, trial designs, assay validity, Type I error control, and labeling.</description>
+  </item>
+<item><title>Reverse Bayes, Robust Bayes, and Robust Reverse Bayes</title><link>https://akifiips.github.io/posts/reverse-robust-bayes/index.html</link><guid>https://akifiips.github.io/posts/reverse-robust-bayes/index.html</guid><description>Reverse Bayes, robust Bayes, and robust reverse Bayes explained with a worked normal-model example: how to make prior sensitivity visible before a clinical trial decision rests on it.</description><pubDate>Fri, 02 Oct 2026 00:00:00 +0000</pubDate></item>
+      <item>
+    <title>Enrichment Strategies for Clinical Trials</title>
+    <link>https://akifiips.github.io/posts/regulatory/enrichment-strategies/index.html</link>
+    <guid>https://akifiips.github.io/posts/regulatory/enrichment-strategies/index.html</guid>
+    <description>A concise statistical guide to FDA's 2019 Enrichment Strategies guidance: noise reduction, prognostic and predictive enrichment, sample-size efficiency, trial designs, assay validity, Type I error control, and labeling.</description>
+  </item>
+<item><title>Regulatory Communications: A Practical Guide for Biostatisticians</title><link>https://akifiips.github.io/posts/regulatory-communications-practical-guide/index.html</link><guid>https://akifiips.github.io/posts/regulatory-communications-practical-guide/index.html</guid><description>A practical guide to FDA meetings, statistical alignment, briefing packages, active review interactions, and regulatory traceability across the clinical development lifecycle.</description><pubDate>Sat, 19 Sep 2026 00:00:00 +0000</pubDate></item>
+      <item>
+    <title>Enrichment Strategies for Clinical Trials</title>
+    <link>https://akifiips.github.io/posts/regulatory/enrichment-strategies/index.html</link>
+    <guid>https://akifiips.github.io/posts/regulatory/enrichment-strategies/index.html</guid>
+    <description>A concise statistical guide to FDA's 2019 Enrichment Strategies guidance: noise reduction, prognostic and predictive enrichment, sample-size efficiency, trial designs, assay validity, Type I error control, and labeling.</description>
+  </item>
+<item><title>Multi-Crossover Designs in RCTs</title><link>https://akifiips.github.io/posts/multicross-design/index.html</link><guid>https://akifiips.github.io/posts/multicross-design/index.html</guid><description>A practical guide to multi-crossover randomized trials: design, analysis, advantages, and limitations.</description><pubDate>Fri, 11 Sep 2026 00:00:00 +0000</pubDate></item>
+      <item>
+    <title>Enrichment Strategies for Clinical Trials</title>
+    <link>https://akifiips.github.io/posts/regulatory/enrichment-strategies/index.html</link>
+    <guid>https://akifiips.github.io/posts/regulatory/enrichment-strategies/index.html</guid>
+    <description>A concise statistical guide to FDA's 2019 Enrichment Strategies guidance: noise reduction, prognostic and predictive enrichment, sample-size efficiency, trial designs, assay validity, Type I error control, and labeling.</description>
+  </item>
+<item><title>An Introduction to Restricted Mean Survival Time (RMST)</title><link>https://akifiips.github.io/posts/rmst/index.html</link><guid>https://akifiips.github.io/posts/rmst/index.html</guid><description>An introduction to RMST, why it matters when proportional hazards fail, and how to estimate it in R.</description><pubDate>Mon, 01 Jun 2026 00:00:00 +0000</pubDate></item>
   </channel>
 </rss>
