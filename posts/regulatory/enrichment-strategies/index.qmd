@@ -1,0 +1,365 @@
+---
+title: "Enrichment Strategies for Clinical Trials"
+subtitle: "FDA guidance on decreasing variability, prognostic and predictive enrichment, study designs, and labeling"
+author: "Akif Mustafa"
+categories: [FDA, Adaptive & Complex Designs]
+description: "A concise statistical guide to FDA's 2019 Enrichment Strategies guidance: noise reduction, prognostic and predictive enrichment, sample-size efficiency, trial designs, assay validity, Type I error control, and labeling."
+format:
+  html:
+    toc: false
+    number-sections: false
+    code-tools: false
+---
+
+```{=html}
+<details class="article-toc"><summary>Table of contents</summary>
+<nav id="TOC" role="doc-toc">
+<h2 id="toc-title">Table of contents</h2>
+<ul>
+<li><a href="#what-enrichment-is" id="toc-what-enrichment-is"><span class="header-section-number">1</span> What Enrichment Is and Why It Matters</a></li>
+<li><a href="#decreasing-variability" id="toc-decreasing-variability"><span class="header-section-number">2</span> Decreasing Variability</a></li>
+<li><a href="#prognostic-enrichment" id="toc-prognostic-enrichment"><span class="header-section-number">3</span> Prognostic Enrichment: Selecting High-Risk Patients</a></li>
+<li><a href="#predictive-enrichment" id="toc-predictive-enrichment"><span class="header-section-number">4</span> Predictive Enrichment: Selecting Likely Responders</a>
+<ul>
+<li><a href="#sample-size-efficiency-and-assay-validity" id="toc-sample-size-efficiency-and-assay-validity"><span class="header-section-number">4.1</span> Sample-size efficiency and assay validity</a></li>
+<li><a href="#five-predictive-approaches" id="toc-five-predictive-approaches"><span class="header-section-number">4.2</span> Five predictive enrichment approaches</a></li>
+</ul></li>
+<li><a href="#study-designs-multiplicity-and-adaptation" id="toc-study-designs-multiplicity-and-adaptation"><span class="header-section-number">5</span> Study Designs, Type I Error, and Adaptive Enrichment</a></li>
+<li><a href="#regulatory-considerations-and-labeling" id="toc-regulatory-considerations-and-labeling"><span class="header-section-number">6</span> Marker-Negative Patients, Companion Diagnostics, and Labeling</a></li>
+<li><a href="#key-references" id="toc-key-references"><span class="header-section-number">7</span> Key References</a></li>
+</ul>
+</nav>
+</details>
+
+<div class="regulatory-article">
+<blockquote>
+<p><strong>Scope note.</strong> This article summarizes FDA’s final guidance, <em>Enrichment Strategies for Clinical Trials to Support Determination of Effectiveness of Human Drugs and Biological Products</em> (CDER/CBER, March 2019) [1]. FDA guidances contain nonbinding recommendations. Because enrichment strategies are prospectively planned and fixed before trial initiation (except preplanned adaptive designs), they generally preserve statistical validity for the population studied. The central regulatory question is generalizability to broader clinical practice.</p>
+</blockquote>
+
+<section id="what-enrichment-is">
+<h2><span class="header-section-number">1</span> What Enrichment Is and Why It Matters</h2>
+<p>Enrichment is the prospective use of any patient characteristic to select a study population in which detecting a drug effect—if one exists—is more likely than in an unselected population [1]. Characteristics may be binary (such as a genetic mutation) or continuous (such as blood pressure above a cutoff).</p>
+<p>Enrichment serves two goals: increasing trial efficiency (smaller, faster studies) and supporting precision medicine (improving benefit–risk by sparing nonresponders from toxicity). FDA organizes enrichment into three broad categories (Figure 1).</p>
+
+<div class="interactive-widget">
+<h4>Figure 1. The Three Pillars of Clinical Trial Enrichment</h4>
+<p class="widget-note">Each strategy boosts power through a distinct mechanism: shrinking noise, raising baseline event risk, or selecting true responders.</p>
+<svg viewBox="0 0 760 244" role="img" aria-label="Three-panel diagram comparing decreasing variability, prognostic enrichment, and predictive enrichment">
+<rect x="0" y="0" width="760" height="244" fill="#ffffff"/>
+
+<!-- Top compact legend -->
+<rect x="292" y="6" width="11" height="11" rx="2" fill="#202126"/>
+<text x="308" y="15" fill="#202126" font-size="10.5" font-weight="600">Control</text>
+<rect x="382" y="6" width="11" height="11" rx="2" fill="#cc2446"/>
+<text x="398" y="15" fill="#cc2446" font-size="10.5" font-weight="600">Drug</text>
+
+<!-- Panel 1: Decreasing Variability -->
+<rect x="14" y="26" width="234" height="206" rx="5" fill="#fafafa" stroke="#e2e2e6"/>
+<text x="131" y="47" text-anchor="middle" fill="#202126" font-size="12" font-weight="700">1. Decrease Variability</text>
+<text x="131" y="63" text-anchor="middle" fill="#65666f" font-size="10">Narrow baseline noise (smaller σ)</text>
+<line x1="34" y1="158" x2="228" y2="158" stroke="#202126" stroke-width="1.2"/>
+<!-- Wide noisy bell curves (dashed) -->
+<path d="M 38 158 C 62 156, 82 116, 110 116 C 138 116, 158 156, 182 158" fill="none" stroke="#b5b5bd" stroke-width="1.4" stroke-dasharray="4 3"/>
+<path d="M 78 158 C 102 156, 122 116, 150 116 C 178 116, 198 156, 222 158" fill="none" stroke="#e2a8b3" stroke-width="1.4" stroke-dasharray="4 3"/>
+<!-- Narrow enriched bell curves (solid) -->
+<path d="M 74 158 C 90 157, 98 88, 110 88 C 122 88, 130 157, 146 158" fill="#20212612" stroke="#202126" stroke-width="1.8"/>
+<path d="M 114 158 C 130 157, 138 88, 150 88 C 162 88, 170 157, 186 158" fill="#cc244618" stroke="#cc2446" stroke-width="1.8"/>
+<text x="110" y="82" text-anchor="middle" fill="#202126" font-size="9.5" font-weight="700">Ctrl</text>
+<text x="150" y="82" text-anchor="middle" fill="#cc2446" font-size="9.5" font-weight="700">Drug</text>
+<text x="131" y="180" text-anchor="middle" fill="#202126" font-size="10" font-weight="700">Same mean shift, less overlap</text>
+<text x="131" y="196" text-anchor="middle" fill="#65666f" font-size="9.5">Adherence &amp; placebo run-ins</text>
+<text x="131" y="210" text-anchor="middle" fill="#65666f" font-size="9.5">Consistent baseline values</text>
+
+<!-- Panel 2: Prognostic Enrichment -->
+<rect x="263" y="26" width="234" height="206" rx="5" fill="#fafafa" stroke="#e2e2e6"/>
+<text x="380" y="47" text-anchor="middle" fill="#202126" font-size="12" font-weight="700">2. Prognostic Enrichment</text>
+<text x="380" y="63" text-anchor="middle" fill="#65666f" font-size="10">Event rate (lower is better)</text>
+<line x1="286" y1="158" x2="474" y2="158" stroke="#202126" stroke-width="1.2"/>
+<!-- Low-risk bars -->
+<rect x="302" y="144" width="24" height="14" fill="#202126"/>
+<rect x="330" y="151" width="24" height="7" fill="#cc2446"/>
+<text x="328" y="138" text-anchor="middle" fill="#65666f" font-size="9.5">Low risk</text>
+<!-- High-risk bars -->
+<rect x="392" y="86" width="28" height="72" fill="#202126"/>
+<rect x="424" y="122" width="28" height="36" fill="#cc2446"/>
+<text x="422" y="80" text-anchor="middle" fill="#202126" font-size="9.5" font-weight="700">High risk</text>
+<!-- Clean ARR bracket shifted right of Drug bar -->
+<line x1="420" y1="86" x2="462" y2="86" stroke="#cc2446" stroke-width="1" stroke-dasharray="2 2"/>
+<line x1="452" y1="122" x2="462" y2="122" stroke="#cc2446" stroke-width="1" stroke-dasharray="2 2"/>
+<line x1="459" y1="86" x2="459" y2="122" stroke="#cc2446" stroke-width="1.5"/>
+<text x="464" y="107" text-anchor="start" fill="#cc2446" font-size="9" font-weight="700">ARR</text>
+<text x="380" y="180" text-anchor="middle" fill="#202126" font-size="10" font-weight="700">Same RRR, larger ARR</text>
+<text x="380" y="196" text-anchor="middle" fill="#65666f" font-size="9.5">Events accrue faster → smaller N</text>
+<text x="380" y="210" text-anchor="middle" fill="#65666f" font-size="9.5">e.g., NYHA IV, Gail model, CRP</text>
+
+<!-- Panel 3: Predictive Enrichment -->
+<rect x="512" y="26" width="234" height="206" rx="5" fill="#cc244606" stroke="#cc2446" stroke-width="1.2"/>
+<text x="629" y="47" text-anchor="middle" fill="#cc2446" font-size="12" font-weight="700">3. Predictive Enrichment</text>
+<text x="629" y="63" text-anchor="middle" fill="#65666f" font-size="10">Response rate (higher is better)</text>
+<line x1="534" y1="158" x2="722" y2="158" stroke="#202126" stroke-width="1.2"/>
+<!-- Unselected (diluted) -->
+<rect x="548" y="136" width="26" height="22" fill="#202126"/>
+<rect x="578" y="126" width="26" height="32" fill="#cc2446" opacity="0.55"/>
+<text x="576" y="120" text-anchor="middle" fill="#65666f" font-size="9.5">Unselected</text>
+<!-- Enriched M+ (large jump) -->
+<rect x="640" y="136" width="28" height="22" fill="#202126"/>
+<rect x="672" y="80" width="28" height="78" fill="#cc2446"/>
+<text x="670" y="74" text-anchor="middle" fill="#cc2446" font-size="9.5" font-weight="700">Marker +</text>
+<text x="629" y="180" text-anchor="middle" fill="#cc2446" font-size="10" font-weight="700">Larger relative &amp; absolute gain</text>
+<text x="629" y="196" text-anchor="middle" fill="#65666f" font-size="9.5">Strongest benefit–risk &amp; N savings</text>
+<text x="629" y="210" text-anchor="middle" fill="#65666f" font-size="9.5">e.g., HER2+, BRAF V600E, CFTR</text>
+</svg>
+</div>
+
+<div aria-label="Comparison of the three FDA enrichment categories" class="article-table" role="region" tabindex="0">
+<table>
+<colgroup>
+<col style="width: 18%"/>
+<col style="width: 28%"/>
+<col style="width: 28%"/>
+<col style="width: 26%"/>
+</colgroup>
+<thead>
+<tr>
+<th scope="col">Strategy</th>
+<th scope="col">Patient selection basis</th>
+<th scope="col">Statistical impact</th>
+<th scope="col">Key caveat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Decrease variability</strong></td>
+<td>Narrow baseline range, adherent patients, stable symptoms.</td>
+<td>Reduces noise (σ); increases power without shifting true drug effect.</td>
+<td>May under-represent elderly, comorbid, or polypharmacy patients.</td>
+</tr>
+<tr>
+<td><strong>Prognostic</strong></td>
+<td>High risk of endpoint events or rapid disease progression.</td>
+<td>Increases <em>absolute</em> effect (ARR); <em>relative</em> effect (RRR) stays similar; smaller N.</td>
+<td>Benefit–risk may be less favorable in lower-risk populations.</td>
+</tr>
+<tr>
+<td><strong>Predictive</strong></td>
+<td>Pathophysiology, biomarker, or empiric response indicating responsiveness.</td>
+<td>Increases both <em>relative</em> and <em>absolute</em> effect; largest N reduction.</td>
+<td>Assay validity, companion diagnostics, and marker-negative (M−) uncertainty.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="decreasing-variability">
+<h2><span class="header-section-number">2</span> Decreasing Variability</h2>
+<p>Reducing nondrug-related heterogeneity increases study power. Accepted pre-randomization tactics include strict diagnostic entry definitions, investigator training, excluding interacting drugs, enrolling patients with consistent baseline values (e.g., blood pressure or spirometry), and two run-in strategies [1]:</p>
+<ul>
+<li><strong>Encouraging and screening for adherence:</strong> Pre-randomization placebo run-ins identify reliable adherers. In the Physicians’ Health Study, an 18-week placebo run-in excluded one-third of screened volunteers and yielded 90% adherence over 5 years. Earlier VA Cooperative hypertension trials confirmed run-in adherence via riboflavin urine fluorescence.</li>
+<li><strong>Placebo lead-in periods:</strong> In symptomatic trials (depression, anxiety, angina) or vital-sign and laboratory trials (hypertension, dyslipidemia), a single-blind placebo lead-in removes spontaneous improvers, large placebo responders, and patients enrolled at a random baseline peak subject to regression to the mean.</li>
+</ul>
+<p><strong>Critical rule:</strong> Never exclude poor adherers <em>after</em> randomization in the primary analysis. Post-randomization nonadherence is nonrandom and correlates with mortality—even in the placebo arm (Coronary Drug Project [2]). Also balance exclusion criteria carefully so trials still inform real-world comorbid and older patients.</p>
+</section>
+
+<section id="prognostic-enrichment">
+<h2><span class="header-section-number">3</span> Prognostic Enrichment: Selecting High-Risk Patients</h2>
+<p>Prognostic enrichment enrolls patients with a high likelihood of an endpoint event (event-driven trials) or rapid clinical decline (progression trials such as Alzheimer’s disease or multiple sclerosis) [1]. It leaves the relative risk reduction unchanged but raises the absolute risk reduction, allowing events to accrue faster with fewer patients.</p>
+
+<div class="vignette-box">
+<span class="vignette-label">Worked Example — Same Relative Effect, 10.7× Smaller Sample Size</span>
+<p>Consider a drug that cuts mortality by 50% (relative risk reduction = 50%), tested via a 1:1 two-proportion <i>z</i>-test at 80% power with two-sided α = 0.05:</p>
+<p>• <strong>High-risk cohort (10% → 5%, ARR = 5.0%):</strong> Requires <strong>870 patients</strong> (435 per arm).<br>
+• <strong>Low-risk cohort (1% → 0.5%, ARR = 0.5%):</strong> Requires <strong>9,346 patients</strong> (4,673 per arm)—<strong>10.7 times larger</strong>.</p>
+</div>
+
+<p>Classic FDA-cited examples span multiple therapeutic areas [1]:</p>
+<ul>
+<li><strong>Cardiology:</strong> Enalapril first proved survival benefit in just 253 severe NYHA Class IV heart failure patients with 44% 6-month placebo mortality (CONSENSUS [3]); subsequent SOLVD trials in less ill patients required 2,000 to 4,000 patients and composite endpoints [4]. Similarly, JUPITER enrolled 17,802 patients with normal LDL but elevated high-sensitivity CRP (≥2 mg/L). High-risk selection is also standard in cardiovascular safety outcome trials.</li>
+<li><strong>Oncology:</strong> NSABP P-1 demonstrated a 44% invasive breast cancer reduction with tamoxifen in 13,000 high-risk women selected via the Gail model; detecting an effect of that size with 90% power in a population at one-quarter the baseline risk would have required roughly 20,000 patients. FDA-cleared prognostic tests like MammaPrint (70-gene recurrence profile) and deleterious BRCA1/2 status can also serve as prognostic enrichment tools.</li>
+<li><strong>Pulmonary and Neurology:</strong> COPD trials require prior exacerbations and can use FDA-qualified plasma fibrinogen as a prognostic biomarker; multiple sclerosis trials require recent relapses or MRI activity.</li>
+</ul>
+<p>Note that a prognostic marker can also be predictive—indicating either greater relative benefit (as in CONSENSUS vs. SOLVD) or lesser relative response in rapidly progressing patients [1].</p>
+</section>
+
+<section id="predictive-enrichment">
+<h2><span class="header-section-number">4</span> Predictive Enrichment: Selecting Likely Responders</h2>
+<p>Predictive enrichment selects patients more likely to respond based on disease pathophysiology, a biomarker, or empiric response [1]. Unlike prognostic enrichment, it enlarges <em>both</em> relative and absolute effect sizes. It also sharpens the benefit–risk profile when a drug carries serious toxicity: trastuzumab extended median survival by ~5 months in HER2-overexpressing metastatic breast cancer (~25% of cases), making its cardiotoxicity acceptable where a diluted &lt;2-month unselected effect might not have supported approval [1]. Similarly, vemurafenib cut mortality by 63% in BRAF V600E melanoma (48% vs. 5% confirmed response rate vs. dacarbazine) [5].</p>
+
+<section id="sample-size-efficiency-and-assay-validity">
+<h3><span class="header-section-number">4.1</span> Sample-size efficiency and assay validity</h3>
+<p>Following Simon and Maitournam (2004) and FDA Table 1 [1, 6] (assuming equal outcome variance, 1:1 randomization, and a perfect assay), when marker-positive (M+) prevalence is <i>p</i> and marker-negative (M−) patients achieve a fraction <i>r</i> of the M+ effect, an unselected trial requires <i>R</i> = 1 / [<i>p</i> + (1 − <i>p</i>)<i>r</i>]<sup>2</sup> times as many randomized patients as an enriched trial. At <i>p</i> = 25% and <i>r</i> = 0%, an unselected trial needs <strong>16×</strong> more patients; if <i>r</i> = 50%, the ratio drops to <strong>2.6×</strong>. Lower assay specificity injects false positives (reducing PPV and inflating randomized N), while lower sensitivity misses true responders and increases screening burden (Figure 2).</p>
+
+<div class="interactive-widget">
+<h4>Figure 2. Predictive Enrichment Efficiency &amp; Assay Validity Explorer</h4>
+<p class="widget-note">Adjust marker prevalence, marker-negative effect, and assay sensitivity/specificity to compare randomized size, screening burden, and unselected trial size (reproducing FDA Table 1 at 100% accuracy).</p>
+<div class="interactive-controls" id="enrich-presets" role="group" aria-label="Preset enrichment scenarios">
+<button class="w-btn active" type="button" aria-pressed="true" data-p="25" data-r="0" data-se="100" data-sp="100">HER2-like (p=25%, r=0%)</button>
+<button class="w-btn" type="button" aria-pressed="false" data-p="25" data-r="50" data-se="100" data-sp="100">Partial M− effect (r=50%)</button>
+<button class="w-btn" type="button" aria-pressed="false" data-p="50" data-r="0" data-se="100" data-sp="100">Common marker (p=50%)</button>
+<button class="w-btn" type="button" aria-pressed="false" data-p="25" data-r="0" data-se="90" data-sp="80">Imperfect assay (Se 90%, Sp 80%)</button>
+</div>
+<div class="interactive-controls">
+<label>M+ prevalence <i>p</i>: <input id="enr-p" type="range" min="10" max="100" step="5" value="25"> <strong id="enr-p-val">25%</strong></label>
+<label>M− relative effect <i>r</i>: <input id="enr-r" type="range" min="0" max="80" step="5" value="0"> <strong id="enr-r-val">0%</strong></label>
+<label>Sensitivity Se: <input id="enr-se" type="range" min="70" max="100" step="5" value="100"> <strong id="enr-se-val">100%</strong></label>
+<label>Specificity Sp: <input id="enr-sp" type="range" min="70" max="100" step="5" value="100"> <strong id="enr-sp-val">100%</strong></label>
+</div>
+<svg id="enrich-svg" role="img" aria-label="Interactive bar chart comparing enriched randomized size, patients screened, and unselected trial size" viewBox="0 0 740 204"></svg>
+<div class="widget-readout" id="enrich-readout" aria-live="polite"></div>
+</div>
+</section>
+
+<section id="five-predictive-approaches">
+<h3><span class="header-section-number">4.2</span> Five predictive enrichment approaches</h3>
+<p>FDA groups predictive enrichment into five operational approaches [1]:</p>
+<ul>
+<li><strong>Empiric clinical strategies:</strong> Select responders via an open-label screening period followed by withdrawal and randomization (when response is rapid and withdrawal is safe; CAST-II randomized the screen itself and caught 19 vs. 1 early deaths), prior response to the same drug class (steepening dose–response curves, e.g., indapamide), or replicated subgroup signals from earlier trials (e.g., A-HeFT following V-HeFT I/II).</li>
+<li><strong>Pathophysiologic strategies:</strong> Select responders using mechanism-linked markers—such as HER2 overexpression (trastuzumab), ER/PR status (tamoxifen), BRAF V600E (vemurafenib), CFTR mutations (ivacaftor), active prodrug metabolism (clopidogrel), or early FDG-PET tumor metabolic response.</li>
+<li><strong>Empirical genomic strategies:</strong> Identify predictive genomic classifiers without a known mechanism—for example, split-sample adaptive signature designs that discover a classifier in one trial portion and confirm it in the remaining portion under strict blinding and Type I error control.</li>
+<li><strong>Randomized withdrawal:</strong> Randomize open-label responders to continued drug or placebo, limiting placebo exposure via early-escape failure rules. Effective for maintenance efficacy (e.g., fluoxetine) or confirming efficacy in existing users (nifedipine in vasospastic angina, <i>n</i> = 28; GHB in cataplexy, <i>n</i> = 55).</li>
+<li><strong>Nonresponders or intolerants to prior therapy:</strong> Enriches relative to an active comparator. <strong>Critical rules:</strong> Randomize patients to <em>both</em> the new drug and the previously failed/intolerant drug—never a single-arm switch—and never randomize to a failed drug in progressing life-threatening disease. In the captopril severe-hypertension trial, ~25% of prior nonresponders still responded to failed triple therapy; in celecoxib nonresponders, rofecoxib and celecoxib gave similar pain improvement. For tolerability (e.g., three-arm losartan vs. lisinopril vs. metolazone in ACE-inhibitor coughers, <i>n</i> = 84), include a non-inducing control and never rechallenge life-threatening toxicity. Note that superiority in nonresponders does not establish superiority in an unselected population.</li>
+</ul>
+</section>
+</section>
+
+<section id="study-designs-multiplicity-and-adaptation">
+<h2><span class="header-section-number">5</span> Study Designs, Type I Error, and Adaptive Enrichment</h2>
+<p>Three fixed-sample architectures anchor predictive enrichment trials (Figure 3, adapted from FDA Figures 4–6) [1].</p>
+
+<div class="interactive-widget">
+<h4>Figure 3. Core Predictive Enrichment Trial Architectures</h4>
+<p class="widget-note">Choice of design depends on certainty about marker cutoff, expected marker-negative (M−) activity, and whether assay results are available before treatment starts.</p>
+<svg viewBox="0 0 760 222" role="img" aria-label="Three predictive enrichment clinical trial designs: Marker-Positive Only, Marker-Stratified All-Comers, and Post-Randomization Marker Assessment">
+<rect x="0" y="0" width="760" height="222" fill="#ffffff"/>
+<defs>
+<marker id="enr-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+<path d="M 0 1 L 10 5 L 0 9 z" fill="#202126"/>
+</marker>
+</defs>
+
+<!-- Design A: Marker-Positive Only -->
+<rect x="14" y="12" width="234" height="198" rx="5" fill="#fafafa" stroke="#e2e2e6"/>
+<text x="131" y="32" text-anchor="middle" fill="#202126" font-size="11.5" font-weight="700">A. Marker-Positive Only</text>
+<rect x="64" y="44" width="134" height="24" rx="3" fill="#ffffff" stroke="#202126"/>
+<text x="131" y="60" text-anchor="middle" fill="#202126" font-size="10">Screen for Marker</text>
+<line x1="100" y1="68" x2="80" y2="86" stroke="#202126" stroke-width="1.2" marker-end="url(#enr-arr)"/>
+<line x1="162" y1="68" x2="182" y2="86" stroke="#65666f" stroke-width="1.2" stroke-dasharray="3 2"/>
+<rect x="29" y="88" width="96" height="24" rx="3" fill="#cc244615" stroke="#cc2446"/>
+<text x="77" y="104" text-anchor="middle" fill="#cc2446" font-size="10" font-weight="700">M+ Randomize</text>
+<rect x="137" y="88" width="96" height="24" rx="3" fill="#f0f0f3" stroke="#b5b5bd"/>
+<text x="185" y="104" text-anchor="middle" fill="#65666f" font-size="9.5">M− Excluded</text>
+<line x1="77" y1="112" x2="77" y2="128" stroke="#202126" stroke-width="1.2" marker-end="url(#enr-arr)"/>
+<rect x="29" y="130" width="204" height="24" rx="3" fill="#202126"/>
+<text x="131" y="146" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="700">Primary: Drug vs. Ctrl (M+)</text>
+<text x="131" y="175" text-anchor="middle" fill="#65666f" font-size="9.5">Use when M− clearly lacks effect.</text>
+<text x="131" y="191" text-anchor="middle" fill="#cc2446" font-size="9.5" font-weight="700">No M− data; CDx usually required.</text>
+
+<!-- Design B: Marker-Stratified -->
+<rect x="263" y="12" width="234" height="198" rx="5" fill="#cc244605" stroke="#cc2446" stroke-width="1.2"/>
+<text x="380" y="32" text-anchor="middle" fill="#cc2446" font-size="11.5" font-weight="700">B. Marker-Stratified</text>
+<rect x="313" y="44" width="134" height="24" rx="3" fill="#ffffff" stroke="#202126"/>
+<text x="380" y="60" text-anchor="middle" fill="#202126" font-size="10">Screen &amp; Stratify</text>
+<line x1="350" y1="68" x2="326" y2="86" stroke="#202126" stroke-width="1.2" marker-end="url(#enr-arr)"/>
+<line x1="410" y1="68" x2="434" y2="86" stroke="#202126" stroke-width="1.2" marker-end="url(#enr-arr)"/>
+<rect x="278" y="88" width="96" height="24" rx="3" fill="#cc244615" stroke="#cc2446"/>
+<text x="326" y="104" text-anchor="middle" fill="#cc2446" font-size="10" font-weight="700">M+ Randomize</text>
+<rect x="386" y="88" width="96" height="24" rx="3" fill="#ffffff" stroke="#202126"/>
+<text x="434" y="104" text-anchor="middle" fill="#202126" font-size="10">M− Randomize</text>
+<line x1="326" y1="112" x2="348" y2="128" stroke="#202126" stroke-width="1.2" marker-end="url(#enr-arr)"/>
+<line x1="434" y1="112" x2="412" y2="128" stroke="#202126" stroke-width="1.2" marker-end="url(#enr-arr)"/>
+<rect x="278" y="130" width="204" height="24" rx="3" fill="#202126"/>
+<text x="380" y="146" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="700">M+ Primary, or Split α (Overall)</text>
+<text x="380" y="175" text-anchor="middle" fill="#65666f" font-size="9.5">Use when M− effect is uncertain.</text>
+<text x="380" y="191" text-anchor="middle" fill="#202126" font-size="9.5">Separate M− cap; tests interaction.</text>
+
+<!-- Design C: Post-Randomization Assessment -->
+<rect x="512" y="12" width="234" height="198" rx="5" fill="#fafafa" stroke="#e2e2e6"/>
+<text x="629" y="32" text-anchor="middle" fill="#202126" font-size="11.5" font-weight="700">C. Post-Randomization Assay</text>
+<rect x="545" y="44" width="168" height="24" rx="3" fill="#ffffff" stroke="#202126"/>
+<text x="629" y="60" text-anchor="middle" fill="#202126" font-size="10">Randomize All Urgently</text>
+<line x1="629" y1="68" x2="629" y2="86" stroke="#202126" stroke-width="1.2" marker-end="url(#enr-arr)"/>
+<rect x="545" y="88" width="168" height="24" rx="3" fill="#cc244615" stroke="#cc2446"/>
+<text x="629" y="104" text-anchor="middle" fill="#cc2446" font-size="9.5" font-weight="700">Baseline Assay Read Later</text>
+<line x1="629" y1="112" x2="629" y2="128" stroke="#202126" stroke-width="1.2" marker-end="url(#enr-arr)"/>
+<rect x="527" y="130" width="204" height="24" rx="3" fill="#202126"/>
+<text x="629" y="146" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="700">Efficacy: M+ · Safety: All</text>
+<text x="629" y="175" text-anchor="middle" fill="#65666f" font-size="9.5">e.g., urgent antibacterial trials.</text>
+<text x="629" y="191" text-anchor="middle" fill="#202126" font-size="9.5">Contemporaneous CDx not needed.</text>
+</svg>
+</div>
+
+<ul>
+<li><strong>Type I error control:</strong> When both M+ and M− patients are enrolled, prespecify familywise α control across M+ and overall hypotheses (via fixed-sequence testing or α-splitting) and prespecify treatment-by-biomarker interaction tests [1].</li>
+<li><strong>Adaptive enrichment:</strong> Useful when marker prevalence, cutoff, or M− effect is uncertain (e.g., I-SPY 2, a Phase 2 screening trial). Increasing sample size from <em>blinded</em> prevalence counts needs no α adjustment. For unblinded interim adaptations, changing entry criteria alone requires no extra α adjustment beyond interim efficacy looks if all randomized patients under the originally planned sample size remain in the final analysis; dropping M− from the primary analysis population or selecting a cutoff requires prespecification and formal Type I error control [1, 7].</li>
+<li><strong>Superiority vs. non-inferiority assay trap:</strong> In <em>superiority</em> trials, an inaccurate marker dilutes power (larger N) but does <strong>not</strong> inflate Type I error. In <em>non-inferiority</em> trials, poor prognostic accuracy can shrink the active control’s historical effect and <strong>inflate false non-inferiority conclusions</strong>, while predictive-marker error effects depend on whether the marker pertains to one or both arms [1, 8]. Match the active control’s historical entry criteria.</li>
+</ul>
+</section>
+
+<section id="regulatory-considerations-and-labeling">
+<h2><span class="header-section-number">6</span> Marker-Negative Patients, Companion Diagnostics, and Labeling</h2>
+<p>FDA evaluates every enrichment program around two questions [1]: <em>Can prescribers identify target patients in practice?</em> and <em>Might the drug help—or harm—a broader population?</em></p>
+<ul>
+<li><strong>Studying marker-negative (M−) patients:</strong> Heterogeneity-reducing criteria and prognostic enrichment rarely require studying excluded groups (though lower-risk outcome trials often follow later). For predictive enrichment, FDA generally encourages enrolling a reasonable M− sample unless strong mechanistic or early clinical data rule out M− response. Characterizing M− outcomes is most critical when M− represents a large share of patients (e.g., 90%), benefit is vital (survival), toxicity is high, or individual patients cannot readily tell whether the drug works (silent morbidity/mortality prevention vs. short-term symptom relief).</li>
+<li><strong>Companion diagnostics (CDx):</strong> When a predictive marker selects patients for treatment (Design A), FDA generally requires an FDA-approved or -cleared in vitro companion diagnostic contemporaneously with drug approval, though exceptions exist for major advances [1, 9]. Contemporaneous CDx approval is unnecessary when the marker is read after urgent treatment initiation and does not direct patient management (Design C).</li>
+<li><strong>Truthful labeling and postmarketing studies:</strong> FDA approves drugs studied solely in enriched cohorts, provided <code>INDICATIONS AND USAGE</code> and <code>CLINICAL STUDIES</code> clearly state the selection criteria, screening fraction, run-in exclusions (e.g., carvedilol run-in tolerability), and unstudied populations—without overstating unselected response rates [1]. FDA may request postmarketing commitments or requirements (PMCs/PMRs) to characterize broader populations.</li>
+</ul>
+
+<div aria-label="Biostatistician checklist for enrichment trials" class="article-table" role="region" tabindex="0">
+<table class="compact-table">
+<colgroup>
+<col style="width: 28%"/>
+<col style="width: 72%"/>
+</colgroup>
+<thead>
+<tr>
+<th scope="col">Decision area</th>
+<th scope="col">Key biostatistical action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Early alignment</strong></td>
+<td>Discuss enrichment rationale, cutoff selection, and M− sample size with FDA before Phase 3 (end-of-Phase 2).</td>
+</tr>
+<tr>
+<td><strong>Assay &amp; CDx</strong></td>
+<td>Characterize analytical validity, sensitivity, specificity, and PPV; align CDx co-development timeline early.</td>
+</tr>
+<tr>
+<td><strong>M− enrollment</strong></td>
+<td>Stratify by marker status when M− response is uncertain; cap M− size separately from M+ power.</td>
+</tr>
+<tr>
+<td><strong>Multiplicity &amp; adaptation</strong></td>
+<td>Prespecify α allocation across M+ and overall tests; simulate Type I error for unblinded adaptive enrichment.</td>
+</tr>
+<tr>
+<td><strong>Non-inferiority</strong></td>
+<td>Match historical active-control entry criteria to avoid constancy violations from marker misclassification.</td>
+</tr>
+<tr>
+<td><strong>Reporting &amp; labeling</strong></td>
+<td>Document screening fractions, run-in dropouts, and generalizability limits in the clinical study report (CSR) and draft label.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="key-references">
+<h2><span class="header-section-number">7</span> Key References</h2>
+<ol>
+<li>FDA. <em>Enrichment Strategies for Clinical Trials to Support Determination of Effectiveness of Human Drugs and Biological Products.</em> Final guidance, March 2019. <a href="https://www.fda.gov/regulatory-information/search-fda-guidance-documents/enrichment-strategies-clinical-trials-support-approval-human-drugs-and-biological-products">FDA guidance page</a>; <a href="https://www.fda.gov/media/121320/download">PDF</a>.</li>
+<li>Coronary Drug Project Research Group. Influence of adherence to treatment and response of cholesterol on mortality in the Coronary Drug Project. <em>N Engl J Med.</em> 1980;303:1038–1041.</li>
+<li>CONSENSUS Trial Study Group. Effects of enalapril on mortality in severe congestive heart failure. <em>N Engl J Med.</em> 1987;316:1429–1435.</li>
+<li>SOLVD Investigators. Effect of enalapril on survival in patients with reduced left ventricular ejection fractions and congestive heart failure. <em>N Engl J Med.</em> 1991;325:293–302.</li>
+<li>Chapman PB, Hauschild A, Robert C, et al. Improved survival with vemurafenib in melanoma with BRAF V600E mutation. <em>N Engl J Med.</em> 2011;364:2507–2516.</li>
+<li>Simon R, Maitournam A. Evaluating the efficiency of targeted designs for randomized clinical trials. <em>Clin Cancer Res.</em> 2004;10:6759–6763.</li>
+<li>FDA. <em>Adaptive Designs for Clinical Trials of Drugs and Biologics.</em> Final guidance, November 2019. <a href="https://www.fda.gov/regulatory-information/search-fda-guidance-documents/adaptive-design-clinical-trials-drugs-and-biologics-guidance-industry">FDA guidance page</a>.</li>
+<li>Wang SJ, Hung HMJ, O’Neill RT. Genomic classifier for patient enrichment: misclassification and type I error issues in pharmacogenomics non-inferiority trial. <em>Stat Biopharm Res.</em> 2011;3:310–319.</li>
+<li>FDA. <em>In Vitro Companion Diagnostic Devices.</em> Guidance for Industry and FDA Staff, August 2014. <a href="https://www.fda.gov/regulatory-information/search-fda-guidance-documents/in-vitro-companion-diagnostic-devices">FDA guidance page</a>.</li>
+</ol>
+</section>
+</div>
+<script src="../../../assets/enrichment-widgets.js"></script>
+```
