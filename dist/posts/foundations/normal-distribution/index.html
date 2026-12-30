@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Normal Distribution — Akif Mustafa</title>
+<meta name="description" content="An introduction to the Normal distribution: intuition, PDF and CDF, standardization and z-scores, the 68–95–99.7 rule, linear transformations, sums and differences of independent Normals, assessing normality, cross-field applications, and a Phase III hypertension trial case study.">
+<link rel="canonical" href="https://akifiips.github.io/posts/foundations/normal-distribution/index.html">
+<link rel="icon" type="image/svg+xml" href="../../../assets/favicon.svg">
+<link rel="alternate" type="application/rss+xml" title="Akif Mustafa RSS" href="../../../index.xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The Normal Distribution">
+<meta property="og:description" content="An introduction to the Normal distribution: intuition, PDF and CDF, standardization and z-scores, the 68–95–99.7 rule, linear transformations, sums and differences of independent Normals, assessing normality, cross-field applications, and a Phase III hypertension trial case study.">
+<meta property="og:url" content="https://akifiips.github.io/posts/foundations/normal-distribution/index.html">
+<meta property="og:image" content="https://akifiips.github.io/assets/profile.jpg">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="The Normal Distribution">
+<meta name="twitter:description" content="An introduction to the Normal distribution: intuition, PDF and CDF, standardization and z-scores, the 68–95–99.7 rule, linear transformations, sums and differences of independent Normals, assessing normality, cross-field applications, and a Phase III hypertension trial case study.">
+<meta name="twitter:image" content="https://akifiips.github.io/assets/profile.jpg">
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']] }
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-chtml.min.js" async></script>
+</head>
+<body>
+<a class="skip-link" href="#quarto-document-content">Skip to content</a>
+<header class="site-header">
+  <div class="header-left">
+    <a class="identity" href="../../../index.html" data-site-link="index.html">
+      <span class="site-name">Akif Mustafa</span>
+      <span class="site-role">Biostatistician.</span>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="../../../index.html" data-site-link="index.html">Home</a>
+      <a href="../../../foundations.html" data-site-link="foundations.html">Foundations</a>
+      <a href="../../../biostatistics.html" data-site-link="biostatistics.html">Biostatistics</a>
+      <a href="../../../regulatory.html" data-site-link="regulatory.html">Regulatory</a>
+      <a href="../../../gallery.html" data-site-link="gallery.html">Gallery</a>
+    </nav>
+  </div>
+  <button class="search-button" type="button" aria-label="Search articles" aria-haspopup="dialog">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 6 6"/></svg>
+    <span class="search-label">Search</span>
+  </button>
+</header>
+
+<div id="quarto-content">
+<main class="content" id="quarto-document-content">
+<header id="title-block-header" class="quarto-title-block default">
+  <div class="quarto-title">
+    <h1 class="title">The Normal Distribution</h1>
+    <p class="subtitle lead">Bell curves, density and area, standardization, the 68–95–99.7 rule, linear combinations, and clinical trial inference</p>
+  </div>
+  <div class="quarto-title-meta">
+    <div><div class="quarto-title-meta-contents"><p>Akif Mustafa · Statistics Foundations</p></div></div>
+  </div>
+</header>
+
+<details class="article-toc"><summary>Table of contents</summary>
+<nav id="TOC" role="doc-toc" class="toc-active">
+  <h2 id="toc-title">Table of contents</h2>
+  <ul>
+    <li><a href="#what-is-normal"><span class="header-section-number">1</span> What Is the Normal Distribution?</a></li>
+    <li><a href="#pdf-parameters-cdf"><span class="header-section-number">2</span> Density Function, Parameters, and Cumulative Probability</a></li>
+    <li><a href="#standard-normal"><span class="header-section-number">3</span> The Standard Normal Distribution, Z-Scores, and the Empirical Rule</a></li>
+    <li><a href="#properties-and-relationships"><span class="header-section-number">4</span> Important Properties and Relationships</a></li>
+    <li><a href="#applications"><span class="header-section-number">5</span> Applications Across Fields</a></li>
+    <li><a href="#clinical-case-study"><span class="header-section-number">6</span> Clinical Trials Case Study: Treatment Effect, Z-Test, and Power</a></li>
+    <li><a href="#summary-reference"><span class="header-section-number">7</span> Summary Reference</a></li>
+  </ul>
+</nav>
+</details>
+
+<p>Previous articles in this series modeled discrete counts—successes in fixed trials (<a href="../bernoulli-binomial/index.html">Binomial</a>), rare event counts (<a href="../poisson-distribution/index.html">Poisson</a>), waiting counts (<a href="../geometric-negative-binomial/index.html">Geometric and Negative Binomial</a>), and finite-population draws (<a href="../hypergeometric-distribution/index.html">Hypergeometric</a>). Many scientific measurements are not counts. Blood pressure, height, assay readings, and sample averages take values on a continuous scale.</p>
+
+<p>As introduced in <a href="../random-variables/index.html">Random Variables and Probability Distributions</a> and the <a href="../uniform-distribution/index.html">Continuous Uniform distribution</a>, continuous probabilities are measured as areas under a smooth density curve. Among all continuous probability models, the <strong>Normal distribution</strong> (also called the <strong>Gaussian distribution</strong>) holds a central place in statistics.</p>
+
+<section id="what-is-normal" class="level2">
+<h2>1. What Is the Normal Distribution?</h2>
+<p>A continuous random variable $X$ follows a Normal distribution when its values cluster symmetrically around a central mean $\mu$ and taper smoothly toward both extremes. We write $X \sim \mathcal{N}(\mu, \sigma^2)$, where $\mu \in (-\infty, \infty)$ is the <strong>mean</strong> and $\sigma^2 \gt 0$ is the <strong>variance</strong> (so $\sigma \gt 0$ is the <strong>standard deviation (SD)</strong>). Its support is the entire real line $(-\infty, \infty)$.</p>
+
+<p><em>Notation caution:</em> Mathematical statistics writes $\mathcal{N}(\mu, \sigma^2)$ using the variance, whereas statistical software such as R (<code>dnorm(x, mean, sd)</code>) takes the standard deviation $\sigma$. Always verify which convention a formula or function expects.</p>
+
+<h3>Why the Bell Curve Appears Everywhere</h3>
+<p>Many biological traits, measurement errors, and sample summaries arise from adding numerous small, independent random effects. Even when individual effects are not bell-shaped, their sum tends to concentrate around a central value and cancel extreme deviations. As established by the <a href="../lln-and-clt/index.html">Central Limit Theorem (CLT)</a>, averages of independent observations approach a Normal distribution as sample size grows.</p>
+
+<h3>Conditions and Counterexamples</h3>
+<p>A Normal model is appropriate when four features hold:</p>
+<ul>
+  <li><strong>Continuous scale:</strong> Outcomes vary smoothly rather than taking a few isolated integer values.</li>
+  <li><strong>Additive variation:</strong> Deviations from the center stem from many small, roughly comparable influences.</li>
+  <li><strong>Symmetry around a single peak:</strong> Positive and negative deviations of equal size are equally likely.</li>
+  <li><strong>Light tails:</strong> Extreme outliers far from the mean are exceedingly rare.</li>
+</ul>
+
+<p><strong>When Normality fails (counterexamples):</strong></p>
+<ul>
+  <li><strong>Strong skewness:</strong> Hospital length of stay, household income, and tumor biomarker concentrations cannot be negative and have long right tails. A symmetric Normal curve assigns impossible negative probabilities and understates high values.</li>
+  <li><strong>Multimodal mixtures:</strong> Combining adult male and female heights—or two distinct clinical responder subgroups—can produce two peaks rather than one.</li>
+  <li><strong>Heavy tails:</strong> Daily financial market returns exhibit abrupt crashes far more often than a Normal tail allows.</li>
+  <li><strong>Hard boundaries near the mean:</strong> Proportions clustered near $0$ or $1$ are compressed against a boundary and lose symmetry.</li>
+</ul>
+</section>
+
+<section id="pdf-parameters-cdf" class="level2">
+<h2>2. Density Function, Parameters, and Cumulative Probability</h2>
+
+<h3>The Probability Density Function (PDF)</h3>
+<p>For $X \sim \mathcal{N}(\mu, \sigma^2)$, the probability density function is:</p>
+
+$$f(x) = \frac{1}{\sigma\sqrt{2\pi}} \exp\!\left(-\frac{(x - \mu)^2}{2\sigma^2}\right), \qquad -\infty \lt x \lt \infty$$
+
+<p>Each part of this formula has a clear geometric role:</p>
+<ul>
+  <li><strong>Centering and symmetry:</strong> $(x - \mu)^2$ depends only on distance from $\mu$, so $f(\mu + d) = f(\mu - d)$.</li>
+  <li><strong>Rapid tail decay:</strong> Dividing by $\sigma$ measures distance in standard deviations, $z = (x - \mu)/\sigma$. Because $e^{-z^2/2}$ squares $z$ inside a negative exponent, density drops rapidly as observations move away from $\mu$.</li>
+  <li><strong>Normalization:</strong> The factor $\frac{1}{\sigma\sqrt{2\pi}}$ scales the peak height so the total area under the curve equals exactly $1$. The peak occurs at $x = \mu$ with height $f(\mu) = \frac{1}{\sigma\sqrt{2\pi}} \approx \frac{0.3989}{\sigma}$.</li>
+</ul>
+
+<h3>How $\mu$ and $\sigma$ Govern Shape</h3>
+<p>The Normal family is completely determined by two parameters:</p>
+<ul>
+  <li><strong>Location ($\mu$):</strong> Shifting $\mu$ moves the entire curve left or right without altering its height or width.</li>
+  <li><strong>Scale ($\sigma$):</strong> Increasing $\sigma$ spreads the curve horizontally and lowers its peak so the total area remains $1$. Decreasing $\sigma$ pulls probability tightly around $\mu$ and raises the peak.</li>
+  <li><strong>Inflection points:</strong> The curve bends downward near the peak and bends upward in the tails. The exact points where curvature changes sign lie at $\mu - \sigma$ and $\mu + \sigma$.</li>
+</ul>
+
+<h3>Cumulative Distribution Function (CDF) and Area</h3>
+<p>For any continuous random variable, the probability of a single exact point is zero: $P(X = x) = 0$. Probabilities belong to intervals and equal the area under $f(x)$:</p>
+
+$$F(x) = P(X \le x) = \int_{-\infty}^{x} f(t)\,dt, \qquad P(a \le X \le b) = F(b) - F(a)$$
+
+<p>Because $e^{-t^2/2}$ has no antiderivative in elementary functions, $F(x)$ cannot be written as a simple closed-form formula. In practice, we compute Normal areas by standardizing to a single reference table or using software.</p>
+
+<h3>Worked Example 1: Adult Systolic Blood Pressure</h3>
+<p>Suppose resting systolic blood pressure (SBP) in a cohort of healthy adults follows $X \sim \mathcal{N}(120,\; 15^2)$ mmHg ($\mu = 120$, $\sigma = 15$).</p>
+<ul>
+  <li><strong>Peak density vs. probability:</strong> At the mean, $f(120) = \frac{1}{15\sqrt{2\pi}} \approx 0.0266\text{ mmHg}^{-1}$. This number is a <em>density height</em>, not $P(X = 120)$, which is $0$. Over a narrow $1$ mmHg interval $[119.5, 120.5]$, the probability is approximately $\text{height} \times \text{width} \approx 0.0266 \times 1 = 2.7\%$.</li>
+  <li><strong>Inflection points:</strong> Curvature changes at $120 - 15 = 105$ mmHg and $120 + 15 = 135$ mmHg.</li>
+  <li><strong>Elevated reading ($X \gt 140$ mmHg):</strong> An SBP of $140$ mmHg sits $\frac{140 - 120}{15} = 1.333$ standard deviations above the mean. The upper-tail area is $P(X \gt 140) = 1 - F(140) \approx 0.0912$ ($9.1\%$).</li>
+</ul>
+
+<div class="interactive-widget" id="widget-pdf">
+  <h4>Figure 1 · Interactive Normal PDF and CDF Explorer</h4>
+  <p class="widget-note">Adjust mean $\mu$, standard deviation $\sigma$, and interval bounds $[a, b]$. Watch how $\mu$ shifts the bell, $\sigma$ trades height for width (dashed inflection lines at $\mu \pm \sigma$), and the shaded PDF area equals the vertical jump $F(b) - F(a)$ on the CDF.</p>
+  <div class="interactive-controls">
+    <label>Mean μ: <input type="range" id="norm-mu" min="-3" max="3" step="0.5" value="0"> <strong id="norm-mu-val">0.0</strong></label>
+    <label>SD σ: <input type="range" id="norm-sd" min="0.5" max="2.5" step="0.1" value="1.0"> <strong id="norm-sd-val">1.0</strong></label>
+    <label>Lower a: <input type="range" id="norm-a" min="-7" max="7" step="0.2" value="-1.0"> <strong id="norm-a-val">-1.0</strong></label>
+    <label>Upper b: <input type="range" id="norm-b" min="-7" max="7" step="0.2" value="1.0"> <strong id="norm-b-val">1.0</strong></label>
+  </div>
+  <div class="rel-grid">
+    <svg id="norm-pdf-svg" viewBox="0 0 310 205" role="img" aria-label="Interactive Normal probability density function with shaded interval"></svg>
+    <svg id="norm-cdf-svg" viewBox="0 0 310 205" role="img" aria-label="Interactive Normal cumulative distribution function linked to interval bounds"></svg>
+  </div>
+  <div class="widget-readout" id="norm-pdf-readout" aria-live="polite"></div>
+</div>
+</section>
+
+<section id="standard-normal" class="level2">
+<h2>3. The Standard Normal Distribution, Z-Scores, and the Empirical Rule</h2>
+<p>Every Normal distribution shares the exact same shape. Rescaling any $X \sim \mathcal{N}(\mu, \sigma^2)$ converts it into the <strong>Standard Normal distribution</strong>, $Z \sim \mathcal{N}(0, 1)$:</p>
+
+$$Z = \frac{X - \mu}{\sigma} \sim \mathcal{N}(0, 1), \qquad X = \mu + \sigma Z$$
+
+<p>A <strong>$z$-score</strong> measures how many standard deviations an observation lies above ($z \gt 0$) or below ($z \lt 0$) its mean. Because $Z$ is dimensionless, $z$-scores allow direct comparison across measurements with different units, such as height and cholesterol.</p>
+
+<p>The Standard Normal PDF and CDF use dedicated symbols $\phi(z)$ and $\Phi(z)$:</p>
+
+$$\phi(z) = \frac{1}{\sqrt{2\pi}} e^{-z^2/2}, \qquad \Phi(z) = P(Z \le z)$$
+
+<p>Symmetry around $0$ yields three essential identities:</p>
+
+$$\Phi(0) = 0.5, \qquad \Phi(-z) = 1 - \Phi(z), \qquad P(-z \le Z \le z) = 2\Phi(z) - 1$$
+
+<h3>The 68–95–99.7 (Empirical) Rule</h3>
+<p>Three standard-deviation bands provide immediate intuition for any Normal variable:</p>
+<ul>
+  <li><strong>Within $\mu \pm 1\sigma$:</strong> $68.27\%$ of observations ($\approx 68\%$).</li>
+  <li><strong>Within $\mu \pm 2\sigma$:</strong> $95.45\%$ of observations ($\approx 95\%$).</li>
+  <li><strong>Within $\mu \pm 3\sigma$:</strong> $99.73\%$ of observations ($\approx 99.7\%$).</li>
+</ul>
+<p>These percentages apply specifically to Normal distributions; strongly skewed or heavy-tailed data can place far more observations outside $\pm 2\sigma$. For statistical inference, four key quantiles appear constantly: $z_{0.90} \approx 1.282$ (central $80\%$), $z_{0.95} \approx 1.645$ (central $90\%$), $z_{0.975} \approx 1.960$ (central $95\%$), and $z_{0.995} \approx 2.576$ (central $99\%$).</p>
+
+<h3>Worked Example 2: Forward Probabilities (Newborn Birth Weight)</h3>
+<p>Suppose full-term newborn birth weights follow $X \sim \mathcal{N}(3300,\; 450^2)$ g.</p>
+<ul>
+  <li><strong>Low birth weight ($X \lt 2500$ g):</strong>
+  $$z = \frac{2500 - 3300}{450} = -\frac{800}{450} \approx -1.778$$
+  $$P(X \lt 2500) = \Phi(-1.778) \approx 0.0377 \text{ (3.8\%)}$$</li>
+  <li><strong>Normal clinical range ($2500 \le X \le 4000$ g):</strong>
+  $$z_{\text{upper}} = \frac{4000 - 3300}{450} = \frac{700}{450} \approx 1.556, \qquad \Phi(1.556) \approx 0.9401$$
+  $$P(2500 \le X \le 4000) = \Phi(1.556) - \Phi(-1.778) \approx 0.9401 - 0.0377 = 0.9024 \text{ (90.2\%)}$$</li>
+</ul>
+
+<h3>Worked Example 3: Inverse Quantiles (Clinical Reference Cutoff)</h3>
+<p>Suppose fasting total serum cholesterol in an adult population follows $X \sim \mathcal{N}(190,\; 35^2)$ mg/dL.</p>
+<ul>
+  <li><strong>95th percentile cutoff:</strong> Since $\Phi(1.645) \approx 0.95$,
+  $$x_{0.95} \approx \mu + 1.645\,\sigma = 190 + 1.645(35) \approx 247.6\text{ mg/dL}$$
+  Only $5\%$ of adults exceed $247.6$ mg/dL.</li>
+  <li><strong>Central 95% reference interval:</strong> Using $z_{0.975} \approx 1.960$ places $2.5\%$ in each tail:
+  $$190 \pm 1.960(35) = [121.4,\; 258.6]\text{ mg/dL}$$</li>
+</ul>
+
+<div class="interactive-widget" id="widget-emp">
+  <h4>Figure 2 · Standardization and the 68–95–99.7 Rule Explorer</h4>
+  <p class="widget-note">Select a preset band or adjust $z$ to inspect central and tail probabilities. Switch between standardized $Z$ units and systolic blood pressure ($\mu = 120$, $\sigma = 15$ mmHg) to see how raw values map directly to $z$-scores.</p>
+  <div class="interactive-controls">
+    <button type="button" class="w-btn active" aria-pressed="true" data-emp-z="1.00">±1σ (68.27%)</button>
+    <button type="button" class="w-btn" aria-pressed="false" data-emp-z="1.96">±1.96σ (95.00%)</button>
+    <button type="button" class="w-btn" aria-pressed="false" data-emp-z="2.00">±2σ (95.45%)</button>
+    <button type="button" class="w-btn" aria-pressed="false" data-emp-z="3.00">±3σ (99.73%)</button>
+    <label>Cutoff z: <input type="range" id="emp-z" min="0.20" max="3.20" step="0.02" value="1.00"> <strong id="emp-z-val">1.00</strong></label>
+    <button type="button" class="w-btn active" aria-pressed="true" data-emp-scale="z">Standard Z</button>
+    <button type="button" class="w-btn" aria-pressed="false" data-emp-scale="sbp">SBP (120, 15²)</button>
+  </div>
+  <svg id="norm-emp-svg" viewBox="0 0 600 236" role="img" aria-label="Interactive Standard Normal curve illustrating the 68-95-99.7 rule and z-scores"></svg>
+  <div class="widget-readout" id="norm-emp-readout" aria-live="polite"></div>
+</div>
+</section>
+
+<section id="properties-and-relationships" class="level2">
+<h2>4. Important Properties and Relationships</h2>
+
+<h3>1. Symmetry and Moments</h3>
+<p>Every Normal distribution is perfectly symmetric around $\mu$. Its mean, median, and mode all coincide at $\mu$. Its skewness is $0$, and its kurtosis is $3$ (excess kurtosis $0$), serving as the standard reference for tail heaviness.</p>
+
+<h3>2. Linear Transformations</h3>
+<p>If $X \sim \mathcal{N}(\mu, \sigma^2)$ and $a \ne 0$, any linear rescaling remains Normal:</p>
+
+$$Y = aX + b \sim \mathcal{N}(a\mu + b,\; a^2\sigma^2), \qquad \text{SD}(Y) = |a|\sigma$$
+
+<p><em>Example (Temperature conversion):</em> If healthy body temperature in Celsius is $T_C \sim \mathcal{N}(37.0,\; 0.3^2)$ °C, converting to Fahrenheit via $T_F = 1.8\,T_C + 32$ gives $T_F \sim \mathcal{N}(98.6,\; 0.54^2)$ °F ($\text{Var}(T_F) = 1.8^2 \times 0.09 = 0.2916$). Adding $32$ shifts the mean without changing the spread.</p>
+
+<h3>3. Sums and Differences of Independent Normals</h3>
+<p>If $X \sim \mathcal{N}(\mu_1, \sigma_1^2)$ and $Y \sim \mathcal{N}(\mu_2, \sigma_2^2)$ are <strong>independent</strong>, both their sum and their difference are Normal:</p>
+
+$$X + Y \sim \mathcal{N}(\mu_1 + \mu_2,\; \sigma_1^2 + \sigma_2^2), \qquad X - Y \sim \mathcal{N}(\mu_1 - \mu_2,\; \sigma_1^2 + \sigma_2^2)$$
+
+<p>More generally, for constants $a$ and $b$ not both zero ($a^2 + b^2 \gt 0$), $aX + bY \sim \mathcal{N}(a\mu_1 + b\mu_2,\; a^2\sigma_1^2 + b^2\sigma_2^2)$. Notice two critical lessons:</p>
+<ul>
+  <li><strong>Variances add even when subtracting:</strong> $X - Y$ is just as uncertain as $X + Y$, because random noise in $X$ and random noise in $Y$ compound rather than cancel.</li>
+  <li><strong>Standard deviations combine by Pythagoras, not simple addition:</strong> $\text{SD}(X \pm Y) = \sqrt{\sigma_1^2 + \sigma_2^2}$, which is strictly smaller than $\sigma_1 + \sigma_2$.</li>
+</ul>
+
+<p><em>Why independence matters:</em> When $(X, Y)$ are jointly Normal with correlation $\rho$, the variance becomes $\text{Var}(X \pm Y) = \sigma_1^2 + \sigma_2^2 \pm 2\rho\sigma_1\sigma_2$. Positive correlation reduces the variance of a difference $X - Y$, which is why paired measurements on the same patient improve precision. (Marginal Normality without independence or joint Normality does not guarantee that $X + Y$ is Normal.)</p>
+
+<p><em>Example (Pharmaceutical tablet weight):</em> Suppose a tablet core weighs $W_1 \sim \mathcal{N}(500,\; 4^2)$ mg and its independent film coating weighs $W_2 \sim \mathcal{N}(20,\; 3^2)$ mg. Because $4^2 + 3^2 = 25$, total tablet weight follows $W_1 + W_2 \sim \mathcal{N}(520,\; 25)$ mg, giving $\text{SD} = 5$ mg (not $4 + 3 = 7$ mg). The chance a tablet exceeds $530$ mg ($+2\sigma$) is $1 - \Phi(2) \approx 0.0228$ ($2.3\%$). Meanwhile, the difference between two independent cores $W_1 - W_1'$ has mean $0$, variance $16 + 16 = 32$, and $\text{SD} = \sqrt{32} \approx 5.66$ mg—wider than a single core's $4$ mg.</p>
+
+<p><em>Sample mean corollary:</em> If $X_1, \dots, X_n$ are independent and identically distributed (i.i.d.) draws from $\mathcal{N}(\mu, \sigma^2)$, then the sample mean satisfies $\bar{X} \sim \mathcal{N}(\mu,\; \sigma^2 / n)$ <strong>exactly</strong> for every sample size $n \ge 1$, with standard error (SE) $\text{SE}(\bar{X}) = \sigma / \sqrt{n}$.</p>
+
+<div class="interactive-widget" id="widget-comb">
+  <h4>Figure 3 · Sum and Difference of Two Independent Normals</h4>
+  <p class="widget-note">Toggle between $X + Y$ and $X - Y$. Even when subtracting two variables shifts the mean to $\mu_1 - \mu_2$, the combined curve (crimson) always widens to $\sigma = \sqrt{\sigma_1^2 + \sigma_2^2}$.</p>
+  <div class="interactive-controls">
+    <button type="button" class="w-btn active" aria-pressed="true" data-comb-op="sum">Sum: X + Y</button>
+    <button type="button" class="w-btn" aria-pressed="false" data-comb-op="diff">Difference: X − Y</button>
+    <label>μ₁: <input type="range" id="comb-m1" min="-5" max="10" step="1" value="6"> <strong id="comb-m1-val">6</strong></label>
+    <label>σ₁: <input type="range" id="comb-s1" min="0.5" max="4" step="0.5" value="2.0"> <strong id="comb-s1-val">2.0</strong></label>
+    <label>μ₂: <input type="range" id="comb-m2" min="-5" max="10" step="1" value="2"> <strong id="comb-m2-val">2</strong></label>
+    <label>σ₂: <input type="range" id="comb-s2" min="0.5" max="4" step="0.5" value="1.5"> <strong id="comb-s2-val">1.5</strong></label>
+  </div>
+  <svg id="norm-comb-svg" viewBox="0 0 600 230" role="img" aria-label="Interactive comparison of X, Y, and their independent sum or difference"></svg>
+  <div class="widget-readout" id="norm-comb-readout" aria-live="polite"></div>
+</div>
+
+<h3>4. Maximum Entropy and Limit Approximations</h3>
+<p>Among all continuous distributions on $(-\infty, \infty)$ with a specified mean $\mu$ and variance $\sigma^2$, the Normal distribution uniquely <strong>maximizes Shannon entropy</strong>. In information-theoretic terms, assuming Normality introduces the least extra structure beyond the first two moments.</p>
+
+<p>Through the <a href="../lln-and-clt/index.html">Central Limit Theorem</a>, the Normal also approximates key discrete models when counts are large:</p>
+<ul>
+  <li><strong>Binomial approximation:</strong> $\text{Binomial}(n, p) \approx \mathcal{N}\big(np,\; np(1 - p)\big)$ when $np \ge 10$ and $n(1 - p) \ge 10$.</li>
+  <li><strong>Poisson approximation:</strong> $\text{Poisson}(\lambda) \approx \mathcal{N}(\lambda, \lambda)$ for large $\lambda$ (typically $\lambda \ge 20$).</li>
+</ul>
+<p>Because each integer count $k$ spans the unit interval $[k - 0.5, k + 0.5]$ on a continuous axis, applying a <strong>continuity correction</strong> ($\pm 0.5$, e.g., $P(X \le k) \approx P(Y \le k + 0.5)$) noticeably improves accuracy.</p>
+
+<h3>5. Gateway to Other Continuous Distributions</h3>
+<p>Many foundational continuous families are built directly from Normal variables:</p>
+<ul>
+  <li><strong>Log-Normal:</strong> If $X \sim \mathcal{N}(\mu, \sigma^2)$, then $Y = e^X$ is positive and right-skewed—widely used for drug concentrations and biomarkers.</li>
+  <li><strong>Chi-Square ($\chi^2_k$):</strong> The sum of $k$ squared independent $\mathcal{N}(0, 1)$ variables, governing sample variance and goodness-of-fit tests.</li>
+  <li><strong>Student's $t$ and $F$:</strong> Formed from ratios involving Normal and Chi-Square variables when $\sigma$ is estimated from sample data rather than known.</li>
+  <li><strong>Multivariate Normal:</strong> Extends the bell curve to correlated vectors $(X_1, \dots, X_p)$; under joint Normality (unlike most continuous distributions), zero <a href="../joint-distributions/index.html">correlation</a> implies full independence.</li>
+</ul>
+
+<h3>6. Checking Normality in Practice</h3>
+<p>It is essential to distinguish <strong>raw-data Normality</strong> from <strong>sampling-distribution Normality</strong>. Individual reference intervals ($\mu \pm 1.96\sigma$) and small-sample exact tests require the raw observations themselves to be approximately Normal. By contrast, for large-sample inference on means, the CLT makes the sampling distribution of $\bar{X}$ nearly Normal even when raw data are moderately skewed.</p>
+
+<p>When raw-data Normality matters, statisticians inspect the data visually first. A <strong>histogram</strong> reveals obvious skewness or multiple peaks. A <strong>Q–Q (quantile–quantile) plot</strong> compares sample quantiles against theoretical Normal quantiles: points hugging a straight line indicate Normality, a curved arc signals skewness, and an S-shape signals heavy or light tails because extreme observations pull away from the line at both ends. Formal tests such as Shapiro–Wilk can supplement plots, but carry a practical caveat: they lack power in small samples and flag trivial, clinically irrelevant departures in very large samples.</p>
+</section>
+
+<section id="applications" class="level2">
+<h2>5. Applications Across Fields</h2>
+<ul>
+  <li><strong>Medicine and Laboratory Diagnostics:</strong> Clinical laboratories define standard reference intervals ($\mu \pm 1.96\sigma$) for normally distributed biomarkers such as hemoglobin, serum sodium, and resting blood pressure.</li>
+  <li><strong>Manufacturing and Quality Control:</strong> Process control charts flag out-of-control shifts beyond $\pm 3\sigma$, and Six Sigma engineering uses Normal tail probabilities to specify defect tolerances.</li>
+  <li><strong>Education and Psychometrics:</strong> Standardized examinations (such as IQ and college entrance tests) and World Health Organization pediatric growth charts convert raw scores into $z$-scores and percentiles.</li>
+  <li><strong>Measurement Science and Engineering:</strong> Repeated laboratory assay readings and electronic sensor noise fluctuate around true values according to additive Gaussian error.</li>
+  <li><strong>Finance and Forecasting:</strong> Short-horizon demand and economic forecast intervals frequently use Normal error assumptions, though risk managers account for heavier tails during extreme market shocks.</li>
+</ul>
+</section>
+
+<section id="clinical-case-study" class="level2">
+<h2>6. Clinical Trials Case Study: Treatment Effect, Z-Test, and Power</h2>
+
+<h3>Clinical Context</h3>
+<p>Consider a randomized, double-blind Phase III hypertension trial assigning $n = 100$ patients to an experimental antihypertensive drug and $n = 100$ patients to placebo ($N = 200$ total). The primary endpoint is change from baseline in sitting systolic blood pressure (SBP) at Week 12. Based on historical trials, within-arm variability is modeled as $\sigma = 15$ mmHg in both arms.</p>
+
+<p>Let $\Delta = \mu_{\text{drug}} - \mu_{\text{placebo}}$ denote the true treatment difference (negative values indicate greater blood pressure reduction on drug).</p>
+
+<h3>Sampling Distribution of the Treatment Difference</h3>
+<p>By the sample-mean property, $\bar{X}_{\text{drug}} \sim \mathcal{N}(\mu_{\text{drug}}, \sigma^2 / n)$ and $\bar{X}_{\text{placebo}} \sim \mathcal{N}(\mu_{\text{placebo}}, \sigma^2 / n)$. Because the two arms are independent, their difference follows:</p>
+
+$$\hat{\Delta} = \bar{X}_{\text{drug}} - \bar{X}_{\text{placebo}} \sim \mathcal{N}\!\left(\Delta,\; \frac{2\sigma^2}{n}\right)$$
+
+<p>With $\sigma = 15$ mmHg and $n = 100$ per arm, the standard error of the treatment difference is:</p>
+
+$$\text{SE}(\hat{\Delta}) = \sqrt{\frac{2(15^2)}{100}} = \sqrt{4.5} \approx 2.121\text{ mmHg}$$
+
+<p><em>(Note: When $\sigma$ is estimated from trial data rather than known, inference uses a two-sample $t$-distribution with $198$ degrees of freedom ($\text{df}$). Because estimating $\sigma$ adds uncertainty, $t$ critical values are slightly wider than $z$—crucial in small samples, though minimal at $\text{df} = 198$, where $t_{0.975, 198} \approx 1.972$ vs. $z_{0.975} \approx 1.960$.)</em></p>
+
+<h3>Part 1: Hypothesis Test and 95% Confidence Interval</h3>
+<p>Suppose the completed trial observes $\hat{\Delta} = -5.5$ mmHg (a $5.5$ mmHg greater SBP drop on drug than placebo). Testing $H_0: \Delta = 0$ at two-sided $\alpha = 0.05$:</p>
+<ul>
+  <li><strong>Test statistic:</strong>
+  $$z = \frac{\hat{\Delta} - 0}{\text{SE}(\hat{\Delta})} = \frac{-5.5}{2.1213} \approx -2.593$$</li>
+  <li><strong>Two-sided $p$-value:</strong>
+  $$p = 2\,\Phi(-2.593) \approx 0.0095$$
+  Because $p \lt 0.05$, the trial provides statistically significant evidence of blood pressure reduction.</li>
+  <li><strong>95% confidence interval:</strong>
+  $$\hat{\Delta} \pm 1.960\,\text{SE}(\hat{\Delta}) = -5.5 \pm 1.960(2.1213) = [-9.66,\; -1.34]\text{ mmHg}$$
+  The entire interval lies below zero, quantifying both direction and precision.</li>
+</ul>
+
+<h3>Part 2: Statistical Power at Design Stage</h3>
+<p>Before enrollment begins, the biostatistician evaluates power assuming a clinically meaningful true effect of $\Delta = -6.0$ mmHg at two-sided $\alpha = 0.05$. Under $H_0$, the trial declares efficacy when $\hat{\Delta} \lt -1.9600 \times 2.1213 = -4.1577$ mmHg. Under the true effect $\Delta = -6.0$ mmHg, the probability of crossing that efficacy threshold is a single Normal tail area:</p>
+
+$$\text{Power} = P(\hat{\Delta} \lt -4.1577 \mid \Delta = -6.0) = \Phi\!\left(\frac{-4.1577 - (-6.0)}{2.1213}\right) = \Phi(0.8685) \approx 0.8074 \text{ (80.7\%)}$$
+
+<p>(The opposite-direction rejection probability $P(\hat{\Delta} \gt +4.1577 \mid \Delta = -6.0) \lt 10^{-6}$ represents harm rather than efficacy and is negligible.) Thus $n = 100$ patients per arm meets the standard $80\%$ power target (exact minimum: $99$ per arm; $90\%$ power requires $132$ per arm).</p>
+
+<div class="interactive-widget" id="widget-trial">
+  <h4>Figure 4 · Clinical Trial Null vs. Alternative Normal Explorer</h4>
+  <p class="widget-note">Adjust sample size per arm ($n$), true treatment effect ($\Delta$), within-arm SD ($\sigma$), and significance level ($\alpha$). Smaller $\sigma$ or larger $n$ narrows both sampling curves, separating $H_0$ from $H_1$ and increasing directional efficacy power.</p>
+  <div class="interactive-controls">
+    <label>n/arm: <input type="range" id="trial-n" min="20" max="250" step="5" value="100"> <strong id="trial-n-val">100</strong></label>
+    <label>True Δ (mmHg): <input type="range" id="trial-delta" min="-12" max="-1" step="0.5" value="-6.0"> <strong id="trial-delta-val">-6.0</strong></label>
+    <label>SD σ (mmHg): <input type="range" id="trial-sd" min="8" max="25" step="1" value="15"> <strong id="trial-sd-val">15</strong></label>
+    <button type="button" class="w-btn active" aria-pressed="true" data-trial-alpha="0.05">α = 0.05</button>
+    <button type="button" class="w-btn" aria-pressed="false" data-trial-alpha="0.01">α = 0.01</button>
+  </div>
+  <svg id="norm-trial-svg" viewBox="0 0 600 236" role="img" aria-label="Overlapping Null and Alternative Normal sampling distributions showing Type I error and statistical power"></svg>
+  <div class="widget-readout" id="norm-trial-readout" aria-live="polite"></div>
+</div>
+</section>
+
+<section id="summary-reference" class="level2">
+<h2>7. Summary Reference</h2>
+<div class="article-table" role="region" aria-label="Normal distribution summary reference table" tabindex="0">
+<table class="summary-table">
+  <thead>
+    <tr>
+      <th>Property</th>
+      <th>Normal Distribution $\mathcal{N}(\mu, \sigma^2)$</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Support</strong></td>
+      <td>$x \in (-\infty, \infty)$</td>
+    </tr>
+    <tr>
+      <td><strong>Parameters</strong></td>
+      <td>Mean $\mu \in (-\infty, \infty)$ (location), variance $\sigma^2 \gt 0$ (scale $\sigma \gt 0$)</td>
+    </tr>
+    <tr>
+      <td><strong>PDF $f(x)$</strong></td>
+      <td>$\dfrac{1}{\sigma\sqrt{2\pi}} \exp\!\left(-\dfrac{(x - \mu)^2}{2\sigma^2}\right)$</td>
+    </tr>
+    <tr>
+      <td><strong>CDF $F(x)$</strong></td>
+      <td>$\Phi\!\left(\dfrac{x - \mu}{\sigma}\right)$ (no elementary closed form)</td>
+    </tr>
+    <tr>
+      <td><strong>Mean / Median / Mode</strong></td>
+      <td>All equal to $\mu$</td>
+    </tr>
+    <tr>
+      <td><strong>Variance / SD</strong></td>
+      <td>$\text{Var}(X) = \sigma^2$, $\quad \text{SD}(X) = \sigma$</td>
+    </tr>
+    <tr>
+      <td><strong>Inflection Points</strong></td>
+      <td>$\mu - \sigma$ and $\mu + \sigma$</td>
+    </tr>
+    <tr>
+      <td><strong>Skewness / Kurtosis</strong></td>
+      <td>Skewness $= 0$; Kurtosis $= 3$ (excess kurtosis $= 0$)</td>
+    </tr>
+    <tr>
+      <td><strong>Standardization</strong></td>
+      <td>$Z = \dfrac{X - \mu}{\sigma} \sim \mathcal{N}(0, 1)$, $\quad X = \mu + \sigma Z$</td>
+    </tr>
+    <tr>
+      <td><strong>Empirical Rule</strong></td>
+      <td>$\mu \pm 1\sigma$: $68.27\%$; $\quad \mu \pm 2\sigma$: $95.45\%$; $\quad \mu \pm 3\sigma$: $99.73\%$</td>
+    </tr>
+    <tr>
+      <td><strong>Key Quantiles ($Z$)</strong></td>
+      <td>$z_{0.90} \approx 1.282$, $\; z_{0.95} \approx 1.645$, $\; z_{0.975} \approx 1.960$, $\; z_{0.995} \approx 2.576$</td>
+    </tr>
+    <tr>
+      <td><strong>Linear Transformation</strong></td>
+      <td>$aX + b \sim \mathcal{N}(a\mu + b,\; a^2\sigma^2)$ for $a \ne 0$</td>
+    </tr>
+    <tr>
+      <td><strong>Independent Sum / Diff</strong></td>
+      <td>$X \pm Y \sim \mathcal{N}(\mu_1 \pm \mu_2,\; \sigma_1^2 + \sigma_2^2)$</td>
+    </tr>
+    <tr>
+      <td><strong>Sample Mean (i.i.d.)</strong></td>
+      <td>$\bar{X} \sim \mathcal{N}\!\left(\mu,\; \dfrac{\sigma^2}{n}\right)$ exactly for all $n \ge 1$</td>
+    </tr>
+    <tr>
+      <td><strong>Primary Connections</strong></td>
+      <td>CLT limit of averages; approximates Binomial &amp; Poisson; generates Log-Normal, $\chi^2$, $t$, and $F$</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+</main>
+</div>
+
+<footer class="site-footer">
+  <span>© Akif Mustafa</span>
+  <span><a href="https://www.linkedin.com/in/akif-mustafa-665b0712a/">LinkedIn</a> · <a href="https://medium.com/@akif.iips">Medium</a> · <a href="https://www.researchgate.net/profile/Akif-Mustafa">ResearchGate</a></span>
+</footer>
+<dialog class="search-dialog" aria-labelledby="search-title">
+  <div class="search-top">
+    <h2 id="search-title">Search articles</h2>
+    <button class="search-close" type="button" aria-label="Close search">×</button>
+  </div>
+  <label class="visually-hidden" for="article-search">Search articles</label>
+  <input class="search-input" id="article-search" type="search" placeholder="Try RMST, Bayesian, crossover, or FDA…" autocomplete="off">
+  <p class="search-status" role="status">Search articles by topic, method, or keyword.</p>
+  <ul class="search-results"></ul>
+</dialog>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/normal-distribution-widgets.js"></script>
+</body>
+</html>
