@@ -1,0 +1,300 @@
+---
+title: "The Exponential Distribution"
+subtitle: "Waiting times, constant hazard rate, memorylessness, the Poisson connection, and survival analysis"
+author: "Akif Mustafa"
+categories: [Foundations, Distributions]
+description: "An introduction to the Exponential distribution: waiting times under a constant rate, PDF, CDF, and survival function, memorylessness, the Poisson connection, competing risks, cross-field applications, and an oncology survival case study."
+format:
+  html:
+    toc: false
+    number-sections: false
+    code-tools: false
+    html-math-method: mathjax
+---
+
+```{=html}
+<details class="article-toc"><summary>Table of contents</summary>
+<nav id="TOC" role="doc-toc" class="toc-active">
+  <h2 id="toc-title">Table of contents</h2>
+  <ul>
+    <li><a href="#what-is-exponential"><span class="header-section-number">1</span> Waiting Time Under a Constant Rate</a></li>
+    <li><a href="#pdf-cdf-survival"><span class="header-section-number">2</span> PDF, CDF, Survival Function, Mean, and Median</a></li>
+    <li><a href="#properties"><span class="header-section-number">3</span> Key Properties and Relationships</a></li>
+    <li><a href="#applications"><span class="header-section-number">4</span> Applications Across Fields</a></li>
+    <li><a href="#clinical-case-study"><span class="header-section-number">5</span> Clinical Trials Case Study: Exponential Survival and Hazard Ratio</a></li>
+    <li><a href="#summary-reference"><span class="header-section-number">6</span> Summary Reference</a></li>
+  </ul>
+</nav>
+</details>
+```
+
+## 1. Waiting Time Under a Constant Rate {#what-is-exponential}
+
+The **Exponential distribution** models the continuous waiting time $T \ge 0$ until the next random event occurs, when events happen independently at a constant average rate $\lambda \gt 0$ per unit time. We write $T \sim \text{Exponential}(\lambda)$. Its support is $[0, \infty)$.
+
+Intuitively, if events arrive randomly at a steady rate—such as phone calls at a clinic desk or radioactive decays—short waits are the most common, while occasional long waits remain possible. The density curve starts at its highest point at $t = 0$ and decays smoothly to the right.
+
+*Parameterization caution:* Textbooks and software use two conventions. The **rate parameterization** uses $\lambda$ (as in R's `dexp(t, rate)`), where mean $= 1/\lambda$. The **scale parameterization** uses $\beta = 1/\lambda$, which equals the mean directly. Throughout this article, $\lambda$ always denotes the rate.
+
+### Conditions and Counterexamples
+An Exponential model fits when three conditions hold:
+
+- **Continuous non-negative time:** Waiting times vary smoothly over $[0, \infty)$.
+- **Constant event rate ($\lambda$):** The instantaneous risk of an event does not rise or fall as time passes.
+- **Independent intervals:** Events occurring in one time window do not alter event probabilities in future windows.
+
+**When the Exponential model fails (counterexamples):**
+
+- **Aging or mechanical wear-out:** Human mortality after middle age and machine component wear increase risk over time (better modeled by a Weibull distribution).
+- **Early high risk followed by recovery:** Post-surgical complication rates peak immediately after an operation and decline afterward.
+- **Scheduled arrivals:** Patients arriving for fixed $15$-minute appointments do not follow random constant-rate waiting times.
+
+## 2. PDF, CDF, Survival Function, Mean, and Median {#pdf-cdf-survival}
+
+Unlike the [Normal distribution](../normal-distribution/index.html), the Exponential distribution has simple closed-form expressions for its density, cumulative probability, and survival tail. For $T \sim \text{Exponential}(\lambda)$ and $t \ge 0$:
+
+- **Probability Density Function (PDF):**
+  $$f(t) = \lambda e^{-\lambda t}$$
+- **Cumulative Distribution Function (CDF):**
+  $$F(t) = P(T \le t) = 1 - e^{-\lambda t}$$
+- **Survival Function (Upper Tail):**
+  $$S(t) = P(T \gt t) = e^{-\lambda t}$$
+
+At $t = 0$, the density equals $\lambda$. Larger $\lambda$ means events happen faster, producing a taller initial peak and steeper decay.
+
+### Mean, Variance, Quantiles, and Median
+Integrating $f(t)$ gives compact formulas for center and spread:
+
+$$E[T] = \frac{1}{\lambda}, \qquad \text{Var}(T) = \frac{1}{\lambda^2}, \qquad \text{SD}(T) = \frac{1}{\lambda}$$
+
+Notice that the **mean equals the standard deviation (SD)** for every Exponential distribution. Solving $F(q) = 1 - e^{-\lambda q} = p$ gives any quantile $Q(p) = -\frac{\ln(1 - p)}{\lambda}$. Setting $p = 0.5$ yields the **median**:
+
+$$\text{Median}(T) = \frac{\ln 2}{\lambda} \approx \frac{0.693}{\lambda}$$
+
+Because the distribution is right-skewed, the median is always strictly smaller than the mean. In fact, $P(T \le 1/\lambda) = 1 - e^{-1} \approx 63.2\%$: nearly two-thirds of waiting times finish before the average wait.
+
+### Worked Examples
+
+**Example 1 (Urgent Care Arrivals):** Patients arrive at an urgent care clinic at a steady average rate of $\lambda = 0.25$ patients per minute.
+
+- **Average and median wait:** Mean wait is $1 / 0.25 = 4.0$ minutes ($\text{SD} = 4.0$ minutes). Median wait is $\ln(2) / 0.25 \approx 2.77$ minutes.
+- **Arrival within $2$ minutes:**
+  $$P(T \le 2) = 1 - e^{-0.25(2)} = 1 - e^{-0.5} \approx 0.3935 \text{ (39.35\%)}$$
+- **Waiting longer than $6$ minutes:**
+  $$S(6) = P(T \gt 6) = e^{-0.25(6)} = e^{-1.5} \approx 0.2231 \text{ (22.3\%)}$$
+
+**Example 2 (Electronic Sensor Lifetime):** A solid-state sensor fails at a constant rate of $\lambda = 0.05$ failures per year (mean lifetime $20$ years; median $\ln(2)/0.05 \approx 13.86$ years).
+
+- **Surviving past $10$ years:** $S(10) = e^{-0.05(10)} = e^{-0.5} \approx 0.6065$ ($60.7\%$).
+- **Failing between Year $5$ and Year $10$:**
+  $$P(5 \lt T \le 10) = S(5) - S(10) = e^{-0.25} - e^{-0.5} \approx 0.7788 - 0.6065 = 0.1723 \text{ (17.2\%)}$$
+
+```{=html}
+<div class="interactive-widget" id="widget-exp-pdf">
+  <h4>Figure 1 · Interactive Exponential PDF and Survival Function Explorer</h4>
+  <p class="widget-note">Adjust rate $\lambda$ and cutoff time $t$. Vertical reference lines mark the median ($\ln 2/\lambda$, dotted) and mean ($1/\lambda$, dashed). Higher $\lambda$ steepens decay and shortens expected waiting time.</p>
+  <div class="interactive-controls">
+    <label>Rate λ: <input type="range" id="exp-lam" min="0.10" max="1.50" step="0.05" value="0.25"> <strong id="exp-lam-val">0.25</strong></label>
+    <label>Cutoff t: <input type="range" id="exp-t" min="0.5" max="12.0" step="0.5" value="2.0"> <strong id="exp-t-val">2.0</strong></label>
+  </div>
+  <div class="rel-grid">
+    <svg id="exp-pdf-svg" viewBox="0 0 310 205" role="img" aria-label="Interactive Exponential probability density function with shaded cumulative area"></svg>
+    <svg id="exp-surv-svg" viewBox="0 0 310 205" role="img" aria-label="Interactive Exponential survival function linked to cutoff time"></svg>
+  </div>
+  <div class="widget-readout" id="exp-pdf-readout" aria-live="polite"></div>
+</div>
+```
+
+## 3. Key Properties and Relationships {#properties}
+
+### 1. Constant Hazard Rate
+In survival analysis, the **hazard function** $h(t) = f(t) / S(t)$ measures the instantaneous event rate at time $t$, given survival up to time $t$. For the Exponential distribution:
+
+$$h(t) = \frac{\lambda e^{-\lambda t}}{e^{-\lambda t}} = \lambda \qquad (\text{constant for all } t \ge 0)$$
+
+Risk neither increases with wear-out nor decreases with adaptation.
+
+### 2. Memorylessness
+A constant hazard produces **memorylessness**: past waiting time has zero effect on the remaining wait. For any $s \ge 0$ and $t \ge 0$:
+
+$$P(T \gt s + t \mid T \gt s) = \frac{P(T \gt s + t)}{P(T \gt s)} = \frac{e^{-\lambda(s + t)}}{e^{-\lambda s}} = e^{-\lambda t} = P(T \gt t)$$
+
+The Exponential distribution is the **only continuous distribution** with this property (its discrete counterpart is the [Geometric distribution](../geometric-negative-binomial/index.html)).
+
+*Example:* In the urgent care clinic ($\lambda = 0.25$/min), suppose $5$ minutes pass without an arrival. The probability of waiting at least $6$ *additional* minutes is still $e^{-0.25(6)} \approx 22.3\%$—identical to starting fresh at time $0$. The clinic is never "overdue" for a patient.
+
+```{=html}
+<div class="interactive-widget" id="widget-exp-mem">
+  <h4>Figure 2 · Memorylessness Explorer: Original Wait vs. Remaining Wait</h4>
+  <p class="widget-note">Adjust rate $\lambda$ and elapsed wait $s$. On the left, the crimson region shows the surviving tail $T \gt s$. Rescaling that tail by $S(s)$ on the right reproduces the exact original $\text{Exponential}(\lambda)$ curve (dashed charcoal).</p>
+  <div class="interactive-controls">
+    <label>Rate λ: <input type="range" id="mem-lam" min="0.15" max="0.75" step="0.05" value="0.25"> <strong id="mem-lam-val">0.25</strong></label>
+    <label>Elapsed s: <input type="range" id="mem-s" min="0.5" max="6.0" step="0.5" value="4.0"> <strong id="mem-s-val">4.0</strong></label>
+  </div>
+  <div class="rel-grid">
+    <svg id="exp-mem-orig-svg" viewBox="0 0 310 212" role="img" aria-label="Original Exponential density showing elapsed time and surviving tail"></svg>
+    <svg id="exp-mem-cond-svg" viewBox="0 0 310 212" role="img" aria-label="Conditional remaining waiting time density matching the original Exponential curve"></svg>
+  </div>
+  <div class="widget-readout" id="exp-mem-readout" aria-live="polite"></div>
+</div>
+```
+
+### 3. Duality with the Poisson Distribution
+The Exponential and [Poisson](../poisson-distribution/index.html) distributions describe the same random arrival process from two angles. If events occur at constant rate $\lambda$, the count of events in $[0, t]$ follows $N(t) \sim \text{Poisson}(\lambda t)$. Waiting longer than $t$ for the first event means observing zero events during $[0, t]$:
+
+$$P(T \gt t) = P\big(N(t) = 0\big) = e^{-\lambda t}$$
+
+Poisson counts how many events happen in a fixed time window; Exponential measures how long we wait between consecutive events.
+
+### 4. Minimum of Independent Exponentials (Competing Risks)
+Suppose a system or patient faces two independent risks with waiting times $T_1 \sim \text{Exponential}(\lambda_1)$ and $T_2 \sim \text{Exponential}(\lambda_2)$. The time until the **first** event occurs is also Exponential with the summed rate:
+
+$$\min(T_1, T_2) \sim \text{Exponential}(\lambda_1 + \lambda_2)$$
+
+Moreover, the probability that Cause $1$ occurs before Cause $2$ equals its share of the total rate:
+
+$$P(T_1 \lt T_2) = \frac{\lambda_1}{\lambda_1 + \lambda_2}$$
+
+*Example:* A medical monitor fails if either its battery ($\lambda_1 = 0.10$/yr) or its sensor ($\lambda_2 = 0.15$/yr) fails independently. First failure follows $\text{Exponential}(0.25)$ (mean $4.0$ years), and the sensor triggers failure first with probability $0.15 / 0.25 = 60\%$.
+
+```{=html}
+<div class="interactive-widget" id="widget-exp-comp">
+  <h4>Figure 3 · Competing Risks: Minimum of Two Independent Exponentials</h4>
+  <p class="widget-note">Adjust independent rates $\lambda_1$ and $\lambda_2$. Combined survival $S_{\min}(t) = e^{-(\lambda_1 + \lambda_2)t}$ (crimson) always drops faster than either individual risk alone.</p>
+  <div class="interactive-controls">
+    <label>Rate λ₁: <input type="range" id="comp-l1" min="0.05" max="0.60" step="0.05" value="0.10"> <strong id="comp-l1-val">0.10</strong></label>
+    <label>Rate λ₂: <input type="range" id="comp-l2" min="0.05" max="0.60" step="0.05" value="0.15"> <strong id="comp-l2-val">0.15</strong></label>
+  </div>
+  <svg id="exp-comp-svg" viewBox="0 0 600 228" role="img" aria-label="Survival curves for two independent risks and their competing minimum"></svg>
+  <div class="widget-readout" id="exp-comp-readout" aria-live="polite"></div>
+</div>
+```
+
+### 5. Scaling and Connections to Gamma and Weibull
+- **Scaling:** Multiplying an Exponential wait by any positive constant $c \gt 0$ preserves Exponential shape: $cT \sim \text{Exponential}(\lambda / c)$ (for example, converting hours to minutes divides $\lambda$ by $60$).
+- **Gamma (Erlang) distribution:** Summing $k$ independent $\text{Exponential}(\lambda)$ waiting times models the total wait until the $k$-th event, yielding $\text{Gamma}(k, \lambda)$ (shape $k$, rate $\lambda$).
+- **Weibull distribution:** Generalizes the Exponential by adding a shape parameter so hazard can increase (wear-out) or decrease (early recovery) over time.
+
+## 4. Applications Across Fields {#applications}
+
+- **Biostatistics and Survival Analysis:** Serves as the baseline constant-hazard model linking hazard rates, median survival, and hazard ratios in clinical trials.
+- **Healthcare Operations and Queueing:** Models random patient inter-arrival times and service durations in emergency departments and call centers.
+- **Reliability Engineering:** Describes lifetimes of electronic circuits and solid-state components during their stable, constant-failure-rate phase.
+- **Physics and Nuclear Medicine:** Models radioactive decay intervals, where the median waiting time equals the physical half-life $t_{1/2} = \ln(2)/\lambda$.
+- **Telecommunications:** Models intervals between incoming network requests or data packets under steady traffic.
+
+## 5. Clinical Trials Case Study: Exponential Survival and Hazard Ratio {#clinical-case-study}
+
+### Clinical Context
+Consider a randomized Phase III oncology trial comparing an experimental targeted therapy against standard chemotherapy on progression-free survival (PFS). At the planning stage, the biostatistician models PFS using an Exponential survival distribution:
+
+- **Control arm:** Historical median PFS is $m_0 = 6.0$ months.
+- **Experimental arm:** Designed to achieve a **hazard ratio (HR)** of $\text{HR} = \lambda_1 / \lambda_0 = 0.70$ (a $30\%$ reduction in instantaneous progression risk).
+
+### Exact Calculations
+Under the Exponential model, hazard rate, median, landmark survival, and [Restricted Mean Survival Time (RMST)](../../rmst/index.html) convert directly:
+
+- **Control hazard and mean:**
+  $$\lambda_0 = \frac{\ln 2}{6.0} \approx 0.1155\text{ per month}, \qquad E[T_0] = \frac{1}{\lambda_0} \approx 8.66\text{ months}$$
+- **Experimental hazard and median:**
+  $$\lambda_1 = 0.70\,\lambda_0 \approx 0.0809\text{ per month}, \qquad m_1 = \frac{\ln 2}{\lambda_1} = \frac{6.0}{0.70} \approx 8.57\text{ months}$$
+  A $30\%$ hazard reduction extends median PFS by $+2.57$ months (and mean PFS from $8.66$ to $12.37$ months).
+- **12-month progression-free survival:**
+  $$S_0(12) = e^{-12\lambda_0} = e^{-2\ln 2} = 0.2500 \text{ (25.0\%)}$$
+  $$S_1(12) = e^{-12\lambda_1} = \big[S_0(12)\big]^{0.70} = (0.2500)^{0.70} \approx 0.3789 \text{ (37.9\%)}$$
+  The therapy raises 12-month PFS by $+12.9$ percentage points.
+- **12-month RMST:** Integrating $S(t)$ up to $t^*$ gives $\text{RMST}(t^*) = \int_0^{t^*} e^{-\lambda t}\,dt = \frac{1 - e^{-\lambda t^*}}{\lambda}$, increasing 12-month RMST from $6.49$ to $7.68$ months ($+1.19$ months).
+
+*Practical note:* From observed trial data, the maximum likelihood estimate of a constant hazard rate is simply $\hat{\lambda} = \text{total events} / \text{total person-time}$ (which reduces to $1/\bar{T}$ without censoring). Exponential planning assumes constant hazards throughout follow-up; when treatment effects are delayed or hazards cross (common in immunotherapy), biostatisticians evaluate Weibull models or non-parametric RMST.
+
+```{=html}
+<div class="interactive-widget" id="widget-exp-trial">
+  <h4>Figure 4 · Clinical Trial Exponential Survival and Hazard Ratio Explorer</h4>
+  <p class="widget-note">Adjust control median PFS ($m_0$), target hazard ratio ($\text{HR}$), and landmark time ($t^*$). Under constant hazards, lowering $\text{HR}$ scales the median to $m_0 / \text{HR}$ and widens the shaded RMST survival benefit.</p>
+  <div class="interactive-controls">
+    <label>Control m₀ (mo): <input type="range" id="etrial-m0" min="3" max="18" step="0.5" value="6.0"> <strong id="etrial-m0-val">6.0</strong></label>
+    <label>Hazard Ratio HR: <input type="range" id="etrial-hr" min="0.40" max="1.00" step="0.05" value="0.70"> <strong id="etrial-hr-val">0.70</strong></label>
+    <label>Landmark t* (mo): <input type="range" id="etrial-t" min="3" max="24" step="1" value="12"> <strong id="etrial-t-val">12</strong></label>
+  </div>
+  <svg id="exp-trial-svg" viewBox="0 0 600 236" role="img" aria-label="Control versus experimental Exponential survival curves showing median PFS and RMST gain"></svg>
+  <div class="widget-readout" id="exp-trial-readout" aria-live="polite"></div>
+</div>
+```
+
+## 6. Summary Reference {#summary-reference}
+
+```{=html}
+<div class="article-table" role="region" aria-label="Exponential distribution summary reference table" tabindex="0">
+<table class="summary-table">
+  <thead>
+    <tr>
+      <th>Property</th>
+      <th>Exponential Distribution $\text{Exponential}(\lambda)$</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Support</strong></td>
+      <td>$t \in [0, \infty)$</td>
+    </tr>
+    <tr>
+      <td><strong>Parameter</strong></td>
+      <td>Rate $\lambda \gt 0$ (alternative scale convention: mean $\beta = 1/\lambda$)</td>
+    </tr>
+    <tr>
+      <td><strong>PDF $f(t)$</strong></td>
+      <td>$\lambda e^{-\lambda t}$ for $t \ge 0$</td>
+    </tr>
+    <tr>
+      <td><strong>CDF $F(t)$</strong></td>
+      <td>$1 - e^{-\lambda t}$ for $t \ge 0$</td>
+    </tr>
+    <tr>
+      <td><strong>Survival $S(t)$</strong></td>
+      <td>$P(T \gt t) = e^{-\lambda t}$</td>
+    </tr>
+    <tr>
+      <td><strong>Hazard Rate $h(t)$</strong></td>
+      <td>$h(t) = \lambda$ (constant over time)</td>
+    </tr>
+    <tr>
+      <td><strong>Mean</strong></td>
+      <td>$E[T] = \dfrac{1}{\lambda}$</td>
+    </tr>
+    <tr>
+      <td><strong>Variance / SD</strong></td>
+      <td>$\text{Var}(T) = \dfrac{1}{\lambda^2}$, $\quad \text{SD}(T) = \dfrac{1}{\lambda}$ (equals mean)</td>
+    </tr>
+    <tr>
+      <td><strong>Quantile &amp; Median</strong></td>
+      <td>$Q(p) = -\dfrac{\ln(1 - p)}{\lambda}$; $\quad \text{Median} = \dfrac{\ln 2}{\lambda} \approx \dfrac{0.693}{\lambda}$</td>
+    </tr>
+    <tr>
+      <td><strong>Skewness / Kurtosis</strong></td>
+      <td>Skewness $= 2$; Kurtosis $= 9$ (excess kurtosis $= 6$, constant for all $\lambda$)</td>
+    </tr>
+    <tr>
+      <td><strong>Memorylessness</strong></td>
+      <td>$P(T \gt s + t \mid T \gt s) = P(T \gt t)$ (unique continuous model)</td>
+    </tr>
+    <tr>
+      <td><strong>Scaling ($c \gt 0$)</strong></td>
+      <td>$cT \sim \text{Exponential}(\lambda / c)$</td>
+    </tr>
+    <tr>
+      <td><strong>Minimum (Independent)</strong></td>
+      <td>$\min(T_1, T_2) \sim \text{Exponential}(\lambda_1 + \lambda_2)$; $\; P(T_1 \lt T_2) = \dfrac{\lambda_1}{\lambda_1 + \lambda_2}$</td>
+    </tr>
+    <tr>
+      <td><strong>MLE (Hazard Rate)</strong></td>
+      <td>$\hat{\lambda} = \dfrac{\text{events}}{\text{total person-time}}$ (equals $1 / \bar{T}$ without censoring)</td>
+    </tr>
+    <tr>
+      <td><strong>Primary Connections</strong></td>
+      <td>Inter-arrival time of Poisson($\lambda$); continuous analog of Geometric; special case of Gamma &amp; Weibull</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+<script src="../../../assets/exponential-distribution-widgets.js"></script>
+```

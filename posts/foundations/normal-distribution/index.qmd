@@ -29,13 +29,9 @@ format:
 </details>
 ```
 
-Previous articles in this series modeled discrete counts—successes in fixed trials ([Binomial](../bernoulli-binomial/index.html)), rare event counts ([Poisson](../poisson-distribution/index.html)), waiting counts ([Geometric and Negative Binomial](../geometric-negative-binomial/index.html)), and finite-population draws ([Hypergeometric](../hypergeometric-distribution/index.html)). Many scientific measurements are not counts. Blood pressure, height, assay readings, and sample averages take values on a continuous scale.
-
-As introduced in [Random Variables and Probability Distributions](../random-variables/index.html) and the [Continuous Uniform distribution](../uniform-distribution/index.html), continuous probabilities are measured as areas under a smooth density curve. Among all continuous probability models, the **Normal distribution** (also called the **Gaussian distribution**) holds a central place in statistics.
-
 ## 1. What Is the Normal Distribution? {#what-is-normal}
 
-A continuous random variable $X$ follows a Normal distribution when its values cluster symmetrically around a central mean $\mu$ and taper smoothly toward both extremes. We write $X \sim \mathcal{N}(\mu, \sigma^2)$, where $\mu \in (-\infty, \infty)$ is the **mean** and $\sigma^2 \gt 0$ is the **variance** (so $\sigma \gt 0$ is the **standard deviation (SD)**). Its support is the entire real line $(-\infty, \infty)$.
+A continuous random variable $X$ follows a **Normal distribution** (also called the **Gaussian distribution**) when its values cluster symmetrically around a central mean $\mu$ and taper smoothly toward both extremes. We write $X \sim \mathcal{N}(\mu, \sigma^2)$, where $\mu \in (-\infty, \infty)$ is the **mean** and $\sigma^2 \gt 0$ is the **variance** (so $\sigma \gt 0$ is the **standard deviation (SD)**). Its support is the entire real line $(-\infty, \infty)$.
 
 *Notation caution:* Mathematical statistics writes $\mathcal{N}(\mu, \sigma^2)$ using the variance, whereas statistical software such as R (`dnorm(x, mean, sd)`) takes the standard deviation $\sigma$. Always verify which convention a formula or function expects.
 
@@ -216,17 +212,7 @@ More generally, for constants $a$ and $b$ not both zero ($a^2 + b^2 \gt 0$), $aX
 </div>
 ```
 
-### 4. Maximum Entropy and Limit Approximations
-Among all continuous distributions on $(-\infty, \infty)$ with a specified mean $\mu$ and variance $\sigma^2$, the Normal distribution uniquely **maximizes Shannon entropy**. In information-theoretic terms, assuming Normality introduces the least extra structure beyond the first two moments.
-
-Through the [Central Limit Theorem](../lln-and-clt/index.html), the Normal also approximates key discrete models when counts are large:
-
-- **Binomial approximation:** $\text{Binomial}(n, p) \approx \mathcal{N}\big(np,\; np(1 - p)\big)$ when $np \ge 10$ and $n(1 - p) \ge 10$.
-- **Poisson approximation:** $\text{Poisson}(\lambda) \approx \mathcal{N}(\lambda, \lambda)$ for large $\lambda$ (typically $\lambda \ge 20$).
-
-Because each integer count $k$ spans the unit interval $[k - 0.5, k + 0.5]$ on a continuous axis, applying a **continuity correction** ($\pm 0.5$, e.g., $P(X \le k) \approx P(Y \le k + 0.5)$) noticeably improves accuracy.
-
-### 5. Gateway to Other Continuous Distributions
+### 4. Gateway to Other Continuous Distributions
 Many foundational continuous families are built directly from Normal variables:
 
 - **Log-Normal:** If $X \sim \mathcal{N}(\mu, \sigma^2)$, then $Y = e^X$ is positive and right-skewed—widely used for drug concentrations and biomarkers.
@@ -234,7 +220,7 @@ Many foundational continuous families are built directly from Normal variables:
 - **Student's $t$ and $F$:** Formed from ratios involving Normal and Chi-Square variables when $\sigma$ is estimated from sample data rather than known.
 - **Multivariate Normal:** Extends the bell curve to correlated vectors $(X_1, \dots, X_p)$; under joint Normality (unlike most continuous distributions), zero [correlation](../joint-distributions/index.html) implies full independence.
 
-### 6. Checking Normality in Practice
+### 5. Checking Normality in Practice
 It is essential to distinguish **raw-data Normality** from **sampling-distribution Normality**. Individual reference intervals ($\mu \pm 1.96\sigma$) and small-sample exact tests require the raw observations themselves to be approximately Normal. By contrast, for large-sample inference on means, the CLT makes the sampling distribution of $\bar{X}$ nearly Normal even when raw data are moderately skewed.
 
 When raw-data Normality matters, statisticians inspect the data visually first. A **histogram** reveals obvious skewness or multiple peaks. A **Q–Q (quantile–quantile) plot** compares sample quantiles against theoretical Normal quantiles: points hugging a straight line indicate Normality, a curved arc signals skewness, and an S-shape signals heavy or light tails because extreme observations pull away from the line at both ends. Formal tests such as Shapiro–Wilk can supplement plots, but carry a practical caveat: they lack power in small samples and flag trivial, clinically irrelevant departures in very large samples.
@@ -370,7 +356,7 @@ $$\text{Power} = P(\hat{\Delta} \lt -4.1577 \mid \Delta = -6.0) = \Phi\!\left(\f
     </tr>
     <tr>
       <td><strong>Primary Connections</strong></td>
-      <td>CLT limit of averages; approximates Binomial &amp; Poisson; generates Log-Normal, $\chi^2$, $t$, and $F$</td>
+      <td>CLT limit of averages; generates Log-Normal, $\chi^2$, $t$, and $F$</td>
     </tr>
   </tbody>
 </table>
