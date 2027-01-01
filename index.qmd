@@ -32,7 +32,7 @@ listing:
     <div class="track-grid">
       <a class="track-card" href="foundations.html">
         <div>
-          <span class="track-kicker">13 Articles</span>
+          <span class="track-kicker">14 Articles</span>
           <h3>Statistics Foundations</h3>
           <p>Core probability and statistics concepts explained in plain language with interactive HTML illustrations.</p>
         </div>
