@@ -1,0 +1,293 @@
+---
+title: "The Beta Distribution"
+subtitle: "Probabilities of probabilities, shape flexibility on (0, 1), Beta–Binomial conjugacy, order statistics, and Bayesian Phase II trials"
+author: "Akif Mustafa"
+categories: [Foundations, Distributions]
+description: "An introduction to the Beta distribution: modeling proportions on (0, 1), the Beta function, shape regimes, mean and variance, Beta-Binomial Bayesian updating, order statistics of Uniform draws, cross-field applications, and a Bayesian Phase II oncology Go/No-Go case study."
+format:
+  html:
+    toc: false
+    number-sections: false
+    code-tools: false
+    html-math-method: mathjax
+---
+
+```{=html}
+<details class="article-toc"><summary>Table of contents</summary>
+<nav id="TOC" role="doc-toc" class="toc-active">
+  <h2 id="toc-title">Table of contents</h2>
+  <ul>
+    <li><a href="#what-is-beta"><span class="header-section-number">1</span> A Distribution for Proportions and Probabilities</a></li>
+    <li><a href="#pdf-and-shapes"><span class="header-section-number">2</span> Density, the Beta Function, Moments, and Shape Flexibility</a></li>
+    <li><a href="#properties"><span class="header-section-number">3</span> Key Properties and Relationships</a></li>
+    <li><a href="#applications"><span class="header-section-number">4</span> Applications Across Fields</a></li>
+    <li><a href="#clinical-case-study"><span class="header-section-number">5</span> Clinical Trials Case Study: Bayesian Phase II Go/No-Go Decision</a></li>
+    <li><a href="#summary-reference"><span class="header-section-number">6</span> Summary Reference</a></li>
+  </ul>
+</nav>
+</details>
+```
+
+## 1. A Distribution for Proportions and Probabilities {#what-is-beta}
+
+Many unknown quantities in science and statistics live strictly between $0$ and $1$: a drug's true response rate, a diagnostic test's sensitivity, a patient's medication adherence, or a website's conversion rate. The [Normal distribution](../normal-distribution/index.html) spans $(-\infty, \infty)$ and the [Gamma distribution](../gamma-distribution/index.html) spans $(0, \infty)$; neither respects both $0$ and $1$ boundaries. The **Beta distribution** is the standard continuous model for random variables bounded on $(0, 1)$.
+
+We write $X \sim \text{Beta}(\alpha, \beta)$, where $\alpha \gt 0$ and $\beta \gt 0$ are two positive **shape** parameters. Its support is $x \in (0, 1)$ (extendable to $[0, 1]$ when $\alpha \ge 1$ and $\beta \ge 1$).
+
+### Intuitive Meaning of $\alpha$ and $\beta$
+The clearest way to understand $\text{Beta}(\alpha, \beta)$ is to view $\alpha$ as **pseudo-successes** and $\beta$ as **pseudo-failures**:
+
+- Their ratio $\mu = \frac{\alpha}{\alpha + \beta}$ determines the **center** (mean proportion).
+- Their sum $\kappa = \alpha + \beta$ acts as an **effective sample size** (concentration): larger $\alpha + \beta$ pulls the curve tightly around $\mu$.
+
+### Conditions and Counterexamples
+A Beta model fits when outcomes are continuous proportions bounded on $(0, 1)$—or bounded on any known finite interval $[a, b]$, which rescales cleanly via $Y = a + (b - a)X$.
+
+**When the Beta model fails (counterexamples):**
+
+- **Discrete counts:** Counting responders out of $n$ patients requires a [Binomial distribution](../bernoulli-binomial/index.html).
+- **Unbounded positive quantities:** Waiting times or healthcare costs require [Exponential](../exponential-distribution/index.html) or [Gamma](../gamma-distribution/index.html) models.
+- **Boundary point masses:** If many patients record *exact* $0\%$ or $100\%$ adherence, a pure continuous Beta assigns zero probability to exact endpoints (requiring a zero- or one-inflated Beta model).
+
+## 2. Density, the Beta Function, Moments, and Shape Flexibility {#pdf-and-shapes}
+
+### Probability Density Function (PDF)
+For $X \sim \text{Beta}(\alpha, \beta)$ and $0 \lt x \lt 1$, the probability density function (PDF) is:
+
+$$f(x) = \frac{1}{B(\alpha, \beta)}\, x^{\alpha - 1}(1 - x)^{\beta - 1}$$
+
+The normalizing constant $B(\alpha, \beta)$ is the **Beta function**, defined through the Gamma function $\Gamma(\cdot)$ so that the total area on $(0, 1)$ equals $1$:
+
+$$B(\alpha, \beta) = \int_0^1 t^{\alpha - 1}(1 - t)^{\beta - 1}\,dt = \frac{\Gamma(\alpha)\,\Gamma(\beta)}{\Gamma(\alpha + \beta)}$$
+
+Each factor in $f(x)$ has a direct role: $x^{\alpha - 1}$ pulls mass toward $1$ when $\alpha$ is large, while $(1 - x)^{\beta - 1}$ pulls mass toward $0$ when $\beta$ is large. Notice that $x^{\alpha - 1}(1 - x)^{\beta - 1}$ matches the exact algebraic form of the Binomial likelihood $p^k(1 - p)^{n - k}$.
+
+### Shape Flexibility on $(0, 1)$
+By varying $\alpha$ and $\beta$, the Beta family adapts to nearly any continuous shape on $(0, 1)$:
+
+- **Uniform ($\alpha = 1, \beta = 1$):** Exact [Standard Uniform](../uniform-distribution/index.html) $\text{Uniform}(0, 1)$ with flat density $f(x) = 1$.
+- **Unimodal bell ($\alpha \gt 1, \beta \gt 1$):** Starts and ends at $0$ with a single peak at the mode $\frac{\alpha - 1}{\alpha + \beta - 2}$ (symmetric if $\alpha = \beta$, right-skewed if $\alpha \lt \beta$, left-skewed if $\alpha \gt \beta$).
+- **U-shaped ($\alpha \lt 1, \beta \lt 1$):** Density diverges toward both $0$ and $1$, concentrating probability near extremes (e.g., Jeffreys prior $\text{Beta}(0.5, 0.5)$).
+- **Monotone / J-shaped ($\alpha \le 1 \le \beta$ or $\beta \le 1 \le \alpha$, not both $1$):** Strictly decreasing or increasing, piling probability near one boundary—reaching a finite boundary peak when one parameter equals $1$ (such as $\text{Beta}(1, 4)$), or diverging toward $\infty$ when one parameter is below $1$.
+
+### Mean, Variance, Standard Deviation, and Cumulative Distribution
+The mean, variance, and standard deviation (SD) follow compact formulas in terms of $\alpha$ and $\beta$, as well as mean $\mu = \frac{\alpha}{\alpha + \beta}$ and concentration $\kappa = \alpha + \beta$:
+
+$$E[X] = \frac{\alpha}{\alpha + \beta} = \mu, \qquad \text{Var}(X) = \frac{\alpha\beta}{(\alpha + \beta)^2(\alpha + \beta + 1)} = \frac{\mu(1 - \mu)}{\kappa + 1}$$
+
+$$\text{SD}(X) = \sqrt{\text{Var}(X)}, \qquad \text{Mode} = \frac{\alpha - 1}{\alpha + \beta - 2} \quad (\alpha \gt 1,\; \beta \gt 1)$$
+
+For general $\alpha, \beta$, the cumulative distribution function (CDF) $F(x) = I_x(\alpha, \beta)$ (the regularized incomplete beta function) is evaluated numerically. For small integer parameters, $f(x)$ is a simple polynomial that integrates directly by hand.
+
+### Worked Examples
+
+**Example 1 (Medication Adherence — Exact Polynomial CDF):** Suppose daily adherence proportion in a clinic cohort follows $X \sim \text{Beta}(4, 2)$.
+
+- **PDF:** $B(4, 2) = \frac{\Gamma(4)\,\Gamma(2)}{\Gamma(6)} = \frac{3!\,1!}{5!} = \frac{6}{120} = \frac{1}{20}$, so $f(x) = 20\,x^3(1 - x)$.
+- **Moments:** Mean $= 4 / 6 \approx 0.667$, Mode $= (4 - 1) / (4 + 2 - 2) = 0.750$, $\text{Var}(X) = \frac{4 \times 2}{6^2 \times 7} = \frac{8}{252} \approx 0.0317$, and $\text{SD}(X) \approx 0.178$.
+- **Probability of at least $80\%$ adherence ($X \ge 0.80$):**
+  $$F(x) = \int_0^x 20(t^3 - t^4)\,dt = 5x^4 - 4x^5$$
+  $$P(X \ge 0.80) = 1 - \big(5(0.80)^4 - 4(0.80)^5\big) = 1 - (2.048 - 1.31072) = 0.26272 \text{ (26.3\%)}$$
+
+**Example 2 (Diagnostic Assay Sensitivity — Mean and Concentration):** Suppose a rapid diagnostic assay has average sensitivity $\mu = 0.85$ across hospitals with concentration $\kappa = \alpha + \beta = 20$, giving $\alpha = 20(0.85) = 17$ and $\beta = 3$, so $X \sim \text{Beta}(17, 3)$.
+
+- **Summary moments:** Mean $= 0.85$, Mode $= 16 / 18 \approx 0.889$, $\text{Var}(X) = \frac{0.85(0.15)}{21} \approx 0.00607$, and $\text{SD}(X) \approx 0.078$.
+- **Low-performance risk ($X \lt 0.75$):** Evaluating the Beta CDF gives $P(X \lt 0.75) \approx 0.1113$ ($11.1\%$), with a central $95\%$ interval of $[0.669,\; 0.966]$.
+
+```{=html}
+<div class="interactive-widget" id="widget-beta-pdf">
+  <h4>Figure 1 · Interactive Beta PDF and CDF Explorer</h4>
+  <p class="widget-note">Select a shape preset or adjust $\alpha$, $\beta$, and cutoff $x$. Vertical lines mark the mode (dotted, when $\alpha \gt 1$ and $\beta \gt 1$) and mean (dashed). Notice how $\alpha$ and $\beta$ control both location and concentration on $(0, 1)$.</p>
+  <div class="interactive-controls">
+    <button type="button" class="w-btn" aria-pressed="false" data-beta-preset="0.5,0.5">U (0.5, 0.5)</button>
+    <button type="button" class="w-btn" aria-pressed="false" data-beta-preset="1.0,1.0">Uniform (1, 1)</button>
+    <button type="button" class="w-btn" aria-pressed="false" data-beta-preset="2.0,5.0">Right (2, 5)</button>
+    <button type="button" class="w-btn active" aria-pressed="true" data-beta-preset="4.0,2.0">Left (4, 2)</button>
+    <button type="button" class="w-btn" aria-pressed="false" data-beta-preset="8.0,8.0">Bell (8, 8)</button>
+    <label>α: <input type="range" id="beta-a" min="0.5" max="15.0" step="0.5" value="4.0"> <strong id="beta-a-val">4.0</strong></label>
+    <label>β: <input type="range" id="beta-b" min="0.5" max="15.0" step="0.5" value="2.0"> <strong id="beta-b-val">2.0</strong></label>
+    <label>Cutoff x: <input type="range" id="beta-x" min="0.05" max="0.95" step="0.05" value="0.80"> <strong id="beta-x-val">0.80</strong></label>
+  </div>
+  <div class="rel-grid">
+    <svg id="beta-pdf-svg" viewBox="0 0 310 205" role="img" aria-label="Interactive Beta probability density function with shaded cumulative area"></svg>
+    <svg id="beta-cdf-svg" viewBox="0 0 310 205" role="img" aria-label="Interactive Beta cumulative distribution function linked to cutoff"></svg>
+  </div>
+  <div class="widget-readout" id="beta-pdf-readout" aria-live="polite"></div>
+</div>
+```
+
+## 3. Key Properties and Relationships {#properties}
+
+### 1. Reflection Symmetry
+If $X \sim \text{Beta}(\alpha, \beta)$, then $1 - X \sim \text{Beta}(\beta, \alpha)$. Swapping $\alpha$ and $\beta$ reflects the curve across $0.5$. Whenever $\alpha = \beta$, the distribution is perfectly symmetric around $0.5$.
+
+### 2. Beta–Binomial Conjugacy (Bayesian Updating)
+The Beta distribution is the **conjugate prior** for an unknown Bernoulli or Binomial success probability $p$. Starting with prior $p \sim \text{Beta}(\alpha_0, \beta_0)$ and observing $k$ successes and $n - k$ failures in $n$ independent trials yields an exact Beta posterior:
+
+$$p \mid k \sim \text{Beta}(\alpha_0 + k,\; \beta_0 + n - k)$$
+
+Updating simply adds observed successes to $\alpha_0$ and observed failures to $\beta_0$. Moreover, the posterior mean is a weighted average of the prior mean and the observed sample proportion $k / n$:
+
+$$E[p \mid k] = \frac{\alpha_0 + k}{\alpha_0 + \beta_0 + n} = \left(\frac{\alpha_0 + \beta_0}{\alpha_0 + \beta_0 + n}\right)\frac{\alpha_0}{\alpha_0 + \beta_0} + \left(\frac{n}{\alpha_0 + \beta_0 + n}\right)\frac{k}{n}$$
+
+As $n$ grows large, data weight approaches $1$ and the posterior concentrates tightly around the true probability.
+
+```{=html}
+<div class="interactive-widget" id="widget-beta-bayes">
+  <h4>Figure 2 · Bayesian Beta–Binomial Updating Explorer</h4>
+  <p class="widget-note">Choose a prior or adjust $\alpha_0$, $\beta_0$, trials $n$, and successes $k$. The crimson posterior updates to $\text{Beta}(\alpha_0 + k,\; \beta_0 + n - k)$, pulling smoothly between the dashed prior and observed proportion $k/n$ (gray dot) while narrowing the shaded equal-tailed $95\%$ credible interval (CrI).</p>
+  <div class="interactive-controls">
+    <button type="button" class="w-btn" aria-pressed="false" data-bb-prior="1.0,1.0">Uniform (1, 1)</button>
+    <button type="button" class="w-btn" aria-pressed="false" data-bb-prior="0.5,0.5">Jeffreys (0.5, 0.5)</button>
+    <button type="button" class="w-btn active" aria-pressed="true" data-bb-prior="1.0,4.0">Skeptical (1, 4)</button>
+    <button type="button" class="w-btn" aria-pressed="false" data-bb-prior="3.0,7.0">Informative (3, 7)</button>
+    <label>α₀: <input type="range" id="bb-a0" min="0.5" max="10" step="0.5" value="1.0"> <strong id="bb-a0-val">1.0</strong></label>
+    <label>β₀: <input type="range" id="bb-b0" min="0.5" max="10" step="0.5" value="4.0"> <strong id="bb-b0-val">4.0</strong></label>
+    <label>Trials n: <input type="range" id="bb-n" min="5" max="60" step="1" value="30"> <strong id="bb-n-val">30</strong></label>
+    <label>Successes k: <input type="range" id="bb-k" min="0" max="30" step="1" value="10"> <strong id="bb-k-val">10</strong></label>
+  </div>
+  <svg id="beta-bayes-svg" viewBox="0 0 600 232" role="img" aria-label="Prior and posterior Beta densities for Bayesian Binomial updating"></svg>
+  <div class="widget-readout" id="beta-bayes-readout" aria-live="polite"></div>
+</div>
+```
+
+### 3. Order Statistics of Uniform Draws
+Suppose $U_1, U_2, \dots, U_n$ are independent $\text{Uniform}(0, 1)$ random variables sorted from smallest to largest: $U_{(1)} \le U_{(2)} \le \dots \le U_{(n)}$. Then the $k$-th smallest value follows an exact Beta distribution:
+
+$$U_{(k)} \sim \text{Beta}(k,\; n - k + 1), \qquad E[U_{(k)}] = \frac{k}{n + 1}$$
+
+Intuitively, for $U_{(k)}$ to land near $x$, exactly $k - 1$ draws must fall below $x$ (contributing $x^{k - 1}$) and $n - k$ draws must fall above $x$ (contributing $(1 - x)^{n - k}$). For example, the sample median of $n = 7$ Uniform draws ($k = 4$) follows $\text{Beta}(4, 4)$, centered at $0.50$ with $\text{SD} \approx 0.167$ and $95\%$ interval $[0.184,\; 0.816]$.
+
+```{=html}
+<div class="interactive-widget" id="widget-beta-order">
+  <h4>Figure 3 · Order Statistics of Uniform(0, 1) Draws</h4>
+  <p class="widget-note">Adjust sample size $n$ and rank $k$. All $n$ sorted positions appear in light gray, with the selected $k$-th order statistic $U_{(k)} \sim \text{Beta}(k,\; n - k + 1)$ highlighted in crimson and centered at $k / (n + 1)$.</p>
+  <div class="interactive-controls">
+    <label>Sample size n: <input type="range" id="ord-n" min="3" max="15" step="1" value="7"> <strong id="ord-n-val">7</strong></label>
+    <label>Rank k: <input type="range" id="ord-k" min="1" max="7" step="1" value="4"> <strong id="ord-k-val">4</strong></label>
+  </div>
+  <svg id="beta-order-svg" viewBox="0 0 600 228" role="img" aria-label="Beta densities of all order statistics from n Uniform(0, 1) draws"></svg>
+  <div class="widget-readout" id="beta-order-readout" aria-live="polite"></div>
+</div>
+```
+
+### 4. Connections to Other Distributions
+- **Standard Uniform:** $\text{Beta}(1, 1) = \text{Uniform}(0, 1)$.
+- **Gamma ratio:** If independent $X \sim \text{Gamma}(\alpha, \lambda)$ and $Y \sim \text{Gamma}(\beta, \lambda)$ share the same rate $\lambda$, then $\frac{X}{X + Y} \sim \text{Beta}(\alpha, \beta)$.
+- **Beta–Binomial model:** Mixing a Binomial success probability $p \sim \text{Beta}(\alpha, \beta)$ across clusters or patients creates the overdispersed Beta–Binomial count distribution.
+- **Dirichlet distribution:** Generalizes the Beta distribution to vectors of $m$ proportions $(p_1, \dots, p_m)$ summing to $1$.
+- **Normal convergence:** As both $\alpha$ and $\beta$ grow large (with $\mu$ away from $0$ and $1$), the Beta density becomes nearly [Normal](../normal-distribution/index.html).
+
+## 4. Applications Across Fields {#applications}
+
+- **Bayesian Clinical Trials:** Models uncertainty in tumor response rates, toxicity probabilities, and Go/No-Go decision criteria in Phase I and Phase II studies.
+- **A/B Testing and Product Analytics:** Estimates click-through and conversion rates and computes the exact posterior probability that one variant outperforms another.
+- **Project Management (Program Evaluation and Review Technique, PERT):** Rescales a Beta distribution onto $[a, b]$ to model task completion times from optimistic, most likely, and pessimistic estimates.
+- **Epidemiology and Diagnostics:** Quantifies uncertainty in disease prevalence, vaccine efficacy, and diagnostic test sensitivity and specificity.
+- **Quality Control and Reliability:** Models batch defect proportions and builds distribution-free tolerance intervals via order statistics.
+
+## 5. Clinical Trials Case Study: Bayesian Phase II Go/No-Go Decision {#clinical-case-study}
+
+### Clinical Context
+Consider a single-arm Phase II oncology trial evaluating objective response rate (ORR), denoted $p$, for a new targeted therapy. Historical standard care achieves an ORR of $p_0 = 20\%$. The protocol specifies a Bayesian **Go** criterion: advance to Phase III if the posterior probability that true ORR exceeds $20\%$ is at least $90\%$:
+
+$$P(p \gt 0.20 \mid \text{data}) \ge 0.90$$
+
+### Prior and Observed Data
+Before enrollment, the team selects a weakly informative, skeptical prior centered at the historical $20\%$ rate with an effective sample size of $5$ patients:
+
+$$p \sim \text{Beta}(\alpha_0 = 1,\; \beta_0 = 4)$$
+
+Under this prior, $E[p] = 1/5 = 20.0\%$ and $P(p \gt 0.20) = (1 - 0.20)^4 = 40.96\%$.
+
+The trial enrolls $n = 30$ patients and observes $k = 10$ objective responses (sample ORR $= 33.3\%$).
+
+### Posterior Update and Decision
+Applying Beta–Binomial conjugacy adds $10$ responses and $20$ non-responses to the prior:
+
+$$p \mid (k = 10, n = 30) \sim \text{Beta}(1 + 10,\; 4 + 20) = \text{Beta}(11,\; 24)$$
+
+- **Posterior mean and SD:** $E[p \mid \text{data}] = 11 / 35 \approx 31.4\%$ ($\text{SD} \approx 7.7\%$). Notice the gentle shrinkage from the observed $33.3\%$ toward the $20\%$ prior mean.
+- **Equal-tailed $95\%$ credible interval (CrI):** $[17.4\%,\; 47.5\%]$.
+- **Go/No-Go probability:** $P(p \gt 0.20 \mid \text{data}) = 1 - I_{0.20}(11, 24) \approx 0.9380$ ($93.8\%$). Because $93.8\% \ge 90\%$, the trial triggers a **Go** decision.
+
+*Prior sensitivity check:* Under a flat $\text{Beta}(1, 1)$ prior, the posterior becomes $\text{Beta}(11, 21)$ with mean $34.4\%$ and $P(p \gt 0.20 \mid \text{data}) \approx 96.7\%$ (equal-tailed $95\%$ CrI $[19.2\%,\; 51.4\%]$). By contrast, if only $k = 8$ of $30$ patients ($26.7\%$) responded under the $\text{Beta}(1, 4)$ prior, posterior $\text{Beta}(9, 26)$ would yield $P(p \gt 0.20 \mid \text{data}) \approx 77.3\% \lt 90\%$ (**No-Go**). Evaluating how conclusions shift across priors is central to [Reverse Bayes and Robust Bayes](../../reverse-robust-bayes/index.html) analysis.
+
+```{=html}
+<div class="interactive-widget" id="widget-beta-trial">
+  <h4>Figure 4 · Bayesian Phase II Oncology Go/No-Go Explorer</h4>
+  <p class="widget-note">Select a prior and adjust sample size ($n$), observed responders ($k$), and historical benchmark ($p_0$). The crimson shaded area equals $P(p \gt p_0 \mid \text{data})$; crossing $90\%$ triggers a Go decision for Phase III.</p>
+  <div class="interactive-controls">
+    <button type="button" class="w-btn active" aria-pressed="true" data-btrial-prior="1,4">Skeptical Beta(1, 4)</button>
+    <button type="button" class="w-btn" aria-pressed="false" data-btrial-prior="1,1">Uniform Beta(1, 1)</button>
+    <button type="button" class="w-btn" aria-pressed="false" data-btrial-prior="3,7">Optimistic Beta(3, 7)</button>
+    <label>Patients n: <input type="range" id="btrial-n" min="10" max="60" step="1" value="30"> <strong id="btrial-n-val">30</strong></label>
+    <label>Responses k: <input type="range" id="btrial-k" min="0" max="30" step="1" value="10"> <strong id="btrial-k-val">10</strong></label>
+    <label>Benchmark p₀: <input type="range" id="btrial-p0" min="0.10" max="0.50" step="0.05" value="0.20"> <strong id="btrial-p0-val">20%</strong></label>
+  </div>
+  <svg id="beta-trial-svg" viewBox="0 0 600 236" role="img" aria-label="Prior and posterior Beta curves showing Bayesian Phase II Go/No-Go probability"></svg>
+  <div class="widget-readout" id="beta-trial-readout" aria-live="polite"></div>
+</div>
+```
+
+## 6. Summary Reference {#summary-reference}
+
+```{=html}
+<div class="article-table" role="region" aria-label="Beta distribution summary reference table" tabindex="0">
+<table class="summary-table">
+  <thead>
+    <tr>
+      <th>Property</th>
+      <th>Beta Distribution $\text{Beta}(\alpha, \beta)$</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Support</strong></td>
+      <td>$x \in (0, 1)$ (extendable to $[0, 1]$ when $\alpha \ge 1, \beta \ge 1$)</td>
+    </tr>
+    <tr>
+      <td><strong>Parameters</strong></td>
+      <td>Shape parameters $\alpha \gt 0$, $\beta \gt 0$ (mean $\mu = \alpha/(\alpha+\beta)$, concentration $\kappa = \alpha + \beta$)</td>
+    </tr>
+    <tr>
+      <td><strong>PDF $f(x)$</strong></td>
+      <td>$\dfrac{1}{B(\alpha, \beta)}\, x^{\alpha - 1}(1 - x)^{\beta - 1}$, where $B(\alpha, \beta) = \dfrac{\Gamma(\alpha)\,\Gamma(\beta)}{\Gamma(\alpha + \beta)}$</td>
+    </tr>
+    <tr>
+      <td><strong>CDF $F(x)$</strong></td>
+      <td>Regularized incomplete beta function $I_x(\alpha, \beta)$</td>
+    </tr>
+    <tr>
+      <td><strong>Mean</strong></td>
+      <td>$E[X] = \dfrac{\alpha}{\alpha + \beta} = \mu$</td>
+    </tr>
+    <tr>
+      <td><strong>Variance / SD</strong></td>
+      <td>$\text{Var}(X) = \dfrac{\alpha\beta}{(\alpha + \beta)^2(\alpha + \beta + 1)} = \dfrac{\mu(1 - \mu)}{\kappa + 1}$</td>
+    </tr>
+    <tr>
+      <td><strong>Mode</strong></td>
+      <td>$\dfrac{\alpha - 1}{\alpha + \beta - 2}$ for $\alpha \gt 1, \beta \gt 1$ (any $x \in [0, 1]$ if $\alpha = \beta = 1$; at $0$ or $1$ when monotone; bimodal at both boundaries if $\alpha \lt 1, \beta \lt 1$)</td>
+    </tr>
+    <tr>
+      <td><strong>Reflection Symmetry</strong></td>
+      <td>$1 - X \sim \text{Beta}(\beta, \alpha)$; symmetric around $0.5$ when $\alpha = \beta$</td>
+    </tr>
+    <tr>
+      <td><strong>Bayesian Conjugacy</strong></td>
+      <td>Prior $\text{Beta}(\alpha_0, \beta_0)$ + $k$ successes in $n$ trials $\implies \text{Beta}(\alpha_0 + k,\; \beta_0 + n - k)$</td>
+    </tr>
+    <tr>
+      <td><strong>Order Statistics</strong></td>
+      <td>$k$-th smallest of $n$ independent $\text{Uniform}(0, 1)$ draws follows $\text{Beta}(k,\; n - k + 1)$</td>
+    </tr>
+    <tr>
+      <td><strong>Primary Connections</strong></td>
+      <td>$\text{Beta}(1, 1) = \text{Uniform}(0, 1)$; Gamma ratio $X/(X+Y)$; Beta–Binomial; Dirichlet; Normal as $\alpha, \beta \to \infty$</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+<script src="../../../assets/beta-distribution-widgets.js"></script>
+```
