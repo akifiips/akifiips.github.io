@@ -1,0 +1,302 @@
+---
+title: "The Gamma Distribution"
+subtitle: "Waiting time for multiple events, shape and rate parameters, additivity, Bayesian conjugacy, and clinical trial accrual"
+author: "Akif Mustafa"
+categories: [Foundations, Distributions]
+description: "An introduction to the Gamma distribution: waiting time for multiple events, the Gamma function, shape and rate parameters, additivity, scaling, Chi-Square and Normal links, Bayesian Gamma-Poisson updating, cross-field applications, and an event-driven clinical trial case study."
+format:
+  html:
+    toc: false
+    number-sections: false
+    code-tools: false
+    html-math-method: mathjax
+---
+
+```{=html}
+<details class="article-toc"><summary>Table of contents</summary>
+<nav id="TOC" role="doc-toc" class="toc-active">
+  <h2 id="toc-title">Table of contents</h2>
+  <ul>
+    <li><a href="#what-is-gamma"><span class="header-section-number">1</span> Waiting for Multiple Events</a></li>
+    <li><a href="#pdf-and-moments"><span class="header-section-number">2</span> The Gamma Function, PDF, Mean, and Shape</a></li>
+    <li><a href="#properties"><span class="header-section-number">3</span> Key Properties and Relationships</a></li>
+    <li><a href="#applications"><span class="header-section-number">4</span> Applications Across Fields</a></li>
+    <li><a href="#clinical-case-study"><span class="header-section-number">5</span> Clinical Trials Case Study: Event-Driven Analysis Timeline</a></li>
+    <li><a href="#summary-reference"><span class="header-section-number">6</span> Summary Reference</a></li>
+  </ul>
+</nav>
+</details>
+```
+
+## 1. Waiting for Multiple Events {#what-is-gamma}
+
+The [Exponential distribution](../exponential-distribution/index.html) models the continuous waiting time until the **first** random event occurs at a constant rate $\beta \gt 0$. The **Gamma distribution** generalizes this idea to the total waiting time $X \gt 0$ until the **$\alpha$-th** event occurs when events arrive independently at a constant rate $\beta$. Allowing $\alpha$ to be any positive real number—not just an integer—turns the Gamma into a flexible family for strictly positive, right-skewed continuous measurements.
+
+We write $X \sim \text{Gamma}(\alpha, \beta)$, where $\alpha \gt 0$ is the **shape** parameter and $\beta \gt 0$ is the **rate** parameter. Its support is $x \gt 0$ (extendable to $x \ge 0$ when $\alpha \ge 1$).
+
+*Parameterization caution:* Textbooks and software use two conventions. The **shape–rate** convention $(\alpha, \beta)$ (default in R: `dgamma(x, shape, rate)`) gives mean $\alpha / \beta$. The **shape–scale** convention $(k, \theta)$ sets $\theta = 1/\beta$, giving mean $k\theta$. Always verify whether the second parameter is a rate or a scale. Throughout this article, we use **shape $\alpha$ and rate $\beta$**.
+
+### Conditions and Counterexamples
+A Gamma model fits well in two common settings:
+
+- **Multi-event waiting times (integer $\alpha = k$):** Events arrive independently at a constant rate $\beta$, and we measure the total continuous wait until the $k$-th event.
+- **Skewed positive quantities (any $\alpha \gt 0$):** Strictly positive continuous outcomes (costs, rainfall totals, biomarker levels) whose variance grows proportionally to the square of the mean (for fixed shape $\alpha$, i.e., constant coefficient of variation).
+
+**When the Gamma model fails (counterexamples):**
+
+- **Negative values allowed:** Temperature changes or blood pressure differences cross zero (better modeled by a [Normal distribution](../normal-distribution/index.html)).
+- **Bounded proportions:** Outcomes restricted to $(0, 1)$ require a Beta distribution rather than an unbounded positive tail.
+- **Extreme heavy tails:** Catastrophic financial or insurance losses with power-law tails decay far more slowly than the Gamma's exponential tail $e^{-\beta x}$.
+
+## 2. The Gamma Function, PDF, Mean, and Shape {#pdf-and-moments}
+
+### The Gamma Function $\Gamma(\alpha)$
+The **Gamma function** extends the factorial smoothly to all positive real numbers:
+
+$$\Gamma(\alpha) = \int_0^{\infty} t^{\alpha - 1} e^{-t}\,dt, \qquad \alpha \gt 0$$
+
+It satisfies the recursion $\Gamma(\alpha + 1) = \alpha\,\Gamma(\alpha)$. For any positive integer $n$, this gives $\Gamma(n) = (n - 1)!$ (so $\Gamma(1) = 1$, $\Gamma(2) = 1$, and $\Gamma(3) = 2$). For non-integers, a famous special value is $\Gamma(1/2) = \sqrt{\pi}$.
+
+### Probability Density Function (PDF) and Shape Regimes
+For $X \sim \text{Gamma}(\alpha, \beta)$ and $x \gt 0$, the probability density function is:
+
+$$f(x) = \frac{\beta^\alpha}{\Gamma(\alpha)}\, x^{\alpha - 1} e^{-\beta x}$$
+
+Each term plays a direct geometric role:
+
+- **$x^{\alpha - 1}$** governs behavior near zero.
+- **$e^{-\beta x}$** pulls the right tail smoothly toward zero as $x$ grows.
+- **$\frac{\beta^\alpha}{\Gamma(\alpha)}$** normalizes the total area under the curve to $1$.
+
+The shape parameter $\alpha$ divides Gamma curves into three distinct shapes:
+
+- **$0 \lt \alpha \lt 1$:** Strictly decreasing with a vertical asymptote as $x \to 0^+$ (concentrated heavily near zero).
+- **$\alpha = 1$:** Reduces exactly to $\text{Exponential}(\beta)$, starting at height $\beta$ at $x = 0$ and decaying smoothly.
+- **$\alpha \gt 1$:** Starts at $f(0) = 0$, rises to a single peak at the **mode** $(\alpha - 1)/\beta$, and becomes progressively more symmetric as $\alpha$ grows.
+
+### Mean, Variance, Standard Deviation, and CDF
+Waiting for $\alpha$ independent events multiplies both the Exponential mean ($1/\beta$) and variance ($1/\beta^2$) by $\alpha$, giving the mean, variance, and standard deviation (SD):
+
+$$E[X] = \frac{\alpha}{\beta}, \qquad \text{Var}(X) = \frac{\alpha}{\beta^2}, \qquad \text{SD}(X) = \frac{\sqrt{\alpha}}{\beta}$$
+
+$$\text{Mode} = \frac{\alpha - 1}{\beta} \quad (\alpha \ge 1), \qquad \text{Skewness} = \frac{2}{\sqrt{\alpha}}$$
+
+Notice that the coefficient of variation $\text{SD} / \text{Mean} = 1 / \sqrt{\alpha}$ depends only on the shape $\alpha$.
+
+For general real $\alpha \gt 0$, the cumulative distribution function (CDF) $F(x) = P(X \le x)$ has no elementary closed form and is computed numerically. When $\alpha = k$ is a positive integer (**Erlang** case), waiting at most $x$ for the $k$-th event is identical to seeing at least $k$ events in a [Poisson](../poisson-distribution/index.html) window of mean $\beta x$:
+
+$$F(x) = P(X \le x) = 1 - \sum_{j=0}^{k-1} \frac{(\beta x)^j e^{-\beta x}}{j!}$$
+
+### Worked Examples
+
+**Example 1 (Nurse Triage Line — Integer Shape):** Calls arrive independently at a hospital triage line at a constant rate of $\beta = 0.5$ calls per minute. Let $X \sim \text{Gamma}(\alpha = 3,\; \beta = 0.5)$ be the waiting time until the **3rd** call arrives.
+
+- **Center and spread:** $E[X] = 3 / 0.5 = 6.0$ minutes, $\text{Var}(X) = 3 / 0.25 = 12.0\text{ minutes}^2$, $\text{SD}(X) = \sqrt{12} \approx 3.46$ minutes, and Mode $= (3 - 1) / 0.5 = 4.0$ minutes.
+- **Third call within $4$ minutes ($\beta x = 0.5 \times 4 = 2$):**
+  $$P(X \le 4) = 1 - e^{-2}\!\left(1 + 2 + \frac{2^2}{2!}\right) = 1 - 5e^{-2} \approx 0.3233 \text{ (32.3\%)}$$
+- **Waiting longer than $10$ minutes ($\beta x = 0.5 \times 10 = 5$):**
+  $$P(X \gt 10) = e^{-5}\!\left(1 + 5 + \frac{5^2}{2!}\right) = 18.5\,e^{-5} \approx 0.1247 \text{ (12.5\%)}$$
+
+**Example 2 (Outpatient Pharmacy Costs — Non-Integer Shape):** Annual outpatient pharmacy costs (measured in thousands of USD) for a chronic-disease cohort follow $X \sim \text{Gamma}(\alpha = 2.5,\; \beta = 0.5)$.
+
+- **Summary moments:** Mean $= 2.5 / 0.5 = 5.0$ thousand USD, $\text{SD} = \sqrt{2.5}/0.5 \approx 3.16$ thousand USD, Mode $= (2.5 - 1)/0.5 = 3.0$ thousand USD, and Skewness $= 2/\sqrt{2.5} \approx 1.26$.
+- **High-cost tail ($X \gt 10$ thousand USD):** Evaluating the Gamma CDF numerically gives $P(X \gt 10) \approx 0.0752$ ($7.5\%$).
+
+```{=html}
+<div class="interactive-widget" id="widget-gam-pdf">
+  <h4>Figure 1 · Interactive Gamma PDF and CDF Explorer</h4>
+  <p class="widget-note">Adjust shape $\alpha$, rate $\beta$, and cutoff $x$. Vertical reference lines mark the mode ($(\alpha - 1)/\beta$, dotted, when $\alpha \gt 1$) and mean ($\alpha/\beta$, dashed). Select $\alpha = 0.5$ or $\alpha = 1$ to compare the three shape regimes.</p>
+  <div class="interactive-controls">
+    <button type="button" class="w-btn" aria-pressed="false" data-gam-a="0.5">α = 0.5</button>
+    <button type="button" class="w-btn" aria-pressed="false" data-gam-a="1.0">α = 1 (Exp)</button>
+    <button type="button" class="w-btn active" aria-pressed="true" data-gam-a="3.0">α = 3</button>
+    <button type="button" class="w-btn" aria-pressed="false" data-gam-a="8.0">α = 8</button>
+    <label>Shape α: <input type="range" id="gam-a" min="0.5" max="8.0" step="0.5" value="3.0"> <strong id="gam-a-val">3.0</strong></label>
+    <label>Rate β: <input type="range" id="gam-b" min="0.5" max="1.5" step="0.1" value="0.5"> <strong id="gam-b-val">0.5</strong></label>
+    <label>Cutoff x: <input type="range" id="gam-x" min="0.5" max="22.0" step="0.5" value="10.0"> <strong id="gam-x-val">10.0</strong></label>
+  </div>
+  <div class="rel-grid">
+    <svg id="gam-pdf-svg" viewBox="0 0 310 205" role="img" aria-label="Interactive Gamma probability density function with shaded cumulative area"></svg>
+    <svg id="gam-cdf-svg" viewBox="0 0 310 205" role="img" aria-label="Interactive Gamma cumulative distribution function linked to cutoff"></svg>
+  </div>
+  <div class="widget-readout" id="gam-pdf-readout" aria-live="polite"></div>
+</div>
+```
+
+## 3. Key Properties and Relationships {#properties}
+
+### 1. Additivity (Same Rate)
+If $X_1 \sim \text{Gamma}(\alpha_1, \beta)$ and $X_2 \sim \text{Gamma}(\alpha_2, \beta)$ are **independent** with the **same rate $\beta$**, their sum is also Gamma:
+
+$$X_1 + X_2 \sim \text{Gamma}(\alpha_1 + \alpha_2,\; \beta)$$
+
+Intuitively, waiting for $\alpha_1$ events and then waiting for $\alpha_2$ more events at the same rate $\beta$ equals waiting for $\alpha_1 + \alpha_2$ events total. As a special case, summing $k$ independent $\text{Exponential}(\beta)$ waits yields $\text{Gamma}(k, \beta)$. (If $\beta_1 \ne \beta_2$, the sum does not follow a Gamma distribution.)
+
+### 2. Scaling Property
+Multiplying a Gamma variable by any positive constant $c \gt 0$ preserves its shape and rescales its rate:
+
+$$cX \sim \text{Gamma}\!\left(\alpha,\; \frac{\beta}{c}\right)$$
+
+*Example:* Converting triage wait time $X \sim \text{Gamma}(3, 0.5)$ from minutes to hours ($c = 1/60$) gives rate $0.5 / (1/60) = 30$ calls per hour, while shape $\alpha = 3$ remains unchanged.
+
+### 3. Special Cases and Connections
+The Gamma family links many core distributions in statistics:
+
+- **Exponential ($\alpha = 1$):** $\text{Gamma}(1, \beta) = \text{Exponential}(\beta)$.
+- **Erlang ($\alpha = k \in \{1, 2, \dots\}$):** Exact waiting time for the $k$-th event in a Poisson process.
+- **Chi-Square ($\chi^2_\nu$):** Setting $\alpha = \nu / 2$ and $\beta = 1 / 2$ gives $\text{Gamma}(\nu / 2,\; 1 / 2) = \chi^2_\nu$ with $\nu$ degrees of freedom.
+- **Beta ratio:** If independent $X \sim \text{Gamma}(\alpha_1, \beta)$ and $Y \sim \text{Gamma}(\alpha_2, \beta)$ share rate $\beta$, then $X / (X + Y) \sim \text{Beta}(\alpha_1, \alpha_2)$.
+- **Normal convergence ($\alpha \to \infty$):** Because $\text{Gamma}(\alpha, \beta)$ decomposes into a sum of independent Gamma increments (specifically $k$ Exponentials when $\alpha = k$), skewness $2/\sqrt{\alpha} \to 0$ and the distribution approaches a [Normal curve](../normal-distribution/index.html) by the [Central Limit Theorem (CLT)](../lln-and-clt/index.html).
+- **Gamma–Poisson mixture:** If individual Poisson event rates follow a Gamma distribution across patients, pooled counts follow the [Negative Binomial distribution](../geometric-negative-binomial/index.html).
+
+```{=html}
+<div class="interactive-widget" id="widget-gam-shape">
+  <h4>Figure 2 · Shape Evolution: Exponential → Skewed Gamma → Near-Normal</h4>
+  <p class="widget-note">Hold the mean fixed at $\mu = 10$ (so $\beta = \alpha / 10$) and increase shape $\alpha$. Watch skewness ($2/\sqrt{\alpha}$) vanish as the crimson Gamma curve converges to its dashed Normal approximation $\mathcal{N}(10,\; 100/\alpha)$.</p>
+  <div class="interactive-controls">
+    <button type="button" class="w-btn" aria-pressed="false" data-shape-a="1">α = 1 (Exp)</button>
+    <button type="button" class="w-btn active" aria-pressed="true" data-shape-a="3">α = 3</button>
+    <button type="button" class="w-btn" aria-pressed="false" data-shape-a="10">α = 10</button>
+    <button type="button" class="w-btn" aria-pressed="false" data-shape-a="25">α = 25</button>
+    <label>Shape α: <input type="range" id="shape-a" min="1" max="30" step="1" value="3"> <strong id="shape-a-val">3</strong></label>
+  </div>
+  <svg id="gam-shape-svg" viewBox="0 0 600 230" role="img" aria-label="Gamma density converging to a matched Normal density as shape parameter increases"></svg>
+  <div class="widget-readout" id="gam-shape-readout" aria-live="polite"></div>
+</div>
+```
+
+### 4. Conjugate Prior for Poisson and Exponential Rates
+In Bayesian statistics, the Gamma distribution is the **conjugate prior** for an unknown Poisson event rate $\lambda$ (or Exponential hazard rate under non-informative right censoring). Suppose prior belief is $\lambda \sim \text{Gamma}(\alpha_0, \beta_0)$, and new data record $y$ observed events across total person-time exposure $E$ (including censored follow-up). By Bayes' theorem, the posterior distribution remains Gamma:
+
+$$\lambda \mid y \sim \text{Gamma}(\alpha_0 + y,\; \beta_0 + E)$$
+
+Intuitively, $\alpha_0$ acts as prior pseudo-events and $\beta_0$ acts as prior exposure. Updating simply adds observed events and exposure.
+
+*Example:* A safety team starts with prior $\lambda \sim \text{Gamma}(2, 10)$ (prior mean $0.20$ adverse events per patient-year). A pilot study observes $y = 6$ events across $E = 20$ patient-years (observed rate $0.30$). The updated posterior is $\text{Gamma}(2 + 6,\; 10 + 20) = \text{Gamma}(8, 30)$, giving a posterior mean of $8/30 \approx 0.267$ events per patient-year and an equal-tailed $95\%$ credible interval (CrI) of $[0.115,\; 0.481]$.
+
+```{=html}
+<div class="interactive-widget" id="widget-gam-bayes">
+  <h4>Figure 3 · Bayesian Gamma–Poisson Updating Explorer</h4>
+  <p class="widget-note">Adjust prior parameters ($\alpha_0, \beta_0$) and observed counts ($y$ events over exposure $E$). The posterior mean $(\alpha_0 + y)/(\beta_0 + E)$ pulls smoothly between the prior mean and the observed rate (gray dot), narrowing the shaded equal-tailed $95\%$ CrI as exposure grows.</p>
+  <div class="interactive-controls">
+    <label>Prior α₀: <input type="range" id="bayes-a0" min="0.5" max="10" step="0.5" value="2.0"> <strong id="bayes-a0-val">2.0</strong></label>
+    <label>Prior β₀: <input type="range" id="bayes-b0" min="2" max="30" step="2" value="10"> <strong id="bayes-b0-val">10</strong></label>
+    <label>Events y: <input type="range" id="bayes-y" min="0" max="30" step="1" value="6"> <strong id="bayes-y-val">6</strong></label>
+    <label>Exposure E: <input type="range" id="bayes-e" min="5" max="60" step="5" value="20"> <strong id="bayes-e-val">20</strong></label>
+  </div>
+  <svg id="gam-bayes-svg" viewBox="0 0 600 232" role="img" aria-label="Prior and posterior Gamma densities for Bayesian Poisson rate updating"></svg>
+  <div class="widget-readout" id="gam-bayes-readout" aria-live="polite"></div>
+</div>
+```
+
+## 4. Applications Across Fields {#applications}
+
+- **Clinical Trials and Biostatistics:** Models calendar time required to accumulate target events in event-driven trials, Bayesian safety-rate monitoring, and unobserved patient frailty.
+- **Health Economics and Insurance:** Models right-skewed positive healthcare expenditures and claim sizes using Gamma generalized linear models (GLMs).
+- **Queueing and Operations:** Represents multi-stage waiting and service times in emergency rooms, call centers, and supply chains.
+- **Hydrology and Meteorology:** Models total rainfall volume and river discharge accumulated over fixed periods.
+- **Reliability Engineering:** Models lifetimes of standby redundant systems that fail only after $k$ sequential backup components fail.
+
+## 5. Clinical Trials Case Study: Event-Driven Analysis Timeline {#clinical-case-study}
+
+### Clinical Context
+Consider an event-driven Phase III oncology trial. To achieve adequate statistical power, the protocol specifies that the interim analysis will occur once $D = 20$ primary disease-progression events accumulate in a biomarker-defined cohort. Based on enrolled patients and historical risk, events arrive independently across the cohort at an aggregate rate of $\beta = 2.5$ events per month.
+
+### Why the Gamma Model Applies
+Under a constant aggregate event rate $\beta = 2.5$ per month, successive inter-event intervals are independent $\text{Exponential}(2.5)$ waiting times. The calendar waiting time $T$ until the $20$-th event occurs is their sum:
+
+$$T \sim \text{Gamma}(\alpha = 20,\; \beta = 2.5)$$
+
+### Exact Planning Calculations
+Using the Gamma moments and CDF gives clear operational forecasts:
+
+- **Expected completion time and uncertainty:**
+  $$E[T] = \frac{20}{2.5} = 8.0\text{ months}, \qquad \text{SD}(T) = \frac{\sqrt{20}}{2.5} \approx 1.79\text{ months}$$
+  The most likely completion time (mode) is $19 / 2.5 = 7.6$ months, and the median is $7.87$ months.
+- **Early completion (within $6$ months):**
+  $$P(T \le 6) \approx 0.1248 \text{ (12.5\%)}$$
+- **Schedule overrun past $10$ months:**
+  $$P(T \gt 10) \approx 0.1336 \text{ (13.4\%)}$$
+- **90th-percentile planning timeline:** Solving $P(T \le t_{0.90}) = 0.90$ yields $t_{0.90} \approx 10.36$ months.
+
+*Biostatistical takeaway:* Planning database lock solely around the $8.0$-month mean leaves a $47.0\%$ chance (nearly half) of missing the target date. Reporting the full Gamma distribution—including the $10.36$-month 90th percentile—gives clinical operations a realistic safety margin. *(Note: During active patient enrollment, $\beta(t)$ rises as patients enter follow-up, and in smaller cohorts it falls as the at-risk pool depletes when $D$ approaches total sample size $N$, requiring non-homogeneous or simulation adjustments.)*
+
+```{=html}
+<div class="interactive-widget" id="widget-gam-trial">
+  <h4>Figure 4 · Event-Driven Trial Completion Time Explorer</h4>
+  <p class="widget-note">Adjust target events ($D$), aggregate event rate ($\beta$ per month), and operational deadline ($t^*$). Compare on-time probability (gray) against overrun risk (crimson) and track the dashed 90th-percentile timeline.</p>
+  <div class="interactive-controls">
+    <label>Target D: <input type="range" id="gtrial-d" min="5" max="40" step="1" value="20"> <strong id="gtrial-d-val">20</strong></label>
+    <label>Rate β (/mo): <input type="range" id="gtrial-rate" min="1.5" max="5.0" step="0.5" value="2.5"> <strong id="gtrial-rate-val">2.5</strong></label>
+    <label>Deadline t* (mo): <input type="range" id="gtrial-t" min="1" max="36" step="0.5" value="10.0"> <strong id="gtrial-t-val">10.0</strong></label>
+  </div>
+  <svg id="gam-trial-svg" viewBox="0 0 600 236" role="img" aria-label="Gamma completion-time density showing on-time probability, overrun risk, and 90th percentile"></svg>
+  <div class="widget-readout" id="gam-trial-readout" aria-live="polite"></div>
+</div>
+```
+
+## 6. Summary Reference {#summary-reference}
+
+```{=html}
+<div class="article-table" role="region" aria-label="Gamma distribution summary reference table" tabindex="0">
+<table class="summary-table">
+  <thead>
+    <tr>
+      <th>Property</th>
+      <th>Gamma Distribution $\text{Gamma}(\alpha, \beta)$</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Support</strong></td>
+      <td>$x \in (0, \infty)$ (extendable to $x \ge 0$ when $\alpha \ge 1$)</td>
+    </tr>
+    <tr>
+      <td><strong>Parameters</strong></td>
+      <td>Shape $\alpha \gt 0$, rate $\beta \gt 0$ (scale convention uses $\theta = 1/\beta$)</td>
+    </tr>
+    <tr>
+      <td><strong>PDF $f(x)$</strong></td>
+      <td>$\dfrac{\beta^\alpha}{\Gamma(\alpha)}\, x^{\alpha - 1} e^{-\beta x}$ for $x \gt 0$</td>
+    </tr>
+    <tr>
+      <td><strong>CDF $F(x)$</strong></td>
+      <td>Regularized lower incomplete gamma $P(\alpha, \beta x)$; for integer $\alpha = k$, $1 - \sum_{j=0}^{k-1} \frac{(\beta x)^j e^{-\beta x}}{j!}$</td>
+    </tr>
+    <tr>
+      <td><strong>Mean</strong></td>
+      <td>$E[X] = \dfrac{\alpha}{\beta}$</td>
+    </tr>
+    <tr>
+      <td><strong>Variance / SD</strong></td>
+      <td>$\text{Var}(X) = \dfrac{\alpha}{\beta^2}$, $\quad \text{SD}(X) = \dfrac{\sqrt{\alpha}}{\beta}$</td>
+    </tr>
+    <tr>
+      <td><strong>Mode</strong></td>
+      <td>$\dfrac{\alpha - 1}{\beta}$ for $\alpha \ge 1$ (mode at $0$ when $\alpha = 1$; density diverges as $x \to 0^+$ for $0 \lt \alpha \lt 1$)</td>
+    </tr>
+    <tr>
+      <td><strong>Skewness / Excess Kurtosis</strong></td>
+      <td>Skewness $= \dfrac{2}{\sqrt{\alpha}}$; $\quad$ Excess kurtosis $= \dfrac{6}{\alpha}$</td>
+    </tr>
+    <tr>
+      <td><strong>Additivity (Same Rate)</strong></td>
+      <td>$X_1 + X_2 \sim \text{Gamma}(\alpha_1 + \alpha_2,\; \beta)$ for independent $X_1, X_2$</td>
+    </tr>
+    <tr>
+      <td><strong>Scaling ($c \gt 0$)</strong></td>
+      <td>$cX \sim \text{Gamma}(\alpha,\; \beta / c)$</td>
+    </tr>
+    <tr>
+      <td><strong>Bayesian Conjugacy</strong></td>
+      <td>Prior $\text{Gamma}(\alpha_0, \beta_0)$ + $y$ events in exposure $E$ $\implies \text{Gamma}(\alpha_0 + y,\; \beta_0 + E)$</td>
+    </tr>
+    <tr>
+      <td><strong>Special Cases &amp; Links</strong></td>
+      <td>$\alpha = 1$: Exponential($\beta$); integer $\alpha$: Erlang; $\text{Gamma}(\nu/2, 1/2) = \chi^2_\nu$; $X/(X+Y) \sim \text{Beta}$; Normal as $\alpha \to \infty$; Gamma–Poisson $\implies$ Negative Binomial</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+<script src="../../../assets/gamma-distribution-widgets.js"></script>
+```
