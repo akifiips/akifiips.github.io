@@ -1,0 +1,232 @@
+---
+title: "Other Important Continuous Distributions"
+subtitle: "Log-Normal, Weibull, Cauchy, Laplace, and Pareto distributions — shapes, tails, hazards, and applied intuition"
+author: "Akif Mustafa"
+categories: [Foundations, Distributions]
+description: "A concise guide to five essential continuous distributions: Log-Normal, Weibull, Cauchy, Laplace, and Pareto — covering definitions, PDFs, interactive visualizations, worked examples, and key properties."
+format:
+  html:
+    toc: false
+    number-sections: false
+    code-tools: false
+    html-math-method: mathjax
+---
+
+```{=html}
+<details class="article-toc"><summary>Table of contents</summary>
+<nav id="TOC" role="doc-toc" class="toc-active">
+  <h2 id="toc-title">Table of contents</h2>
+  <ul>
+    <li><a href="#log-normal"><span class="header-section-number">1</span> The Log-Normal Distribution</a></li>
+    <li><a href="#weibull"><span class="header-section-number">2</span> The Weibull Distribution</a></li>
+    <li><a href="#cauchy"><span class="header-section-number">3</span> The Cauchy Distribution</a></li>
+    <li><a href="#laplace"><span class="header-section-number">4</span> The Laplace (Double Exponential) Distribution</a></li>
+    <li><a href="#pareto"><span class="header-section-number">5</span> The Pareto Distribution</a></li>
+    <li><a href="#summary-reference"><span class="header-section-number">6</span> Summary Reference</a></li>
+  </ul>
+</nav>
+</details>
+```
+
+## 1. The Log-Normal Distribution {#log-normal}
+
+A positive continuous random variable $X \gt 0$ follows a **Log-Normal distribution** if its natural logarithm is [Normal](../normal-distribution/index.html): $\ln(X) \sim \mathcal{N}(\mu, \sigma^2)$. Whereas adding many small independent effects produces a Normal distribution, **multiplying** many small independent positive factors produces a Log-Normal distribution—making it a standard model for drug concentrations, biological biomarkers, and income.
+
+For $x \gt 0$, the probability density function (PDF) is:
+
+$$f(x) = \frac{1}{x\sigma\sqrt{2\pi}} \exp\!\left(-\frac{(\ln x - \mu)^2}{2\sigma^2}\right)$$
+
+*(Caution: $\mu$ and $\sigma$ are the mean and standard deviation (SD) of $\ln X$, not of $X$ itself.)*
+
+```{=html}
+<div class="interactive-widget" id="widget-oc-ln">
+  <h4>Figure 1 · Log-Normal ($X$) vs. Its Symmetric Log-Scale ($\ln X$)</h4>
+  <p class="widget-note">Adjust log-scale parameters $\mu$ and $\sigma$. Larger $\sigma$ stretches the right tail of $X$ and widens the gap between Mode (dotted), Median $e^\mu$ (crimson), and Mean $e^{\mu + \sigma^2/2}$ (dashed).</p>
+  <div class="interactive-controls">
+    <label>Log-mean μ: <input type="range" id="ln-mu" min="0.5" max="2.5" step="0.1" value="2.0"> <strong id="ln-mu-val">2.0</strong></label>
+    <label>Log-SD σ: <input type="range" id="ln-sd" min="0.2" max="1.0" step="0.1" value="0.4"> <strong id="ln-sd-val">0.4</strong></label>
+  </div>
+  <div class="rel-grid">
+    <svg id="oc-ln-x-svg" viewBox="0 0 310 205" role="img" aria-label="Right-skewed Log-Normal density with mode, median, and mean"></svg>
+    <svg id="oc-ln-y-svg" viewBox="0 0 310 205" role="img" aria-label="Symmetric Normal density on the natural logarithm scale"></svg>
+  </div>
+  <div class="widget-readout" id="oc-ln-readout" aria-live="polite"></div>
+</div>
+```
+
+**Worked Example (Pharmacokinetics):** Suppose peak plasma concentration ($C_{\max}$, in ng/mL) of an oral drug satisfies $\ln(C_{\max}) \sim \mathcal{N}(\mu = 2.0,\; \sigma^2 = 0.4^2)$. The median concentration is $e^{2.0} \approx 7.39$ ng/mL, while the arithmetic mean is higher at $e^{2.0 + 0.4^2/2} = e^{2.08} \approx 8.00$ ng/mL ($\text{SD} \approx 3.33$ ng/mL). To find the chance a patient exceeds a $15$ ng/mL safety threshold, standardize on the log scale: $z = (\ln 15 - 2.0)/0.4 \approx 1.770$, giving $P(C_{\max} \gt 15) = 1 - \Phi(1.770) \approx 0.0384$ ($3.8\%$).
+
+**Key Properties:** Every Log-Normal distribution is strictly right-skewed with $\text{Mode} \lt \text{Median} \lt \text{Mean}$ ($e^{\mu - \sigma^2} \lt e^\mu \lt e^{\mu + \sigma^2/2}$). Its median $e^\mu$ equals the population geometric mean $\exp(E[\ln X])$, which is why clinical pharmacology reports geometric means and geometric mean ratios. Products and ratios of independent Log-Normal variables remain Log-Normal, and taking $\ln(X)$ transforms multiplicative noise into standard Normal modeling.
+
+## 2. The Weibull Distribution {#weibull}
+
+The **Weibull distribution** models non-negative lifetimes and time-to-event outcomes $T \ge 0$ whose instantaneous failure risk can change over time. It generalizes the [Exponential distribution](../exponential-distribution/index.html) by adding a **shape** parameter $k \gt 0$ alongside a **scale** parameter $\lambda \gt 0$.
+
+For $t \ge 0$ (strictly $t \gt 0$ when $k \lt 1$), the PDF and survival function $S(t) = P(T \gt t)$ have exact closed forms:
+
+$$f(t) = \frac{k}{\lambda}\left(\frac{t}{\lambda}\right)^{k - 1}\exp\!\left(-\left(\frac{t}{\lambda}\right)^k\right), \qquad S(t) = \exp\!\left(-\left(\frac{t}{\lambda}\right)^k\right)$$
+
+The hazard function simplifies cleanly to $h(t) = \frac{f(t)}{S(t)} = \frac{k}{\lambda}\left(\frac{t}{\lambda}\right)^{k - 1}$.
+
+```{=html}
+<div class="interactive-widget" id="widget-oc-wb">
+  <h4>Figure 2 · Weibull PDF and Hazard Rate Explorer</h4>
+  <p class="widget-note">Select a shape regime or adjust $k$ and scale $\lambda$. Watch the crimson hazard curve $h(t)$ switch from decreasing ($k \lt 1$) to flat ($k = 1$, Exponential) to increasing wear-out ($k \gt 1$).</p>
+  <div class="interactive-controls">
+    <button type="button" class="w-btn" aria-pressed="false" data-wb-k="0.6">k = 0.6 (Early risk)</button>
+    <button type="button" class="w-btn" aria-pressed="false" data-wb-k="1.0">k = 1.0 (Exp)</button>
+    <button type="button" class="w-btn active" aria-pressed="true" data-wb-k="2.0">k = 2.0 (Wear-out)</button>
+    <button type="button" class="w-btn" aria-pressed="false" data-wb-k="3.5">k = 3.5 (Aging)</button>
+    <label>Shape k: <input type="range" id="wb-k" min="0.5" max="4.0" step="0.1" value="2.0"> <strong id="wb-k-val">2.0</strong></label>
+    <label>Scale λ: <input type="range" id="wb-l" min="4" max="16" step="1" value="10"> <strong id="wb-l-val">10</strong></label>
+  </div>
+  <div class="rel-grid">
+    <svg id="oc-wb-pdf-svg" viewBox="0 0 310 205" role="img" aria-label="Weibull probability density function"></svg>
+    <svg id="oc-wb-haz-svg" viewBox="0 0 310 205" role="img" aria-label="Weibull hazard rate function showing decreasing, constant, or increasing risk"></svg>
+  </div>
+  <div class="widget-readout" id="oc-wb-readout" aria-live="polite"></div>
+</div>
+```
+
+**Worked Example (Implantable Medical Device):** Suppose a cardiac lead exhibits mechanical wear-out modeled as $\text{Weibull}(k = 2.0,\; \lambda = 10\text{ years})$. Its 5-year survival probability is $S(5) = e^{-(5/10)^2} = e^{-0.25} \approx 0.7788$ ($77.9\%$), and its median lifetime is $10(\ln 2)^{1/2} \approx 8.33$ years (mean $= 10\,\Gamma(1.5) = 5\sqrt{\pi} \approx 8.86$ years). Because $h(t) = 0.02t$, instantaneous failure risk doubles from $0.04$ per year at Year $2$ to $0.08$ per year at Year $4$.
+
+**Key Properties:** The shape $k$ fully governs the hazard trend: $k \lt 1$ captures decreasing early risk (such as post-operative recovery), $k = 1$ recovers the constant-hazard $\text{Exponential}(1/\lambda)$ model, and $k \gt 1$ captures increasing wear-out or aging ($k = 2$ is the Rayleigh distribution). Its closed-form survival and quantile functions ($\lambda[-\ln(1 - p)]^{1/k}$) make it the workhorse parametric model in survival analysis and reliability engineering.
+
+## 3. The Cauchy Distribution {#cauchy}
+
+The **Cauchy distribution** is a symmetric, bell-shaped curve on $(-\infty, \infty)$ with extraordinarily heavy power-law tails. It arises naturally as the ratio $Z_1 / Z_2$ of two independent Standard Normal random variables and serves as a classic warning about extreme outliers.
+
+With location parameter $x_0$ (the median) and scale parameter $\gamma \gt 0$, its PDF is:
+
+$$f(x) = \frac{1}{\pi\gamma\left[1 + \left(\frac{x - x_0}{\gamma}\right)^2\right]}, \qquad -\infty \lt x \lt \infty$$
+
+Its cumulative distribution function (CDF) is $F(x) = \frac{1}{2} + \frac{1}{\pi}\arctan\!\left(\frac{x - x_0}{\gamma}\right)$.
+
+```{=html}
+<div class="interactive-widget" id="widget-oc-cau">
+  <h4>Figure 3 · Standard Cauchy vs. Standard Normal Tail Comparison</h4>
+  <p class="widget-note">Adjust tail cutoff $c$ to compare two-sided extreme probabilities $P(|X| \gt c)$. Although both curves look bell-shaped near zero, Cauchy's $1/x^2$ tails remain substantial far past where Normal density vanishes.</p>
+  <div class="interactive-controls">
+    <button type="button" class="w-btn" aria-pressed="false" data-cau-c="1.0">c = 1 (50%)</button>
+    <button type="button" class="w-btn" aria-pressed="false" data-cau-c="3.0">c = 3</button>
+    <button type="button" class="w-btn active" aria-pressed="true" data-cau-c="5.0">c = 5</button>
+    <button type="button" class="w-btn" aria-pressed="false" data-cau-c="10.0">c = 10</button>
+    <label>Cutoff c: <input type="range" id="cau-c" min="0.5" max="10.0" step="0.5" value="5.0"> <strong id="cau-c-val">5.0</strong></label>
+  </div>
+  <svg id="oc-cau-svg" viewBox="0 0 600 228" role="img" aria-label="Standard Cauchy versus Standard Normal density highlighting heavy Cauchy tails"></svg>
+  <div class="widget-readout" id="oc-cau-readout" aria-live="polite"></div>
+</div>
+```
+
+**Worked Example (Ratio of Independent Normal Errors):** Let $X = Z_1 / Z_2 \sim \text{Cauchy}(0, 1)$. Exactly $50\%$ of values lie within $[x_0 - \gamma,\; x_0 + \gamma] = [-1, 1]$, making $\gamma$ half the interquartile range ($\text{IQR} = 2\gamma$). Yet the probability of an extreme reading $|X| \gt 5$ is $1 - \frac{2}{\pi}\arctan(5) \approx 0.1257$ ($12.6\%$)—compared to $5.7 \times 10^{-7}$ ($0.00006\%$) for a Standard Normal. Even $|X| \gt 10$ occurs $6.35\%$ of the time.
+
+**Key Properties:** Because the tails decay only as $1/x^2$, neither the **mean** nor the **variance** of a Cauchy distribution exists. Remarkably, the sample average $\bar{X}$ of $n$ independent $\text{Cauchy}(x_0, \gamma)$ observations follows the exact same $\text{Cauchy}(x_0, \gamma)$ distribution—a famous counterexample where both the [Law of Large Numbers (LLN) and the Central Limit Theorem (CLT)](../lln-and-clt/index.html) fail. Standard Cauchy coincides with Student's $t$ with $1$ degree of freedom, and its positive half (**Half-Cauchy**) is widely used as a weakly informative prior for scale parameters in Bayesian hierarchical models.
+
+## 4. The Laplace (Double Exponential) Distribution {#laplace}
+
+The **Laplace distribution** (or **Double Exponential distribution**) joins two mirrored [Exponential](../exponential-distribution/index.html) curves back-to-back around a central location $\mu$. It produces a sharp peak at $\mu$ and symmetric exponential tails that are heavier than the Normal yet far lighter than the Cauchy.
+
+With location $\mu \in (-\infty, \infty)$ and scale $b \gt 0$, its PDF is:
+
+$$f(x) = \frac{1}{2b}\exp\!\left(-\frac{|x - \mu|}{b}\right), \qquad -\infty \lt x \lt \infty$$
+
+For any cutoff $c \ge 0$, the two-sided tail probability has the clean closed form $P(|X - \mu| \gt c) = e^{-c/b}$.
+
+```{=html}
+<div class="interactive-widget" id="widget-oc-lap">
+  <h4>Figure 4 · Laplace vs. Variance-Matched Normal Explorer</h4>
+  <p class="widget-note">Adjust Laplace scale $b$ and tail cutoff $c$. Both curves share the exact same variance $2b^2$ ($\sigma = b\sqrt{2}$), yet Laplace concentrates more probability at the sharp center and in the far tails.</p>
+  <div class="interactive-controls">
+    <label>Scale b: <input type="range" id="lap-b" min="0.5" max="3.0" step="0.5" value="2.0"> <strong id="lap-b-val">2.0</strong></label>
+    <label>Cutoff c: <input type="range" id="lap-c" min="1.0" max="10.0" step="0.5" value="8.0"> <strong id="lap-c-val">8.0</strong></label>
+  </div>
+  <svg id="oc-lap-svg" viewBox="0 0 600 228" role="img" aria-label="Laplace density compared with a variance-matched Normal density"></svg>
+  <div class="widget-readout" id="oc-lap-readout" aria-live="polite"></div>
+</div>
+```
+
+**Worked Example (Symmetric Forecast Errors):** Suppose daily hospital bed-demand forecast errors follow $\text{Laplace}(\mu = 0,\; b = 2)$, which has mean $0$, variance $2b^2 = 8$, and $\text{SD} = \sqrt{8} \approx 2.83$. A moderate error $|X| \gt 4$ occurs with probability $e^{-4/2} = e^{-2} \approx 0.1353$ ($13.5\%$). In the far tail, a severe miss $|X| \gt 8$ ($2.83\sigma$) occurs with probability $e^{-4} \approx 0.0183$ ($1.83\%$)—nearly four times higher than the $0.47\%$ predicted by a variance-matched Normal distribution.
+
+**Key Properties:** The Laplace distribution has mean $=$ median $=$ mode $= \mu$, variance $2b^2$, and excess kurtosis $3$ (sharper peak and heavier far tails than the Normal). A centered Laplace ($\mu = 0$) arises naturally as the difference $T_1 - T_2$ of two independent, identically distributed $\text{Exponential}(1/b)$ variables. Crucially, its maximum likelihood estimate of $\mu$ is the **sample median** (unique for odd $n$ and robust to outliers), and placing a Laplace prior on regression coefficients yields **Least Absolute Shrinkage and Selection Operator (LASSO, $L_1$)** regularization in statistical modeling.
+
+## 5. The Pareto Distribution {#pareto}
+
+The **Pareto distribution** is the classic power-law model for positive outcomes exceeding a known minimum threshold $x_m \gt 0$. It captures extreme right-tail inequality—often summarized by the "80–20 rule"—where a tiny fraction of extreme observations accounts for most of the total mass.
+
+With threshold $x_m \gt 0$ and tail index (shape) $\alpha \gt 0$, its PDF and survival tail for $x \ge x_m$ are:
+
+$$f(x) = \frac{\alpha x_m^\alpha}{x^{\alpha + 1}}, \qquad S(x) = P(X \gt x) = \left(\frac{x_m}{x}\right)^\alpha$$
+
+```{=html}
+<div class="interactive-widget" id="widget-oc-par">
+  <h4>Figure 5 · Pareto Power-Law vs. Mean-Matched Shifted Exponential Tail</h4>
+  <p class="widget-note">Adjust tail index $\alpha$, threshold $x_m$, and extreme cutoff $x$. Both survival curves share the exact same mean $\frac{\alpha x_m}{\alpha - 1}$, yet Pareto's power-law tail decays far more slowly than an exponential tail—overtaking it dramatically in the extreme tail.</p>
+  <div class="interactive-controls">
+    <label>Tail index α: <input type="range" id="par-a" min="1.8" max="5.0" step="0.1" value="2.5"> <strong id="par-a-val">2.5</strong></label>
+    <label>Threshold xₘ: <input type="range" id="par-xm" min="5" max="15" step="1" value="10"> <strong id="par-xm-val">10</strong></label>
+    <label>Cutoff x: <input type="range" id="par-x" min="16" max="60" step="1" value="40"> <strong id="par-x-val">40</strong></label>
+  </div>
+  <svg id="oc-par-svg" viewBox="0 0 600 232" role="img" aria-label="Pareto power-law survival curve compared with a mean-matched shifted Exponential survival curve"></svg>
+  <div class="widget-readout" id="oc-par-readout" aria-live="polite"></div>
+</div>
+```
+
+**Worked Example (Catastrophic Hospitalization Claims):** Suppose high-cost inpatient claims above $x_m = 10$ thousand USD follow $\text{Pareto}(x_m = 10,\; \alpha = 2.5)$. The median claim is $10 \cdot 2^{1/2.5} \approx 13.20$ thousand USD, while the mean is pulled upward to $\frac{2.5 \times 10}{2.5 - 1} \approx 16.67$ thousand USD ($\text{SD} \approx 14.91$ thousand USD). The probability a claim exceeds $40$ thousand USD is $(10/40)^{2.5} = (0.25)^{2.5} = 0.03125$ ($3.13\%$)—nearly three times the $1.11\%$ predicted by a mean-matched shifted Exponential distribution.
+
+**Key Properties:** Smaller $\alpha$ produces heavier tails: the mean $\frac{\alpha x_m}{\alpha - 1}$ exists only when $\alpha \gt 1$, and the variance $\frac{x_m^2 \alpha}{(\alpha - 1)^2(\alpha - 2)}$ exists only when $\alpha \gt 2$. The Pareto distribution is scale-invariant—conditioning on exceeding a higher threshold $c \gt x_m$ leaves the tail Pareto with the exact same $\alpha$—and connects directly to the Exponential distribution via $\ln(X / x_m) \sim \text{Exponential}(\alpha)$.
+
+## 6. Summary Reference {#summary-reference}
+
+```{=html}
+<div class="article-table" role="region" aria-label="Summary comparison of Log-Normal, Weibull, Cauchy, Laplace, and Pareto distributions" tabindex="0">
+<table class="summary-table">
+  <thead>
+    <tr>
+      <th>Distribution</th>
+      <th>Support &amp; Parameters</th>
+      <th>PDF</th>
+      <th>Key Moments / Tails</th>
+      <th>Primary Use Cases</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Log-Normal</strong></td>
+      <td>$x \gt 0$; log-mean $\mu$, log-SD $\sigma \gt 0$</td>
+      <td>$\dfrac{1}{x\sigma\sqrt{2\pi}}\exp\!\left(-\dfrac{(\ln x - \mu)^2}{2\sigma^2}\right)$</td>
+      <td>Median $e^\mu$; Mean $e^{\mu + \sigma^2/2}$; right-skewed</td>
+      <td>Pharmacokinetics ($C_{\max}$), biomarkers, multiplicative growth</td>
+    </tr>
+    <tr>
+      <td><strong>Weibull</strong></td>
+      <td>$t \ge 0$ ($t \gt 0$ if $k \lt 1$); shape $k \gt 0$, scale $\lambda \gt 0$</td>
+      <td>$\dfrac{k}{\lambda}\left(\dfrac{t}{\lambda}\right)^{k-1}e^{-(t/\lambda)^k}$</td>
+      <td>Median $\lambda(\ln 2)^{1/k}$; hazard $h(t) \propto t^{k-1}$</td>
+      <td>Survival analysis, medical device &amp; reliability lifetimes</td>
+    </tr>
+    <tr>
+      <td><strong>Cauchy</strong></td>
+      <td>$x \in (-\infty, \infty)$; location $x_0$, scale $\gamma \gt 0$</td>
+      <td>$\dfrac{1}{\pi\gamma\left[1 + \left(\frac{x-x_0}{\gamma}\right)^2\right]}$</td>
+      <td>No finite mean or variance; median $x_0$, half-IQR $\gamma$; $1/x^2$ tails</td>
+      <td>LLN/CLT counterexample; Half-Cauchy Bayesian scale priors</td>
+    </tr>
+    <tr>
+      <td><strong>Laplace</strong></td>
+      <td>$x \in (-\infty, \infty)$; location $\mu$, scale $b \gt 0$</td>
+      <td>$\dfrac{1}{2b}\exp\!\left(-\dfrac{|x - \mu|}{b}\right)$</td>
+      <td>Mean $=$ Median $= \mu$; Var $= 2b^2$; excess kurtosis $= 3$</td>
+      <td>Robust median modeling, forecast errors, LASSO ($L_1$) prior</td>
+    </tr>
+    <tr>
+      <td><strong>Pareto</strong></td>
+      <td>$x \ge x_m$; threshold $x_m \gt 0$, index $\alpha \gt 0$</td>
+      <td>$\dfrac{\alpha x_m^\alpha}{x^{\alpha + 1}}$</td>
+      <td>Mean $\frac{\alpha x_m}{\alpha-1}$ ($\alpha \gt 1$); Var finite only for $\alpha \gt 2$; power-law tail</td>
+      <td>Catastrophic insurance/health claims, extreme inequality</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+<script src="../../../assets/other-continuous-widgets.js"></script>
+```
